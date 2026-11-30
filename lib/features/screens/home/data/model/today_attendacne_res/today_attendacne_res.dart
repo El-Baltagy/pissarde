@@ -2,7 +2,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
-import '../../../../employees/data/model/employees/create_employee_res/create_employee_res.dart';
+// import '../../../../employees/data/model/employees/create_employee_res/create_employee_res.dart';
+import '../../../../login/data/model/login_res/login_res.dart';
 
 part 'today_attendacne_res.freezed.dart';
 part 'today_attendacne_res.g.dart';

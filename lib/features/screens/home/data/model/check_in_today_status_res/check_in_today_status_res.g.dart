@@ -13,8 +13,12 @@ _$CheckInTodayStatusResImpl _$$CheckInTodayStatusResImplFromJson(
       has_checked_in: json['has_checked_in'] as bool,
       is_open: json['is_open'] as bool,
       active_attendance: json['active_attendance'],
-      shift: Shift.fromJson(json['shift'] as Map<String, dynamic>),
-      branch: Branch.fromJson(json['branch'] as Map<String, dynamic>),
+      shift: json['shift'] == null
+          ? null
+          : Shift.fromJson(json['shift'] as Map<String, dynamic>),
+      branch: json['branch'] == null
+          ? null
+          : Branch.fromJson(json['branch'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$CheckInTodayStatusResImplToJson(
@@ -24,8 +28,8 @@ Map<String, dynamic> _$$CheckInTodayStatusResImplToJson(
       'has_checked_in': instance.has_checked_in,
       'is_open': instance.is_open,
       'active_attendance': instance.active_attendance,
-      'shift': instance.shift.toJson(),
-      'branch': instance.branch.toJson(),
+      'shift': instance.shift?.toJson(),
+      'branch': instance.branch?.toJson(),
     };
 
 _$BranchImpl _$$BranchImplFromJson(Map<String, dynamic> json) => _$BranchImpl(

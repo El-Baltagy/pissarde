@@ -23,7 +23,14 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
   final TextEditingController controllerWindowStart = .new();
   final TextEditingController controllerWindowEnd = .new();
 
-  final ValueNotifier<List<int>> workingDaysNotifier = .new([0, 1, 2, 3, 4]);
+  final ValueNotifier<Map<int, WeeklyScheduleDayParam>> weeklyScheduleNotifier =
+      .new({
+    for (final dayId in [0, 1, 2, 3, 4])
+      dayId: const WeeklyScheduleDayParam(
+        start_time: '08:00',
+        end_time: '16:00',
+      ),
+  });
   final ValueNotifier<bool> isOvernightNotifier = .new(false);
   final ValueNotifier<bool> isActiveNotifier = .new(true);
   late final ValueNotifier<bool> isLoadingNotifier;
@@ -44,7 +51,8 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
     if (shift != null) {
       final activeSchedule = shift.weekly_schedule
           .where((e) => e.start_time != null && e.end_time != null)
-          .toList();
+          .toList()
+        ..sort((a, b) => a.id.compareTo(b.id));
       final firstSchedule =
           activeSchedule.isNotEmpty ? activeSchedule.first : null;
 
@@ -65,7 +73,15 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
       isOvernightNotifier.value = firstSchedule != null &&
           firstSchedule.end_time!.compareTo(firstSchedule.start_time!) < 0;
       isActiveNotifier.value = shift.is_active ?? true;
-      workingDaysNotifier.value = activeSchedule.map((e) => e.id).toList();
+      if (activeSchedule.isNotEmpty) {
+        weeklyScheduleNotifier.value = {
+          for (final item in activeSchedule)
+            item.id: WeeklyScheduleDayParam(
+              start_time: DateTimeHelper.toHourMinute(item.start_time!),
+              end_time: DateTimeHelper.toHourMinute(item.end_time!),
+            ),
+        };
+      }
     } else {
       controllerStartTime.text = '08:00';
       controllerEndTime.text = '16:00';
@@ -95,7 +111,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
     controllerWindowStart.dispose();
     controllerWindowEnd.dispose();
 
-    workingDaysNotifier.dispose();
+    weeklyScheduleNotifier.dispose();
     isOvernightNotifier.dispose();
     isActiveNotifier.dispose();
     isLoadingNotifier.dispose();
@@ -110,12 +126,22 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
       context,
       listRecorder: [fieldName, fieldCode, fieldStartTime, fieldEndTime],
     )) {
+      if (weeklyScheduleNotifier.value.length <
+          WorkingDaysSelector.minSelectedDays) {
+        return;
+      }
+
+      final sortedEntries = weeklyScheduleNotifier.value.entries.toList()
+        ..sort((a, b) => a.key.compareTo(b.key));
+      final weeklyScheduleMap = {
+        for (final entry in sortedEntries) entry.key.toString(): entry.value,
+      };
+
       final param = AddEditShiftReqParam(
         id: widget.args.shiftItem?.id,
         name: controllerName.text.trim(),
-
         start_time: DateTimeHelper.toHourMinute(controllerStartTime.text.trim()),
-        end_time:DateTimeHelper.toHourMinute(controllerEndTime.text.trim()) ,
+        end_time: DateTimeHelper.toHourMinute(controllerEndTime.text.trim()),
         is_overnight: isOvernightNotifier.value ? '1' : '0',
         grace_period_minutes: controllerGracePeriod.text.trim().isEmpty
             ? '10'
@@ -129,7 +155,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
         break_duration_minutes: controllerBreakDuration.text.trim().isEmpty
             ? '60'
             : controllerBreakDuration.text.trim(),
-        working_days: workingDaysNotifier.value,
+        weekly_schedule: weeklyScheduleMap,
         is_active: isActiveNotifier.value ? '1' : '0',
       );
 

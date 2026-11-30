@@ -14,7 +14,6 @@ class ShiftCreatingRes with _$ShiftCreatingRes, EquatableMixin {
   @JsonSerializable(explicitToJson: true)
   const factory ShiftCreatingRes({
     required String message,
-    required Shift shift,
   }) = _ShiftCreatingRes;
 
   factory ShiftCreatingRes.fromJson(Map<String, dynamic> json) => _$ShiftCreatingResFromJson(json);
@@ -22,7 +21,6 @@ class ShiftCreatingRes with _$ShiftCreatingRes, EquatableMixin {
   @override
   List<Object?> get props => [
     message,
-    shift,
   ];
 
 }

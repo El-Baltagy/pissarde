@@ -136,15 +136,47 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                         ],
                       ),
                       AppSizes.s20.verticalSpace,
-                      Text(
-                        'working_days'.tr(),
-                        style: AppTextStyles.font14Regular.copyWith(
-                          color: context.theme.colorScheme.onSurface,
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'working_days'.tr(),
+                            style: AppTextStyles.font14Regular.copyWith(
+                              color: context.theme.colorScheme.onSurface,
+                            ),
+                          ),
+                          ValueListenableBuilder<
+                              Map<int, WeeklyScheduleDayParam>>(
+                            valueListenable: weeklyScheduleNotifier,
+                            builder: (context, schedule, _) {
+                              return Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppPadding.p8,
+                                  vertical: AppPadding.p4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.cardBackground,
+                                  borderRadius:
+                                      BorderRadius.circular(AppSizes.r8),
+                                  border:
+                                      Border.all(color: AppColors.cardBorder),
+                                ),
+                                child: Text(
+                                  '${schedule.length} / 7',
+                                  style: AppTextStyles.font11Bold.copyWith(
+                                    color: context.theme.primaryColor,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ],
                       ),
                       AppSizes.s10.verticalSpace,
                       WorkingDaysSelector(
-                        selectedDaysNotifier: workingDaysNotifier,
+                        weeklyScheduleNotifier: weeklyScheduleNotifier,
+                        defaultStartTime: () => controllerStartTime.text,
+                        defaultEndTime: () => controllerEndTime.text,
                       ),
                       AppSizes.s20.verticalSpace,
                       Container(

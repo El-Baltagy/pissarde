@@ -25,8 +25,8 @@ mixin _$CheckInTodayStatusRes {
   bool get has_checked_in => throw _privateConstructorUsedError;
   bool get is_open => throw _privateConstructorUsedError;
   dynamic get active_attendance => throw _privateConstructorUsedError;
-  Shift get shift => throw _privateConstructorUsedError;
-  Branch get branch => throw _privateConstructorUsedError;
+  Shift? get shift => throw _privateConstructorUsedError;
+  Branch? get branch => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -45,11 +45,11 @@ abstract class $CheckInTodayStatusResCopyWith<$Res> {
       bool has_checked_in,
       bool is_open,
       dynamic active_attendance,
-      Shift shift,
-      Branch branch});
+      Shift? shift,
+      Branch? branch});
 
-  $ShiftCopyWith<$Res> get shift;
-  $BranchCopyWith<$Res> get branch;
+  $ShiftCopyWith<$Res>? get shift;
+  $BranchCopyWith<$Res>? get branch;
 }
 
 /// @nodoc
@@ -70,8 +70,8 @@ class _$CheckInTodayStatusResCopyWithImpl<$Res,
     Object? has_checked_in = null,
     Object? is_open = null,
     Object? active_attendance = freezed,
-    Object? shift = null,
-    Object? branch = null,
+    Object? shift = freezed,
+    Object? branch = freezed,
   }) {
     return _then(_value.copyWith(
       date: null == date
@@ -90,29 +90,37 @@ class _$CheckInTodayStatusResCopyWithImpl<$Res,
           ? _value.active_attendance
           : active_attendance // ignore: cast_nullable_to_non_nullable
               as dynamic,
-      shift: null == shift
+      shift: freezed == shift
           ? _value.shift
           : shift // ignore: cast_nullable_to_non_nullable
-              as Shift,
-      branch: null == branch
+              as Shift?,
+      branch: freezed == branch
           ? _value.branch
           : branch // ignore: cast_nullable_to_non_nullable
-              as Branch,
+              as Branch?,
     ) as $Val);
   }
 
   @override
   @pragma('vm:prefer-inline')
-  $ShiftCopyWith<$Res> get shift {
-    return $ShiftCopyWith<$Res>(_value.shift, (value) {
+  $ShiftCopyWith<$Res>? get shift {
+    if (_value.shift == null) {
+      return null;
+    }
+
+    return $ShiftCopyWith<$Res>(_value.shift!, (value) {
       return _then(_value.copyWith(shift: value) as $Val);
     });
   }
 
   @override
   @pragma('vm:prefer-inline')
-  $BranchCopyWith<$Res> get branch {
-    return $BranchCopyWith<$Res>(_value.branch, (value) {
+  $BranchCopyWith<$Res>? get branch {
+    if (_value.branch == null) {
+      return null;
+    }
+
+    return $BranchCopyWith<$Res>(_value.branch!, (value) {
       return _then(_value.copyWith(branch: value) as $Val);
     });
   }
@@ -132,13 +140,13 @@ abstract class _$$CheckInTodayStatusResImplCopyWith<$Res>
       bool has_checked_in,
       bool is_open,
       dynamic active_attendance,
-      Shift shift,
-      Branch branch});
+      Shift? shift,
+      Branch? branch});
 
   @override
-  $ShiftCopyWith<$Res> get shift;
+  $ShiftCopyWith<$Res>? get shift;
   @override
-  $BranchCopyWith<$Res> get branch;
+  $BranchCopyWith<$Res>? get branch;
 }
 
 /// @nodoc
@@ -157,8 +165,8 @@ class __$$CheckInTodayStatusResImplCopyWithImpl<$Res>
     Object? has_checked_in = null,
     Object? is_open = null,
     Object? active_attendance = freezed,
-    Object? shift = null,
-    Object? branch = null,
+    Object? shift = freezed,
+    Object? branch = freezed,
   }) {
     return _then(_$CheckInTodayStatusResImpl(
       date: null == date
@@ -177,14 +185,14 @@ class __$$CheckInTodayStatusResImplCopyWithImpl<$Res>
           ? _value.active_attendance
           : active_attendance // ignore: cast_nullable_to_non_nullable
               as dynamic,
-      shift: null == shift
+      shift: freezed == shift
           ? _value.shift
           : shift // ignore: cast_nullable_to_non_nullable
-              as Shift,
-      branch: null == branch
+              as Shift?,
+      branch: freezed == branch
           ? _value.branch
           : branch // ignore: cast_nullable_to_non_nullable
-              as Branch,
+              as Branch?,
     ));
   }
 }
@@ -214,9 +222,9 @@ class _$CheckInTodayStatusResImpl extends _CheckInTodayStatusRes {
   @override
   final dynamic active_attendance;
   @override
-  final Shift shift;
+  final Shift? shift;
   @override
-  final Branch branch;
+  final Branch? branch;
 
   @JsonKey(ignore: true)
   @override
@@ -239,8 +247,8 @@ abstract class _CheckInTodayStatusRes extends CheckInTodayStatusRes {
       required final bool has_checked_in,
       required final bool is_open,
       required final dynamic active_attendance,
-      required final Shift shift,
-      required final Branch branch}) = _$CheckInTodayStatusResImpl;
+      required final Shift? shift,
+      required final Branch? branch}) = _$CheckInTodayStatusResImpl;
   const _CheckInTodayStatusRes._() : super._();
 
   factory _CheckInTodayStatusRes.fromJson(Map<String, dynamic> json) =
@@ -255,9 +263,9 @@ abstract class _CheckInTodayStatusRes extends CheckInTodayStatusRes {
   @override
   dynamic get active_attendance;
   @override
-  Shift get shift;
+  Shift? get shift;
   @override
-  Branch get branch;
+  Branch? get branch;
   @override
   @JsonKey(ignore: true)
   _$$CheckInTodayStatusResImplCopyWith<_$CheckInTodayStatusResImpl>

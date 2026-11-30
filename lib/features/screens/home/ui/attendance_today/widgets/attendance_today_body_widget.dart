@@ -63,14 +63,15 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
             children: [
               _buildStatusBanner(context, data),
               _buildShiftCard(context, data),
+              if(data.branch!=null )
               _buildInfoCard(
                 context,
                 icon: Icons.location_city_outlined,
                 title: 'branch'.tr(),
                 rows: [
-                  (label: 'branch_name'.tr(), value: data.branch.name),
-                  (label: 'branch_code'.tr(), value: data.branch.code),
-                  (label: 'address'.tr(), value: data.branch.address),
+                  (label: 'branch_name'.tr(), value: data.branch!.name),
+                  (label: 'branch_code'.tr(), value: data.branch!.code),
+                  (label: 'address'.tr(), value: data.branch!.address),
                 ],
               ),
             ],
@@ -146,21 +147,21 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
     final todayDayIndex =
         parsedDate != null ? (parsedDate.weekday + 1) % 7 : null;
     final locale = context.locale.languageCode;
-    final schedule = data.shift.weekly_schedule;
+    final schedule = data.shift?.weekly_schedule;
 
     return _buildInfoCard(
       context,
       icon: Icons.schedule_outlined,
       title: 'shift'.tr(),
-      rows: [
-        (label: 'shift_name'.tr(), value: data.shift.name),
-        (label: 'shift_code'.tr(), value: data.shift.code),
+      rows:data.shift==null?[]: [
+        (label: 'shift_name'.tr(), value: data.shift?.name??""),
+        (label: 'shift_code'.tr(), value: data.shift?.code??''),
         (
           label: 'grace_period'.tr(),
-          value: '${data.shift.grace_period_minutes} min',
+          value: '${data.shift?.grace_period_minutes} min',
         ),
       ],
-      footer: schedule.isEmpty
+      footer: schedule?.isEmpty==true
           ? null
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,7 +174,7 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
                     color: AppColors.lightTextSecondary,
                   ),
                 ),
-                ...schedule.map((item) {
+                ...(schedule??[]).map((item) {
                   final isToday =
                       todayDayIndex != null && item.id % 7 == todayDayIndex;
                   final dayName = DateTimeHelper.getWeekdayName(

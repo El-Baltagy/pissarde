@@ -343,10 +343,13 @@ bool disableSelection=StorageHelper.isSupervisor;
               count,
               style: AppTextStyles.font18Bold.copyWith(color: textColor),
             ),
-            Text(
-              labelKey.tr(),
-              style: AppTextStyles.font12Medium.copyWith(color: textColor),
-            ),
+            TickerText(
+              child: Text(
+                labelKey.tr(),
+                style: AppTextStyles.font12Medium.copyWith(color: textColor),
+              ),
+            ),  
+
           ],
         ),
       ),

@@ -32,7 +32,7 @@ class ShiftsRemoteRepo implements BaseShiftsRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: ShiftCreatingRes.fromJson,
+      asObject: (map) => ShiftCreatingRes.fromJson(transformShiftSchedules(map)),
     );
   }
 
@@ -78,7 +78,7 @@ class ShiftsRemoteRepo implements BaseShiftsRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: ShiftCreatingRes.fromJson,
+      asObject:(map) =>  ShiftCreatingRes.fromJson(transformShiftSchedules(map)),
     );
   }
 }

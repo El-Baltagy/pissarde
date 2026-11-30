@@ -25,7 +25,7 @@ abstract class LoginPageBaseState extends State<LoginPage> {
     argData = LoginCubit.get(context: context);
     if (kDebugMode) {
       emailController.text = 'admin@pissarde.com';
-      passwordController.text = 'Password123!';
+      passwordController.text = '123456mh@';
     }
   }
 

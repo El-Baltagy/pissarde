@@ -16,8 +16,8 @@ class CheckInTodayStatusRes with _$CheckInTodayStatusRes, EquatableMixin {
     required bool has_checked_in,
     required bool is_open,
     required dynamic active_attendance,
-    required Shift shift,
-    required Branch branch,
+    required Shift? shift,
+    required Branch? branch,
   }) = _CheckInTodayStatusRes;
 
   factory CheckInTodayStatusRes.fromJson(Map<String, dynamic> json) => _$CheckInTodayStatusResFromJson(json);

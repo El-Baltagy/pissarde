@@ -12,10 +12,18 @@ class CodegenLoader extends RootBundleAssetLoader {
   factory CodegenLoader() => _instance;
 
   final Map<String, Map<String, dynamic>> _cache = {};
+  static final Map<String, String> _localeAssetPaths = {};
 
   static const String assetTranslationsPath = 'assets/l10n';
-  static Locale get fallBackLocale => const Locale('tr');
-  static List<Locale> supportedLocales = [const Locale('ar'), const Locale('en'), const Locale('tr')];
+  static List<Locale> supportedLocales = [];
+
+  static Locale get fallBackLocale {
+    if (supportedLocales.isEmpty) return const Locale('en');
+    return supportedLocales.firstWhere(
+      (l) => l.languageCode == 'tr',
+      orElse: () => supportedLocales.first,
+    );
+  }
 
   Locale _currentLocale = const Locale('tr');
   Locale get currentLocale => _currentLocale;
@@ -24,52 +32,76 @@ class CodegenLoader extends RootBundleAssetLoader {
     _currentLocale = locale;
   }
 
+  /// Parses filenames like `app_ar.json`, `en.json`, `app_en_US.json`, or `en-US.json`
+  /// into a [Locale].
+  static Locale? _parseLocaleFromPath(String filePath) {
+    final fileName = filePath.split('/').last;
+    if (!fileName.endsWith('.json')) return null;
+
+    var base = fileName.substring(0, fileName.length - '.json'.length);
+    if (base.startsWith('app_')) {
+      base = base.substring('app_'.length);
+    }
+    if (base.isEmpty) return null;
+
+    final parts = base.split(RegExp(r'[_-]')).where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return null;
+
+    return parts.length >= 2
+        ? Locale(parts[0], parts[1])
+        : Locale(parts[0]);
+  }
+
   static Future<void> init() async {
+    _localeAssetPaths.clear();
+    final discovered = <Locale>[];
+
     try {
       final assetManifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-      final localeFiles = assetManifest.listAssets()
+      final localeFiles = assetManifest
+          .listAssets()
           .where(
             (path) =>
                 path.startsWith('$assetTranslationsPath/') &&
                 path.endsWith('.json'),
           )
-          .toList();
+          .toList()
+        ..sort();
 
-      if (localeFiles.isNotEmpty) {
-        supportedLocales = localeFiles.map((filePath) {
-          final fileName = filePath.split('/').last;
-          final localeCode = fileName.split('_').last.replaceAll('.json', '');
-          return Locale(localeCode);
-        }).toList();
+      for (final filePath in localeFiles) {
+        final locale = _parseLocaleFromPath(filePath);
+        if (locale == null) continue;
+
+        final key = locale.toLanguageTag();
+        if (!_localeAssetPaths.containsKey(key)) {
+          _localeAssetPaths[key] = filePath;
+          _localeAssetPaths.putIfAbsent(locale.languageCode, () => filePath);
+          discovered.add(locale);
+        }
       }
     } catch (e) {
       PrintHelper().ordinaryPrint('Error loading asset manifest: $e');
     }
-    if (!supportedLocales.any((l) => l.languageCode == 'ar')) {
-      supportedLocales.add(const Locale('ar'));
-    }
-    if (!supportedLocales.any((l) => l.languageCode == 'en')) {
-      supportedLocales.add(const Locale('en'));
-    }
-    
-    // Set default locale via singleton instance
-    _instance.setLocale(const Locale('tr'));
+
+    supportedLocales = discovered;
+    _instance.setLocale(fallBackLocale);
   }
 
   @override
   Future<Map<String, dynamic>> load(String path, Locale locale) async {
-    final localeKey = locale.languageCode;
-
-    if (_cache.containsKey(localeKey)) {
-      return _cache[localeKey]!;
+    final cacheKey = locale.toLanguageTag();
+    if (_cache.containsKey(cacheKey)) {
+      return _cache[cacheKey]!;
     }
 
-    final jsonString = await rootBundle.loadString(
-      '$assetTranslationsPath/app_$localeKey.json',
-    );
+    final assetPath =
+        _localeAssetPaths[cacheKey] ??
+        _localeAssetPaths[locale.languageCode] ??
+        '$assetTranslationsPath/app_${locale.languageCode}.json';
 
-    final Map<String, dynamic> jsonMap = json.decode(jsonString) as Map<String, dynamic>;
-    _cache[localeKey] = jsonMap;
+    final jsonString = await rootBundle.loadString(assetPath);
+    final jsonMap = json.decode(jsonString) as Map<String, dynamic>;
+    _cache[cacheKey] = jsonMap;
     return jsonMap;
   }
 }

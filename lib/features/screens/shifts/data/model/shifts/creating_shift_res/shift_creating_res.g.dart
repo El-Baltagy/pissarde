@@ -10,12 +10,10 @@ _$ShiftCreatingResImpl _$$ShiftCreatingResImplFromJson(
         Map<String, dynamic> json) =>
     _$ShiftCreatingResImpl(
       message: json['message'] as String,
-      shift: Shift.fromJson(json['shift'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$ShiftCreatingResImplToJson(
         _$ShiftCreatingResImpl instance) =>
     <String, dynamic>{
       'message': instance.message,
-      'shift': instance.shift.toJson(),
     };

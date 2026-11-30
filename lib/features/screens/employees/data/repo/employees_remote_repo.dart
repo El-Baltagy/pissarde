@@ -47,11 +47,10 @@ class EmployeesRemoteRepo implements BaseEmployeesRepo {
       onCallData: dio.getData(
         uri: EndPoints.listEmployees,
         query:  parameter?.toJsonParameters(),
-        // query: (parameter??EmployeesListParam(page: 0)).toJsonParameters(),
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: GetAllEmployeesRes.fromJson,
+      asObject: (map)=>GetAllEmployeesRes.fromJson(transformShiftSchedules(map)) ,
     );
   }
 

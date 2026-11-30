@@ -38,7 +38,7 @@ abstract class AddEditBranchPageBaseState extends State<AddEditBranchPage> {
     if (branch != null) {
       controllerName.text = branch.name;
       // controllerCode.text = branch.code;
-      controllerAddress.text = branch.address;
+      controllerAddress.text = branch.address??'';
       controllerLat.text = branch.latitude.toString();
       controllerLng.text = branch.longitude.toString();
       controllerLocation.text = '${branch.latitude}, ${branch.longitude}';

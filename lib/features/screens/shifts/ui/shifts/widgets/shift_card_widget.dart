@@ -88,7 +88,8 @@ class ShiftCardWidget extends StatelessWidget {
               ],
             ),
             // ── Weekly schedule ──────────────────────────────────────────
-            _buildWeeklySchedule(context),
+            if (shift.weekly_schedule.isNotEmpty)
+              _WeeklyScheduleSelector(schedule: shift.weekly_schedule),
             // ── Meta chips ───────────────────────────────────────────────
             Row(
               spacing: AppSizes.s16,
@@ -224,71 +225,6 @@ class ShiftCardWidget extends StatelessWidget {
 
   // ── Helpers ────────────────────────────────────────────────────────────────
 
-  Widget _buildWeeklySchedule(BuildContext context) {
-    if (shift.weekly_schedule.isEmpty) return const SizedBox.shrink();
-
-    final currentLocale = context.locale.languageCode;
-    final sortedSchedule = [...shift.weekly_schedule]
-      ..sort((a, b) => a.id.compareTo(b.id));
-
-    return Wrap(
-      spacing: AppSizes.s6,
-      runSpacing: AppSizes.s6,
-      children: sortedSchedule.map((item) {
-        final hasHours = item.start_time != null && item.end_time != null;
-        final dayLabel = DateTimeHelper.getWeekdayName(
-          item.id,
-          locale: currentLocale,
-          isShort: true,
-        );
-        final timeLabel = hasHours
-            ? '${DateTimeHelper.toHourMinute(item.start_time!)} - ${DateTimeHelper.toHourMinute(item.end_time!)}'
-            : '—';
-
-        return Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppPadding.p8,
-            vertical: AppPadding.p4,
-          ),
-          decoration: BoxDecoration(
-            color: hasHours
-                ? context.theme.primaryColor.withValues(alpha: 0.08)
-                : AppColors.roleSwitchBg,
-            borderRadius: BorderRadius.circular(AppSizes.r6),
-            border: Border.all(
-              color: hasHours
-                  ? context.theme.primaryColor.withValues(alpha: 0.25)
-                  : AppColors.cardBorder,
-              width: AppSizes.s1,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: AppSizes.s4,
-            children: [
-              Text(
-                dayLabel,
-                style: AppTextStyles.font11Bold.copyWith(
-                  color: hasHours
-                      ? context.theme.primaryColor
-                      : AppColors.lightTextSecondary,
-                ),
-              ),
-              Text(
-                timeLabel,
-                style: AppTextStyles.font11Regular.copyWith(
-                  color: hasHours
-                      ? AppColors.lightTextPrimary
-                      : AppColors.lightTextSecondary,
-                ),
-              ),
-            ],
-          ),
-        );
-      }).toList(),
-    );
-  }
-
   Widget _timeChip(IconData icon, String text) {
     return Row(
       spacing: AppSizes.s4,
@@ -296,6 +232,133 @@ class ShiftCardWidget extends StatelessWidget {
         Icon(icon,
             size: AppSizes.s14, color: AppColors.contractorGreyText),
         Text(text, style: AppTextStyles.font12Regular),
+      ],
+    );
+  }
+}
+
+class _WeeklyScheduleSelector extends StatefulWidget {
+  const _WeeklyScheduleSelector({required this.schedule});
+
+  final List<WeeklyscheduleItem> schedule;
+
+  @override
+  State<_WeeklyScheduleSelector> createState() =>
+      _WeeklyScheduleSelectorState();
+}
+
+class _WeeklyScheduleSelectorState extends State<_WeeklyScheduleSelector> {
+  int _selectedIndex = 0;
+
+  @override
+  void didUpdateWidget(covariant _WeeklyScheduleSelector oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_selectedIndex >= widget.schedule.length) {
+      _selectedIndex = 0;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final currentLocale = context.locale.languageCode;
+    final sortedSchedule = [...widget.schedule]
+      ..sort((a, b) => a.id.compareTo(b.id));
+    final selectedItem = sortedSchedule[_selectedIndex];
+    final hasSelectedHours =
+        selectedItem.start_time != null && selectedItem.end_time != null;
+    final selectedDayName = DateTimeHelper.getWeekdayName(
+      selectedItem.id,
+      locale: currentLocale,
+      isShort: false,
+    );
+    final selectedTimeRange = hasSelectedHours
+        ? '${DateTimeHelper.toHourMinute(selectedItem.start_time!)} - ${DateTimeHelper.toHourMinute(selectedItem.end_time!)}'
+        : '—';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSizes.s8,
+      children: [
+        Wrap(
+          spacing: AppSizes.s6,
+          runSpacing: AppSizes.s6,
+          children: List.generate(sortedSchedule.length, (index) {
+            final item = sortedSchedule[index];
+            final isSelected = index == _selectedIndex;
+            final hasHours = item.start_time != null && item.end_time != null;
+            final dayLabel = DateTimeHelper.getWeekdayName(
+              item.id,
+              locale: currentLocale,
+              isShort: true,
+            );
+
+            return InkWell(
+              onTap: () => setState(() => _selectedIndex = index),
+              borderRadius: BorderRadius.circular(AppSizes.r6),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppPadding.p10,
+                  vertical: AppPadding.p4,
+                ),
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? context.theme.primaryColor
+                      : AppColors.roleSwitchBg,
+                  borderRadius: BorderRadius.circular(AppSizes.r6),
+                  border: Border.all(
+                    color: isSelected
+                        ? context.theme.primaryColor
+                        : AppColors.cardBorder,
+                    width: AppSizes.s1,
+                  ),
+                ),
+                child: Text(
+                  dayLabel,
+                  style: AppTextStyles.font11Bold.copyWith(
+                    color: isSelected
+                        ? AppColors.roleSwitchSelectedBg
+                        : hasHours
+                            ? AppColors.lightTextPrimary
+                            : AppColors.lightTextSecondary,
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppPadding.p12,
+            vertical: AppPadding.p8,
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.roleSwitchBg,
+            borderRadius: BorderRadius.circular(AppSizes.r8),
+            border: Border.all(
+              color: AppColors.cardBorder,
+              width: AppSizes.s1,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                selectedDayName,
+                style: AppTextStyles.font12SemiBold.copyWith(
+                  color: context.theme.primaryColor,
+                ),
+              ),
+              Text(
+                selectedTimeRange,
+                style: AppTextStyles.font12SemiBold.copyWith(
+                  color: hasSelectedHours
+                      ? AppColors.lightTextPrimary
+                      : AppColors.lightTextSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

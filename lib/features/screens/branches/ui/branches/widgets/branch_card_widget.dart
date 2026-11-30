@@ -88,8 +88,9 @@ class BranchCardWidget extends StatelessWidget {
               ],
             ),
             // ── Address & stats ──────────────────────────────────────────
+            if(branch.address!=null)
             Text(
-              branch.address,
+              branch.address??'',
               style: AppTextStyles.font12Regular,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

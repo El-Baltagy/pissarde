@@ -30,13 +30,12 @@ class DataItem with _$DataItem, EquatableMixin {
     required int id,
     required String name,
     required String code,
-    required String address,
+    required String? address,
     required double latitude,
     required double longitude,
     required int geofence_radius_meters,
     required bool is_active,
-    required int employees_count,
-    required String created_at,
+    required int? employees_count,
   }) = _DataItem;
 
   factory DataItem.fromJson(Map<String, dynamic> json) => _$DataItemFromJson(json);
@@ -52,7 +51,6 @@ class DataItem with _$DataItem, EquatableMixin {
     geofence_radius_meters,
     is_active,
     employees_count,
-    created_at,
   ];
 
 }

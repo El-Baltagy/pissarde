@@ -18,6 +18,8 @@ import 'package:newf/features/screens/requests/data/model/my_leave_requests_req_
 import 'package:newf/features/screens/requests/data/model/review_leave_request_req_param.dart';
 import 'package:newf/features/screens/requests/data/repo/base_requests_repo.dart';
 
+import '../../../login/data/model/shift_reusable_transformer.dart';
+
 /// Concrete remote implementation of [BaseRequestsRepo].
 class RequestsRemoteRepo implements BaseRequestsRepo {
   final DioHelper dio;
@@ -126,7 +128,7 @@ class RequestsRemoteRepo implements BaseRequestsRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: GetPendingApprovalLeavesRes.fromJson,
+      asObject:(map)=>GetPendingApprovalLeavesRes.fromJson(transformShiftSchedules(map)) ,
     );
   }
 }

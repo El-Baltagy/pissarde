@@ -15,6 +15,7 @@ import '../../../../../core/api_helper/caller_tag.dart';
 import '../../../../../core/api_helper/response_handler.dart';
 import '../../../../../core/shared/methods/no_parameter.dart';
 import '../../../../../core/shared/methods/print.dart';
+import '../../../login/data/model/shift_reusable_transformer.dart';
 import '../model/get_supervisors_list/get_supervisors_list.dart';
 
 class EmployeesRemoteRepo implements BaseEmployeesRepo {
@@ -33,7 +34,7 @@ class EmployeesRemoteRepo implements BaseEmployeesRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: CreateEmployeeRes.fromJson,
+      asObject:(map)=>CreateEmployeeRes.fromJson(transformShiftSchedules(map))  ,
     );
   }
 

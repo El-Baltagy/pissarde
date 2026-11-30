@@ -166,6 +166,13 @@ class Shift with _$Shift, EquatableMixin {
     required String name,
     required String code,
     required int grace_period_minutes,
+
+    required int? checkin_window_start_minutes,
+    required int? checkin_window_end_minutes,
+    required int? break_duration_minutes,
+    required int? employees_count,
+    required bool? is_active,
+
     required List<WeeklyscheduleItem> weekly_schedule,
   }) = _Shift;
 
@@ -177,6 +184,12 @@ class Shift with _$Shift, EquatableMixin {
     name,
     code,
     grace_period_minutes,
+
+    checkin_window_start_minutes,
+    checkin_window_end_minutes,
+    break_duration_minutes,
+    employees_count,
+
     weekly_schedule,
   ];
 

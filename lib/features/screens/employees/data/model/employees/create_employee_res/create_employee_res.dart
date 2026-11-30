@@ -2,6 +2,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../../login/data/model/login_res/login_res.dart';
+
 part 'create_employee_res.freezed.dart';
 part 'create_employee_res.g.dart';
 
@@ -174,34 +176,4 @@ class Supervisor with _$Supervisor, EquatableMixin {
 
 }
 
-@freezed
-class Shift with _$Shift, EquatableMixin {
-  const Shift._();
-  @JsonSerializable(explicitToJson: true)
-  const factory Shift({
-    required int id,
-    required String name,
-    required String code,
-    required String start_time,
-    required String end_time,
-    required bool is_overnight,
-    required int grace_period_minutes,
-    required List<int> working_days,
-  }) = _Shift;
-
-  factory Shift.fromJson(Map<String, dynamic> json) => _$ShiftFromJson(json);
-
-  @override
-  List<Object?> get props => [
-    id,
-    name,
-    code,
-    start_time,
-    end_time,
-    is_overnight,
-    grace_period_minutes,
-    working_days,
-  ];
-
-}
 

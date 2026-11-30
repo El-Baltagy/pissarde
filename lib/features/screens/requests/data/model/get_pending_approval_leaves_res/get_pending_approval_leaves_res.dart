@@ -2,6 +2,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../employees/data/model/employees/create_employee_res/create_employee_res.dart';
 import '../get_leaves_types_res/get_leaves_types_res.dart';
 
 part 'get_pending_approval_leaves_res.freezed.dart';
@@ -104,8 +105,8 @@ class User with _$User, EquatableMixin {
     required String created_at,
     required String updated_at,
     required dynamic deleted_at,
-    required Branch branch,
-    required Shift shift,
+    required Branch? branch,
+    required Shift? shift,
   }) = _User;
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
@@ -179,48 +180,5 @@ class Branch with _$Branch, EquatableMixin {
 
 }
 
-@freezed
-class Shift with _$Shift, EquatableMixin {
-  const Shift._();
-  @JsonSerializable(explicitToJson: true)
-  const factory Shift({
-    required int id,
-    required String name,
-    required String code,
-    required String start_time,
-    required String end_time,
-    required bool is_overnight,
-    required int grace_period_minutes,
-    required int checkin_window_start_minutes,
-    required int checkin_window_end_minutes,
-    required int break_duration_minutes,
-    required List<int> working_days,
-    required bool is_active,
-    required dynamic deleted_at,
-    required String created_at,
-    required String updated_at,
-  }) = _Shift;
 
-  factory Shift.fromJson(Map<String, dynamic> json) => _$ShiftFromJson(json);
-
-  @override
-  List<Object?> get props => [
-    id,
-    name,
-    code,
-    start_time,
-    end_time,
-    is_overnight,
-    grace_period_minutes,
-    checkin_window_start_minutes,
-    checkin_window_end_minutes,
-    break_duration_minutes,
-    working_days,
-    is_active,
-    deleted_at,
-    created_at,
-    updated_at,
-  ];
-
-}
 

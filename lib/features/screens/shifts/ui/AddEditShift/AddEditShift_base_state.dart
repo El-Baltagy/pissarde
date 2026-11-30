@@ -42,16 +42,30 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
 
     final shift = widget.args.shiftItem;
     if (shift != null) {
+      final activeSchedule = shift.weekly_schedule
+          .where((e) => e.start_time != null && e.end_time != null)
+          .toList();
+      final firstSchedule =
+          activeSchedule.isNotEmpty ? activeSchedule.first : null;
+
       controllerName.text = shift.name;
-      controllerStartTime.text =  DateTimeHelper.toHourMinute(shift.start_time);
-      controllerEndTime.text = DateTimeHelper.toHourMinute(shift.end_time);
+      controllerStartTime.text = firstSchedule != null
+          ? DateTimeHelper.toHourMinute(firstSchedule.start_time!)
+          : '08:00';
+      controllerEndTime.text = firstSchedule != null
+          ? DateTimeHelper.toHourMinute(firstSchedule.end_time!)
+          : '16:00';
       controllerGracePeriod.text = shift.grace_period_minutes.toString();
-      controllerBreakDuration.text = shift.break_duration_minutes.toString();
-      controllerWindowStart.text = shift.checkin_window_start_minutes.toString();
-      controllerWindowEnd.text = shift.checkin_window_end_minutes.toString();
-      isOvernightNotifier.value = shift.is_overnight;
-      isActiveNotifier.value = shift.is_active;
-      workingDaysNotifier.value = List<int>.from(shift.working_days);
+      controllerBreakDuration.text =
+          (shift.break_duration_minutes ?? 60).toString();
+      controllerWindowStart.text =
+          (shift.checkin_window_start_minutes ?? 30).toString();
+      controllerWindowEnd.text =
+          (shift.checkin_window_end_minutes ?? 30).toString();
+      isOvernightNotifier.value = firstSchedule != null &&
+          firstSchedule.end_time!.compareTo(firstSchedule.start_time!) < 0;
+      isActiveNotifier.value = shift.is_active ?? true;
+      workingDaysNotifier.value = activeSchedule.map((e) => e.id).toList();
     } else {
       controllerStartTime.text = '08:00';
       controllerEndTime.text = '16:00';

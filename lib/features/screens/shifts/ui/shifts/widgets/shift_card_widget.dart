@@ -87,19 +87,18 @@ class ShiftCardWidget extends StatelessWidget {
                 ),
               ],
             ),
-            // ── Working days ─────────────────────────────────────────────
-            _buildWorkingDays(context),
-            // ── Time chips ───────────────────────────────────────────────
+            // ── Weekly schedule ──────────────────────────────────────────
+            _buildWeeklySchedule(context),
+            // ── Meta chips ───────────────────────────────────────────────
             Row(
               spacing: AppSizes.s16,
               children: [
-                _timeChip(Icons.login_rounded,
-                    DateTimeHelper.toHourMinute(shift.start_time)),
-                _timeChip(Icons.logout_rounded,
-                    DateTimeHelper.toHourMinute(shift.end_time)),
+                _timeChip(
+                  Icons.timer_outlined,
+                  '${shift.grace_period_minutes} min',
+                ),
                 if (shift.employees_count != null)
-                  _timeChip(Icons.people_outline,
-                      '${shift.employees_count}'),
+                  _timeChip(Icons.people_outline, '${shift.employees_count}'),
               ],
             ),
             // ── Action buttons ───────────────────────────────────────────
@@ -225,34 +224,65 @@ class ShiftCardWidget extends StatelessWidget {
 
   // ── Helpers ────────────────────────────────────────────────────────────────
 
-  Widget _buildWorkingDays(BuildContext context) {
-    if (shift.working_days.isEmpty) return const SizedBox.shrink();
+  Widget _buildWeeklySchedule(BuildContext context) {
+    if (shift.weekly_schedule.isEmpty) return const SizedBox.shrink();
 
     final currentLocale = context.locale.languageCode;
-    final sortedDays = List<int>.from(shift.working_days)..sort();
+    final sortedSchedule = [...shift.weekly_schedule]
+      ..sort((a, b) => a.id.compareTo(b.id));
 
     return Wrap(
       spacing: AppSizes.s6,
-      runSpacing: AppSizes.s4,
-      children: sortedDays.map((day) {
+      runSpacing: AppSizes.s6,
+      children: sortedSchedule.map((item) {
+        final hasHours = item.start_time != null && item.end_time != null;
+        final dayLabel = DateTimeHelper.getWeekdayName(
+          item.id,
+          locale: currentLocale,
+          isShort: true,
+        );
+        final timeLabel = hasHours
+            ? '${DateTimeHelper.toHourMinute(item.start_time!)} - ${DateTimeHelper.toHourMinute(item.end_time!)}'
+            : '—';
+
         return Container(
           padding: const EdgeInsets.symmetric(
             horizontal: AppPadding.p8,
-            vertical: AppPadding.p2,
+            vertical: AppPadding.p4,
           ),
           decoration: BoxDecoration(
-            color: context.theme.primaryColor.withValues(alpha: 0.08),
+            color: hasHours
+                ? context.theme.primaryColor.withValues(alpha: 0.08)
+                : AppColors.roleSwitchBg,
             borderRadius: BorderRadius.circular(AppSizes.r6),
             border: Border.all(
-              color: context.theme.primaryColor.withValues(alpha: 0.25),
+              color: hasHours
+                  ? context.theme.primaryColor.withValues(alpha: 0.25)
+                  : AppColors.cardBorder,
               width: AppSizes.s1,
             ),
           ),
-          child: Text(
-            DateTimeHelper.getWeekdayName(day, locale: currentLocale),
-            style: AppTextStyles.font11Bold.copyWith(
-              color: context.theme.primaryColor,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSizes.s4,
+            children: [
+              Text(
+                dayLabel,
+                style: AppTextStyles.font11Bold.copyWith(
+                  color: hasHours
+                      ? context.theme.primaryColor
+                      : AppColors.lightTextSecondary,
+                ),
+              ),
+              Text(
+                timeLabel,
+                style: AppTextStyles.font11Regular.copyWith(
+                  color: hasHours
+                      ? AppColors.lightTextPrimary
+                      : AppColors.lightTextSecondary,
+                ),
+              ),
+            ],
           ),
         );
       }).toList(),

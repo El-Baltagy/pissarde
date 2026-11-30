@@ -8,24 +8,16 @@ dynamic transformShiftSchedules(dynamic data) {
     final result = <String, dynamic>{};
 
     data.forEach((key, value) {
-      if (key == 'shift' && value is Map) {
-        final shift = Map<String, dynamic>.from(value);
+      if (key == 'weekly_schedule' && value is Map) {
+        result[key] = value.entries.map((entry) {
+          final item = Map<String, dynamic>.from(entry.value as Map);
 
-        final schedule = shift['weekly_schedule'];
-
-        if (schedule is Map) {
-          shift['weekly_schedule'] = schedule.entries.map((entry) {
-            final item = Map<String, dynamic>.from(entry.value);
-
-            return {
-              'id': int.parse(entry.key.toString()),
-              'start_time': item['start_time'],
-              'end_time': item['end_time'],
-            };
-          }).toList();
-        }
-
-        result[key] = transformShiftSchedules(shift);
+          return {
+            'id': int.parse(entry.key.toString()),
+            'start_time': item['start_time'],
+            'end_time': item['end_time'],
+          };
+        }).toList();
       } else {
         result[key] = transformShiftSchedules(value);
       }

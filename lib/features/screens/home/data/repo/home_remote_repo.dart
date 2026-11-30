@@ -12,6 +12,7 @@ import 'package:newf/features/screens/home/data/model/check_in_req_param.dart';
 import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
 import 'package:newf/features/screens/home/data/repo/base_home_repo.dart';
 
+import '../../../login/data/model/shift_reusable_transformer.dart';
 import '../model/check_in_today_status_res/check_in_today_status_res.dart';
 import '../model/history_attendacne_res/history_attendacne_res.dart';
 import '../model/list_attendance_corrections_res/list_attendance_corrections_res.dart';
@@ -42,7 +43,7 @@ class HomeRemoteRepo implements BaseHomeRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: CheckInTodayStatusRes.fromJson,
+      asObject: (map)=>CheckInTodayStatusRes.fromJson(transformShiftSchedules(map)),
     );
   }
 

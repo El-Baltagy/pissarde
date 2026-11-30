@@ -1,11 +1,74 @@
 {
-  "date": "2026-11-28",
-  "branch_id": "1",
-  "branch_name": "Istanbul",
-  "total_employees": 0,
-  "present_on_time": 0,
-  "late": 0,
-  "absent": 0,
-  "on_leave": 0,
-  "attendance_percentage": 0
+  "message": "Login successful",
+  "token": "5|pB6IwXPN9Ot97oUy6ACad2XeCdYcgyJIuSZpDbOb62a6c70f",
+  "token_type": "Bearer",
+  "user": {
+    "id": 2,
+    "name": "Mansour",
+    "email": "mansour@pissarde.com",
+    "employee_code": "EMP-0002",
+    "phone": "0968670068",
+    "role": {
+      "value": "supervisor",
+      "label": "Supervisor"
+    },
+    "employee_type": {
+      "value": "administrative",
+      "label": "Administrative"
+    },
+    "work_type": {
+      "value": "in_office",
+      "label": "In-Office (حضوري)",
+      "requires_qr": true
+    },
+    "branch": {
+      "id": 1,
+      "name": "first branch",
+      "code": "BUR-01",
+      "latitude": 41.006381,
+      "longitude": 28.9758715,
+      "geofence_radius_meters": 100
+    },
+    "supervisor": null,
+    "shift": {
+      "id": 1,
+      "name": "first shift",
+      "code": "SHIFT-01",
+      "grace_period_minutes": 15,
+      "weekly_schedule": [
+        {
+          "id": 1,
+          "start_time": "08:00",
+          "end_time": "17:00"
+        },
+        {
+          "id": 2,
+          "start_time": "08:00",
+          "end_time": "17:00"
+        },
+        {
+          "id": 3,
+          "start_time": "08:00",
+          "end_time": "17:00"
+        },
+        {
+          "id": 4,
+          "start_time": "08:00",
+          "end_time": "17:00"
+        },
+        {
+          "id": 5,
+          "start_time": "08:00",
+          "end_time": "17:00"
+        },
+        {
+          "id": 6,
+          "start_time": "08:00",
+          "end_time": "13:00"
+        }
+      ]
+    },
+    "duty_authorized_branch_ids": null
+  },
+  "success": true
 }

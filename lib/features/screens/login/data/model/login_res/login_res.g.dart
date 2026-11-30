@@ -37,12 +37,11 @@ _$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
       branch: json['branch'] == null
           ? null
           : Branch.fromJson(json['branch'] as Map<String, dynamic>),
+      supervisor: json['supervisor'],
       shift: json['shift'] == null
           ? null
           : Shift.fromJson(json['shift'] as Map<String, dynamic>),
       duty_authorized_branch_ids: json['duty_authorized_branch_ids'],
-      is_active: json['is_active'] as bool,
-      created_at: json['created_at'] as String,
     );
 
 Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
@@ -56,35 +55,9 @@ Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
       'employee_type': instance.employee_type.toJson(),
       'work_type': instance.work_type.toJson(),
       'branch': instance.branch?.toJson(),
+      'supervisor': instance.supervisor,
       'shift': instance.shift?.toJson(),
       'duty_authorized_branch_ids': instance.duty_authorized_branch_ids,
-      'is_active': instance.is_active,
-      'created_at': instance.created_at,
-    };
-
-_$ShiftImpl _$$ShiftImplFromJson(Map<String, dynamic> json) => _$ShiftImpl(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String,
-      code: json['code'] as String,
-      start_time: json['start_time'] as String,
-      end_time: json['end_time'] as String,
-      is_overnight: json['is_overnight'] as bool,
-      grace_period_minutes: (json['grace_period_minutes'] as num).toInt(),
-      working_days: (json['working_days'] as List<dynamic>)
-          .map((e) => (e as num).toInt())
-          .toList(),
-    );
-
-Map<String, dynamic> _$$ShiftImplToJson(_$ShiftImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'code': instance.code,
-      'start_time': instance.start_time,
-      'end_time': instance.end_time,
-      'is_overnight': instance.is_overnight,
-      'grace_period_minutes': instance.grace_period_minutes,
-      'working_days': instance.working_days,
     };
 
 _$RoleImpl _$$RoleImplFromJson(Map<String, dynamic> json) => _$RoleImpl(
@@ -141,4 +114,40 @@ Map<String, dynamic> _$$BranchImplToJson(_$BranchImpl instance) =>
       'latitude': instance.latitude,
       'longitude': instance.longitude,
       'geofence_radius_meters': instance.geofence_radius_meters,
+    };
+
+_$ShiftImpl _$$ShiftImplFromJson(Map<String, dynamic> json) => _$ShiftImpl(
+      id: (json['id'] as num).toInt(),
+      name: json['name'] as String,
+      code: json['code'] as String,
+      grace_period_minutes: (json['grace_period_minutes'] as num).toInt(),
+      weekly_schedule: (json['weekly_schedule'] as List<dynamic>)
+          .map((e) => WeeklyscheduleItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$$ShiftImplToJson(_$ShiftImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'code': instance.code,
+      'grace_period_minutes': instance.grace_period_minutes,
+      'weekly_schedule':
+          instance.weekly_schedule.map((e) => e.toJson()).toList(),
+    };
+
+_$WeeklyscheduleItemImpl _$$WeeklyscheduleItemImplFromJson(
+        Map<String, dynamic> json) =>
+    _$WeeklyscheduleItemImpl(
+      id: (json['id'] as num).toInt(),
+      start_time: json['start_time'] as String?,
+      end_time: json['end_time'] as String?,
+    );
+
+Map<String, dynamic> _$$WeeklyscheduleItemImplToJson(
+        _$WeeklyscheduleItemImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'start_time': instance.start_time,
+      'end_time': instance.end_time,
     };

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:newf/core/constants/app_constant.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
@@ -11,6 +13,7 @@ import 'package:newf/features/screens/login/data/repo/base_login_repo.dart';
 import '../../../../../core/api_helper/caller_tag.dart';
 import '../../../../../core/shared/methods/no_parameter.dart';
 import '../model/login_req_param.dart';
+import '../model/shift_reusable_transformer.dart';
 
 /// Concrete remote implementation of [BaseLoginRepo].
 class LoginRemoteRepo implements BaseLoginRepo {
@@ -29,7 +32,7 @@ class LoginRemoteRepo implements BaseLoginRepo {
         cancelToken: cancelToken,
         caller: callerTag()
       ),
-      asObject: LoginRes.fromJson,
+      asObject: (map)=>LoginRes.fromJson(transformShiftSchedules(map)),
     );
   }
 
@@ -47,7 +50,6 @@ class LoginRemoteRepo implements BaseLoginRepo {
         caller: callerTag(),
       ),
     asObject: (json) =>   true,
-    // asObject: (json) => json['status'] == true || json['success'] == true,
     );
   }
 
@@ -63,9 +65,10 @@ class LoginRemoteRepo implements BaseLoginRepo {
         caller: callerTag(),
       ),
       asObject: (json) => User.fromJson(
-        json.containsKey('user') && json['user'] is Map<String, dynamic>
-            ? json['user'] as Map<String, dynamic>
-            : json,
+          transformShiftSchedules( json.containsKey('user') && json['user'] is Map<String, dynamic>
+              ? json['user'] as Map<String, dynamic>
+              : json)
+       ,
       ),
     );
   }

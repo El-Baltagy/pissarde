@@ -10,7 +10,7 @@ _$ShiftCreatingResImpl _$$ShiftCreatingResImplFromJson(
         Map<String, dynamic> json) =>
     _$ShiftCreatingResImpl(
       message: json['message'] as String,
-      shift: ShiftItem.fromJson(json['shift'] as Map<String, dynamic>),
+      shift: Shift.fromJson(json['shift'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$ShiftCreatingResImplToJson(

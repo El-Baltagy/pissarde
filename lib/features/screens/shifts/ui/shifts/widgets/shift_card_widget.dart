@@ -8,9 +8,8 @@ import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/shifts/controller/shifts_cubit.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/2-delete_shift_req_param.dart';
-import 'package:newf/features/screens/shifts/data/model/shifts/get_all_shifts_res/get_all_shifts_res.dart';
-
-import '../../../../../../core/shared/methods/date_helper.dart';
+ import '../../../../../../core/shared/methods/date_helper.dart';
+import '../../../../login/data/model/login_res/login_res.dart';
 
 /// Displays summary information for a single shift with edit and delete actions.
 class ShiftCardWidget extends StatelessWidget {
@@ -20,7 +19,7 @@ class ShiftCardWidget extends StatelessWidget {
     required this.shiftsCubit,
   });
 
-  final ShiftItem shift;
+  final Shift shift;
   final ShiftsCubit shiftsCubit;
 
   @override

@@ -2,6 +2,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../../login/data/model/login_res/login_res.dart';
+
 part 'get_all_shifts_res.freezed.dart';
 part 'get_all_shifts_res.g.dart';
 
@@ -10,7 +12,7 @@ class GetAllShiftsRes with _$GetAllShiftsRes, EquatableMixin {
   const GetAllShiftsRes._();
   @JsonSerializable(explicitToJson: true)
   const factory GetAllShiftsRes({
-    required List<ShiftItem> data,
+    required List<Shift> data,
   }) = _GetAllShiftsRes;
 
   factory GetAllShiftsRes.fromJson(Map<String, dynamic> json) => _$GetAllShiftsResFromJson(json);
@@ -22,46 +24,5 @@ class GetAllShiftsRes with _$GetAllShiftsRes, EquatableMixin {
 
 }
 
-@freezed
-class ShiftItem with _$ShiftItem, EquatableMixin {
-  const ShiftItem._();
-  @JsonSerializable(explicitToJson: true)
-  const factory ShiftItem({
-    required int id,
-    required String name,
-    required String code,
-    required String start_time,
-    required String end_time,
-    required bool is_overnight,
-    required int grace_period_minutes,
-    required int checkin_window_start_minutes,
-    required int checkin_window_end_minutes,
-    required int break_duration_minutes,
-    required List<int> working_days,
-    required bool is_active,
-    required int? employees_count,
-    required String created_at,
-  }) = _ShiftItem;
 
-  factory ShiftItem.fromJson(Map<String, dynamic> json) => _$ShiftItemFromJson(json);
-
-  @override
-  List<Object?> get props => [
-    id,
-    name,
-    code,
-    start_time,
-    end_time,
-    is_overnight,
-    grace_period_minutes,
-    checkin_window_start_minutes,
-    checkin_window_end_minutes,
-    break_duration_minutes,
-    working_days,
-    is_active,
-    employees_count,
-    created_at,
-  ];
-
-}
 

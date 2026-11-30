@@ -21,7 +21,7 @@ ShiftCreatingRes _$ShiftCreatingResFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$ShiftCreatingRes {
   String get message => throw _privateConstructorUsedError;
-  ShiftItem get shift => throw _privateConstructorUsedError;
+  Shift get shift => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -35,9 +35,9 @@ abstract class $ShiftCreatingResCopyWith<$Res> {
           ShiftCreatingRes value, $Res Function(ShiftCreatingRes) then) =
       _$ShiftCreatingResCopyWithImpl<$Res, ShiftCreatingRes>;
   @useResult
-  $Res call({String message, ShiftItem shift});
+  $Res call({String message, Shift shift});
 
-  $ShiftItemCopyWith<$Res> get shift;
+  $ShiftCopyWith<$Res> get shift;
 }
 
 /// @nodoc
@@ -64,14 +64,14 @@ class _$ShiftCreatingResCopyWithImpl<$Res, $Val extends ShiftCreatingRes>
       shift: null == shift
           ? _value.shift
           : shift // ignore: cast_nullable_to_non_nullable
-              as ShiftItem,
+              as Shift,
     ) as $Val);
   }
 
   @override
   @pragma('vm:prefer-inline')
-  $ShiftItemCopyWith<$Res> get shift {
-    return $ShiftItemCopyWith<$Res>(_value.shift, (value) {
+  $ShiftCopyWith<$Res> get shift {
+    return $ShiftCopyWith<$Res>(_value.shift, (value) {
       return _then(_value.copyWith(shift: value) as $Val);
     });
   }
@@ -85,10 +85,10 @@ abstract class _$$ShiftCreatingResImplCopyWith<$Res>
       __$$ShiftCreatingResImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String message, ShiftItem shift});
+  $Res call({String message, Shift shift});
 
   @override
-  $ShiftItemCopyWith<$Res> get shift;
+  $ShiftCopyWith<$Res> get shift;
 }
 
 /// @nodoc
@@ -113,7 +113,7 @@ class __$$ShiftCreatingResImplCopyWithImpl<$Res>
       shift: null == shift
           ? _value.shift
           : shift // ignore: cast_nullable_to_non_nullable
-              as ShiftItem,
+              as Shift,
     ));
   }
 }
@@ -131,7 +131,7 @@ class _$ShiftCreatingResImpl extends _ShiftCreatingRes {
   @override
   final String message;
   @override
-  final ShiftItem shift;
+  final Shift shift;
 
   @JsonKey(ignore: true)
   @override
@@ -151,7 +151,7 @@ class _$ShiftCreatingResImpl extends _ShiftCreatingRes {
 abstract class _ShiftCreatingRes extends ShiftCreatingRes {
   const factory _ShiftCreatingRes(
       {required final String message,
-      required final ShiftItem shift}) = _$ShiftCreatingResImpl;
+      required final Shift shift}) = _$ShiftCreatingResImpl;
   const _ShiftCreatingRes._() : super._();
 
   factory _ShiftCreatingRes.fromJson(Map<String, dynamic> json) =
@@ -160,7 +160,7 @@ abstract class _ShiftCreatingRes extends ShiftCreatingRes {
   @override
   String get message;
   @override
-  ShiftItem get shift;
+  Shift get shift;
   @override
   @JsonKey(ignore: true)
   _$$ShiftCreatingResImplCopyWith<_$ShiftCreatingResImpl> get copyWith =>

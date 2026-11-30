@@ -16,6 +16,7 @@ import 'package:newf/features/screens/splash/ui/splash_screen.dart';
 
 import '../../features/screens/home/controller/home_cubit.dart';
 import '../../features/screens/login/controller/login_cubit.dart';
+import '../../features/screens/login/data/model/login_res/login_res.dart';
 import '../../features/screens/notifications/controller/notifications_cubit.dart';
 import '../storage/storage_helper.dart';
 import 'package:newf/features/screens/shifts/ui/AddEditShift/AddEditShift_screen.dart';

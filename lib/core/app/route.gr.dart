@@ -488,7 +488,7 @@ class AddEditShiftRoute extends PageRouteInfo<AddEditShiftRouteArgs> {
 class AddEditShiftRouteArgs {
   const AddEditShiftRouteArgs({this.shiftsCubit, this.shiftItem});
   final ShiftsCubit? shiftsCubit;
-  final ShiftItem? shiftItem;
+  final Shift? shiftItem;
   static AddEditShiftRouteArgs noArgs() => const AddEditShiftRouteArgs();
 }
 

@@ -2,6 +2,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../../login/data/model/login_res/login_res.dart';
 import '../get_all_shifts_res/get_all_shifts_res.dart';
 
 part 'shift_creating_res.freezed.dart';
@@ -13,7 +14,7 @@ class ShiftCreatingRes with _$ShiftCreatingRes, EquatableMixin {
   @JsonSerializable(explicitToJson: true)
   const factory ShiftCreatingRes({
     required String message,
-    required ShiftItem shift,
+    required Shift shift,
   }) = _ShiftCreatingRes;
 
   factory ShiftCreatingRes.fromJson(Map<String, dynamic> json) => _$ShiftCreatingResFromJson(json);

@@ -62,23 +62,7 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
             spacing: AppSizes.s16,
             children: [
               _buildStatusBanner(context, data),
-              _buildInfoCard(
-                context,
-                icon: Icons.schedule_outlined,
-                title: 'shift'.tr(),
-                rows: [
-                  (label: 'shift_name'.tr(), value: data.shift.name),
-                  (label: 'shift_code'.tr(), value: data.shift.code),
-                  (
-                    label: 'shift_hours_label'.tr(),
-                    value: '${DateTimeHelper.toHourMinute(data.shift.start_time)} - ${DateTimeHelper.toHourMinute(data.shift.end_time)}',
-                  ),
-                  (
-                    label: 'grace_period'.tr(),
-                    value: '${data.shift.grace_period_minutes} min',
-                  ),
-                ],
-              ),
+              _buildShiftCard(context, data),
               _buildInfoCard(
                 context,
                 icon: Icons.location_city_outlined,
@@ -157,11 +141,110 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
     );
   }
 
+  Widget _buildShiftCard(BuildContext context, CheckInTodayStatusRes data) {
+    final parsedDate = DateTime.tryParse(data.date);
+    final todayDayIndex =
+        parsedDate != null ? (parsedDate.weekday + 1) % 7 : null;
+    final locale = context.locale.languageCode;
+    final schedule = data.shift.weekly_schedule;
+
+    return _buildInfoCard(
+      context,
+      icon: Icons.schedule_outlined,
+      title: 'shift'.tr(),
+      rows: [
+        (label: 'shift_name'.tr(), value: data.shift.name),
+        (label: 'shift_code'.tr(), value: data.shift.code),
+        (
+          label: 'grace_period'.tr(),
+          value: '${data.shift.grace_period_minutes} min',
+        ),
+      ],
+      footer: schedule.isEmpty
+          ? null
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSizes.s8,
+              children: [
+                const Divider(height: AppSizes.s1, color: AppColors.cardBorder),
+                Text(
+                  'shift_hours_label'.tr(),
+                  style: AppTextStyles.font13Medium.copyWith(
+                    color: AppColors.lightTextSecondary,
+                  ),
+                ),
+                ...schedule.map((item) {
+                  final isToday =
+                      todayDayIndex != null && item.id % 7 == todayDayIndex;
+                  final dayName = DateTimeHelper.getWeekdayName(
+                    item.id,
+                    locale: locale,
+                    isShort: false,
+                  );
+                  final hasHours =
+                      item.start_time != null && item.end_time != null;
+                  final timeRange = hasHours
+                      ? '${DateTimeHelper.toHourMinute(item.start_time!)} - ${DateTimeHelper.toHourMinute(item.end_time!)}'
+                      : '—';
+
+                  return Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppPadding.p10,
+                      vertical: AppPadding.p8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isToday
+                          ? AppColors.roleSwitchBg
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(AppSizes.r8),
+                      border: isToday
+                          ? Border.all(
+                              color: context.theme.primaryColor.withValues(
+                                alpha: 0.3,
+                              ),
+                            )
+                          : null,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          dayName,
+                          style: AppTextStyles.font13Medium.copyWith(
+                            color: isToday
+                                ? context.theme.primaryColor
+                                : AppColors.lightTextPrimary,
+                            fontWeight:
+                                isToday ? FontWeight.w700 : FontWeight.w500,
+                          ),
+                        ),
+                        Text(
+                          timeRange,
+                          style: AppTextStyles.font13Medium.copyWith(
+                            color: !hasHours
+                                ? AppColors.lightTextSecondary
+                                : isToday
+                                    ? context.theme.primaryColor
+                                    : AppColors.lightTextPrimary,
+                            fontWeight:
+                                isToday ? FontWeight.w700 : FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
+              ],
+            ),
+    );
+  }
+
   Widget _buildInfoCard(
     BuildContext context, {
     required IconData icon,
     required String title,
     required List<({String label, String value})> rows,
+    Widget? footer,
   }) {
     return Container(
       padding: const EdgeInsets.all(AppPadding.p16),
@@ -217,6 +300,7 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
               ],
             ),
           ),
+          if (footer != null) footer,
         ],
       ),
     );

@@ -24,14 +24,16 @@ _$SupervisortemImpl _$$SupervisortemImplFromJson(Map<String, dynamic> json) =>
     _$SupervisortemImpl(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
-      email: json['email'] as String,
+      email: json['email'] as String?,
       employee_code: json['employee_code'] as String,
-      phone: json['phone'] as String,
+      phone: json['phone'] as String?,
       role: Role.fromJson(json['role'] as Map<String, dynamic>),
       employee_type:
           Employeetype.fromJson(json['employee_type'] as Map<String, dynamic>),
       work_type: Worktype.fromJson(json['work_type'] as Map<String, dynamic>),
-      branch: Branch.fromJson(json['branch'] as Map<String, dynamic>),
+      branch: json['branch'] == null
+          ? null
+          : Branch.fromJson(json['branch'] as Map<String, dynamic>),
       is_active: json['is_active'] as bool,
       created_at: json['created_at'] as String,
     );
@@ -46,7 +48,7 @@ Map<String, dynamic> _$$SupervisortemImplToJson(_$SupervisortemImpl instance) =>
       'role': instance.role.toJson(),
       'employee_type': instance.employee_type.toJson(),
       'work_type': instance.work_type.toJson(),
-      'branch': instance.branch.toJson(),
+      'branch': instance.branch?.toJson(),
       'is_active': instance.is_active,
       'created_at': instance.created_at,
     };

@@ -29,13 +29,13 @@ class Supervisortem with _$Supervisortem, EquatableMixin {
   const factory Supervisortem({
     required int id,
     required String name,
-    required String email,
+    required String? email,
     required String employee_code,
-    required String phone,
+    required String? phone,
     required Role role,
     required Employeetype employee_type,
     required Worktype work_type,
-    required Branch branch,
+    required Branch? branch,
     required bool is_active,
     required String created_at,
   }) = _Supervisortem;

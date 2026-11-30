@@ -29,7 +29,7 @@ class SupervisorSelectorWidget extends StatelessWidget {
                 (state is Success<GetSupervisorsList>
                         ? state.data!.data
                         : <Supervisortem>[])
-                    .where((element) => element.branch.id == value.firstOrNull)
+                    .where((element) => element.branch?.id == value.firstOrNull)
                     .toList();
             List<UIApiKeys<String>> list = .generate(
               supervisors.length,

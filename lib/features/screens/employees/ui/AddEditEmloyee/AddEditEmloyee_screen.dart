@@ -161,7 +161,7 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                       ShiftSelectorWidget(
                         selectedNotifier: selectedShiftNotifier,
                         field: listFileds[7],
-                        preselectId: widget.args.employeeItem?.shift.id
+                        preselectId: widget.args.employeeItem?.shift?.id
                             .toString(),
                       ),
 
@@ -192,7 +192,7 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
         BranchSelector(
           selectedNotifier: selectedBranchNotifier,
           field: listFileds[8],
-          preselectId: widget.args.employeeItem?.branch.id.toString(),
+          preselectId: widget.args.employeeItem?.branch?.id.toString(),
         ),
         ValueListenableBuilder(
           valueListenable: selectedRoleNotifier,

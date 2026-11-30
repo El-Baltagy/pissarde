@@ -152,13 +152,13 @@ Supervisortem _$SupervisortemFromJson(Map<String, dynamic> json) {
 mixin _$Supervisortem {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  String get email => throw _privateConstructorUsedError;
+  String? get email => throw _privateConstructorUsedError;
   String get employee_code => throw _privateConstructorUsedError;
-  String get phone => throw _privateConstructorUsedError;
+  String? get phone => throw _privateConstructorUsedError;
   Role get role => throw _privateConstructorUsedError;
   Employeetype get employee_type => throw _privateConstructorUsedError;
   Worktype get work_type => throw _privateConstructorUsedError;
-  Branch get branch => throw _privateConstructorUsedError;
+  Branch? get branch => throw _privateConstructorUsedError;
   bool get is_active => throw _privateConstructorUsedError;
   String get created_at => throw _privateConstructorUsedError;
 
@@ -177,20 +177,20 @@ abstract class $SupervisortemCopyWith<$Res> {
   $Res call(
       {int id,
       String name,
-      String email,
+      String? email,
       String employee_code,
-      String phone,
+      String? phone,
       Role role,
       Employeetype employee_type,
       Worktype work_type,
-      Branch branch,
+      Branch? branch,
       bool is_active,
       String created_at});
 
   $RoleCopyWith<$Res> get role;
   $EmployeetypeCopyWith<$Res> get employee_type;
   $WorktypeCopyWith<$Res> get work_type;
-  $BranchCopyWith<$Res> get branch;
+  $BranchCopyWith<$Res>? get branch;
 }
 
 /// @nodoc
@@ -208,13 +208,13 @@ class _$SupervisortemCopyWithImpl<$Res, $Val extends Supervisortem>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? email = null,
+    Object? email = freezed,
     Object? employee_code = null,
-    Object? phone = null,
+    Object? phone = freezed,
     Object? role = null,
     Object? employee_type = null,
     Object? work_type = null,
-    Object? branch = null,
+    Object? branch = freezed,
     Object? is_active = null,
     Object? created_at = null,
   }) {
@@ -227,18 +227,18 @@ class _$SupervisortemCopyWithImpl<$Res, $Val extends Supervisortem>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      email: null == email
+      email: freezed == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       employee_code: null == employee_code
           ? _value.employee_code
           : employee_code // ignore: cast_nullable_to_non_nullable
               as String,
-      phone: null == phone
+      phone: freezed == phone
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       role: null == role
           ? _value.role
           : role // ignore: cast_nullable_to_non_nullable
@@ -251,10 +251,10 @@ class _$SupervisortemCopyWithImpl<$Res, $Val extends Supervisortem>
           ? _value.work_type
           : work_type // ignore: cast_nullable_to_non_nullable
               as Worktype,
-      branch: null == branch
+      branch: freezed == branch
           ? _value.branch
           : branch // ignore: cast_nullable_to_non_nullable
-              as Branch,
+              as Branch?,
       is_active: null == is_active
           ? _value.is_active
           : is_active // ignore: cast_nullable_to_non_nullable
@@ -292,8 +292,12 @@ class _$SupervisortemCopyWithImpl<$Res, $Val extends Supervisortem>
 
   @override
   @pragma('vm:prefer-inline')
-  $BranchCopyWith<$Res> get branch {
-    return $BranchCopyWith<$Res>(_value.branch, (value) {
+  $BranchCopyWith<$Res>? get branch {
+    if (_value.branch == null) {
+      return null;
+    }
+
+    return $BranchCopyWith<$Res>(_value.branch!, (value) {
       return _then(_value.copyWith(branch: value) as $Val);
     });
   }
@@ -310,13 +314,13 @@ abstract class _$$SupervisortemImplCopyWith<$Res>
   $Res call(
       {int id,
       String name,
-      String email,
+      String? email,
       String employee_code,
-      String phone,
+      String? phone,
       Role role,
       Employeetype employee_type,
       Worktype work_type,
-      Branch branch,
+      Branch? branch,
       bool is_active,
       String created_at});
 
@@ -327,7 +331,7 @@ abstract class _$$SupervisortemImplCopyWith<$Res>
   @override
   $WorktypeCopyWith<$Res> get work_type;
   @override
-  $BranchCopyWith<$Res> get branch;
+  $BranchCopyWith<$Res>? get branch;
 }
 
 /// @nodoc
@@ -343,13 +347,13 @@ class __$$SupervisortemImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? email = null,
+    Object? email = freezed,
     Object? employee_code = null,
-    Object? phone = null,
+    Object? phone = freezed,
     Object? role = null,
     Object? employee_type = null,
     Object? work_type = null,
-    Object? branch = null,
+    Object? branch = freezed,
     Object? is_active = null,
     Object? created_at = null,
   }) {
@@ -362,18 +366,18 @@ class __$$SupervisortemImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      email: null == email
+      email: freezed == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       employee_code: null == employee_code
           ? _value.employee_code
           : employee_code // ignore: cast_nullable_to_non_nullable
               as String,
-      phone: null == phone
+      phone: freezed == phone
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       role: null == role
           ? _value.role
           : role // ignore: cast_nullable_to_non_nullable
@@ -386,10 +390,10 @@ class __$$SupervisortemImplCopyWithImpl<$Res>
           ? _value.work_type
           : work_type // ignore: cast_nullable_to_non_nullable
               as Worktype,
-      branch: null == branch
+      branch: freezed == branch
           ? _value.branch
           : branch // ignore: cast_nullable_to_non_nullable
-              as Branch,
+              as Branch?,
       is_active: null == is_active
           ? _value.is_active
           : is_active // ignore: cast_nullable_to_non_nullable
@@ -428,11 +432,11 @@ class _$SupervisortemImpl extends _Supervisortem {
   @override
   final String name;
   @override
-  final String email;
+  final String? email;
   @override
   final String employee_code;
   @override
-  final String phone;
+  final String? phone;
   @override
   final Role role;
   @override
@@ -440,7 +444,7 @@ class _$SupervisortemImpl extends _Supervisortem {
   @override
   final Worktype work_type;
   @override
-  final Branch branch;
+  final Branch? branch;
   @override
   final bool is_active;
   @override
@@ -464,13 +468,13 @@ abstract class _Supervisortem extends Supervisortem {
   const factory _Supervisortem(
       {required final int id,
       required final String name,
-      required final String email,
+      required final String? email,
       required final String employee_code,
-      required final String phone,
+      required final String? phone,
       required final Role role,
       required final Employeetype employee_type,
       required final Worktype work_type,
-      required final Branch branch,
+      required final Branch? branch,
       required final bool is_active,
       required final String created_at}) = _$SupervisortemImpl;
   const _Supervisortem._() : super._();
@@ -483,11 +487,11 @@ abstract class _Supervisortem extends Supervisortem {
   @override
   String get name;
   @override
-  String get email;
+  String? get email;
   @override
   String get employee_code;
   @override
-  String get phone;
+  String? get phone;
   @override
   Role get role;
   @override
@@ -495,7 +499,7 @@ abstract class _Supervisortem extends Supervisortem {
   @override
   Worktype get work_type;
   @override
-  Branch get branch;
+  Branch? get branch;
   @override
   bool get is_active;
   @override

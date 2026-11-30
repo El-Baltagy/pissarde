@@ -97,7 +97,7 @@ class EmployeeCardWidget extends StatelessWidget {
             Row(
               spacing: AppSizes.s16,
               children: [
-                if (employee.phone.isNotEmpty)
+                if (employee.phone?.isNotEmpty==true)
                   Row(
                     spacing: AppSizes.s4,
                     children: [
@@ -107,12 +107,12 @@ class EmployeeCardWidget extends StatelessWidget {
                         color: AppColors.contractorGreyText,
                       ),
                       Text(
-                        employee.phone,
+                        employee.phone??'',
                         style: AppTextStyles.font12Regular,
                       ),
                     ],
                   ),
-                if (employee.branch.name.isNotEmpty)
+                if (employee.branch?.name.isNotEmpty==true)
                   Row(
                     spacing: AppSizes.s4,
                     children: [
@@ -122,7 +122,7 @@ class EmployeeCardWidget extends StatelessWidget {
                         color: AppColors.contractorGreyText,
                       ),
                       Text(
-                        employee.branch.name,
+                        employee.branch?.name??'',
                         style: AppTextStyles.font12Regular,
                       ),
                     ],

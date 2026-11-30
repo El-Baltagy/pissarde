@@ -41,7 +41,7 @@ class DataItem with _$DataItem, EquatableMixin {
     required Role role,
     required Employeetype employee_type,
     required Worktype work_type,
-    required Branch branch,
+    required Branch? branch,
     required Supervisor? supervisor,
     required Shift? shift,
     required dynamic duty_authorized_branch_ids,

@@ -51,9 +51,9 @@ abstract class AddEditEmloyeePageBaseState extends State<AddEditEmloyeePage> {
     final employee = widget.args.employeeItem;
     if (employee != null) {
       controllerName.text = employee.name;
-      controllerEmail.text = employee.email;
+      controllerEmail.text = employee.email??'';
       controllerCode.text = employee.employee_code;
-      controllerPhone.text = employee.phone;
+      controllerPhone.text = employee.phone??'';
       isActiveNotifier.value = employee.is_active;
     }
     Future.wait([

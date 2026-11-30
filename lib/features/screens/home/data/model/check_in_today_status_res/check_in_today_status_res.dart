@@ -2,7 +2,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
-import '../../../../employees/data/model/employees/create_employee_res/create_employee_res.dart';
+import '../../../../login/data/model/login_res/login_res.dart';
 
 part 'check_in_today_status_res.freezed.dart';
 part 'check_in_today_status_res.g.dart';

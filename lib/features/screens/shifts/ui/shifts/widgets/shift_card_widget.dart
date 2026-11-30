@@ -71,15 +71,15 @@ class ShiftCardWidget extends StatelessWidget {
                       horizontal: AppPadding.p8,
                       vertical: AppPadding.p4),
                   decoration: BoxDecoration(
-                    color: shift.is_active
+                    color: shift.is_active==true
                         ? AppColors.statusPresentBg
                         : AppColors.statusAbsentBg,
                     borderRadius: BorderRadius.circular(AppSizes.r8),
                   ),
                   child: Text(
-                    shift.is_active ? 'active'.tr() : 'inactive'.tr(),
+                    shift.is_active==true  ? 'active'.tr() : 'inactive'.tr(),
                     style: AppTextStyles.font11Bold.copyWith(
-                      color: shift.is_active
+                      color: shift.is_active==true
                           ? AppColors.statusPresentText
                           : AppColors.statusAbsentText,
                     ),

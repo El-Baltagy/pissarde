@@ -13,6 +13,7 @@ import 'package:newf/features/screens/shifts/data/model/shifts/2-delete_shift_re
 import '../../../../../core/api_helper/caller_tag.dart';
 import '../../../../../core/api_helper/response_handler.dart';
 import '../../../../../core/shared/methods/no_parameter.dart';
+import '../../../login/data/model/shift_reusable_transformer.dart';
 
 
 class ShiftsRemoteRepo implements BaseShiftsRepo {
@@ -46,7 +47,7 @@ class ShiftsRemoteRepo implements BaseShiftsRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: GetAllShiftsRes.fromJson,
+      asObject: (map) => GetAllShiftsRes.fromJson(transformShiftSchedules(map)),
     );
   }
 

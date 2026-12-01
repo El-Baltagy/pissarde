@@ -57,12 +57,13 @@ class DefaultFirebaseOptions {
     storageBucket: 'pissarde-658ca.firebasestorage.app',
   );
 
+
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAKbtfXsZTe0EsVcMsXjzIpzrWuT_ypGtk',
-    appId: '1:55826821946:ios:3ea0dde241dfe54f6c1603',
+    appId: '1:55826821946:ios:5b6907321b8ccfc86c1603',
     messagingSenderId: '55826821946',
     projectId: 'pissarde-658ca',
     storageBucket: 'pissarde-658ca.firebasestorage.app',
-    iosBundleId: 'com.app.pissarde',
+    iosBundleId: 'com.pissarde.app',
   );
 }

@@ -34,11 +34,11 @@ class HolidayItem with _$HolidayItem, EquatableMixin {
     required String start_date,
     required String end_date,
     required String type,
-    required bool is_company_wide,
+    required bool? is_company_wide,
     required dynamic branch_id,
     required String branch_name,
-    required bool is_recurring,
-    required String description,
+    required bool? is_recurring,
+    required String? description,
   }) = _HolidayItem;
 
   factory HolidayItem.fromJson(Map<String, dynamic> json) => _$HolidayItemFromJson(json);

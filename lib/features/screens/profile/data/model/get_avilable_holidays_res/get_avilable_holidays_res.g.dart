@@ -29,11 +29,11 @@ _$HolidayItemImpl _$$HolidayItemImplFromJson(Map<String, dynamic> json) =>
       start_date: json['start_date'] as String,
       end_date: json['end_date'] as String,
       type: json['type'] as String,
-      is_company_wide: json['is_company_wide'] as bool,
+      is_company_wide: json['is_company_wide'] as bool?,
       branch_id: json['branch_id'],
       branch_name: json['branch_name'] as String,
-      is_recurring: json['is_recurring'] as bool,
-      description: json['description'] as String,
+      is_recurring: json['is_recurring'] as bool?,
+      description: json['description'] as String?,
     );
 
 Map<String, dynamic> _$$HolidayItemImplToJson(_$HolidayItemImpl instance) =>

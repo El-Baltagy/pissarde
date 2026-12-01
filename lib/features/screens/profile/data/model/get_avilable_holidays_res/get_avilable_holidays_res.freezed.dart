@@ -178,11 +178,11 @@ mixin _$HolidayItem {
   String get start_date => throw _privateConstructorUsedError;
   String get end_date => throw _privateConstructorUsedError;
   String get type => throw _privateConstructorUsedError;
-  bool get is_company_wide => throw _privateConstructorUsedError;
+  bool? get is_company_wide => throw _privateConstructorUsedError;
   dynamic get branch_id => throw _privateConstructorUsedError;
   String get branch_name => throw _privateConstructorUsedError;
-  bool get is_recurring => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
+  bool? get is_recurring => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -202,11 +202,11 @@ abstract class $HolidayItemCopyWith<$Res> {
       String start_date,
       String end_date,
       String type,
-      bool is_company_wide,
+      bool? is_company_wide,
       dynamic branch_id,
       String branch_name,
-      bool is_recurring,
-      String description});
+      bool? is_recurring,
+      String? description});
 }
 
 /// @nodoc
@@ -227,11 +227,11 @@ class _$HolidayItemCopyWithImpl<$Res, $Val extends HolidayItem>
     Object? start_date = null,
     Object? end_date = null,
     Object? type = null,
-    Object? is_company_wide = null,
+    Object? is_company_wide = freezed,
     Object? branch_id = freezed,
     Object? branch_name = null,
-    Object? is_recurring = null,
-    Object? description = null,
+    Object? is_recurring = freezed,
+    Object? description = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -254,10 +254,10 @@ class _$HolidayItemCopyWithImpl<$Res, $Val extends HolidayItem>
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as String,
-      is_company_wide: null == is_company_wide
+      is_company_wide: freezed == is_company_wide
           ? _value.is_company_wide
           : is_company_wide // ignore: cast_nullable_to_non_nullable
-              as bool,
+              as bool?,
       branch_id: freezed == branch_id
           ? _value.branch_id
           : branch_id // ignore: cast_nullable_to_non_nullable
@@ -266,14 +266,14 @@ class _$HolidayItemCopyWithImpl<$Res, $Val extends HolidayItem>
           ? _value.branch_name
           : branch_name // ignore: cast_nullable_to_non_nullable
               as String,
-      is_recurring: null == is_recurring
+      is_recurring: freezed == is_recurring
           ? _value.is_recurring
           : is_recurring // ignore: cast_nullable_to_non_nullable
-              as bool,
-      description: null == description
+              as bool?,
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -292,11 +292,11 @@ abstract class _$$HolidayItemImplCopyWith<$Res>
       String start_date,
       String end_date,
       String type,
-      bool is_company_wide,
+      bool? is_company_wide,
       dynamic branch_id,
       String branch_name,
-      bool is_recurring,
-      String description});
+      bool? is_recurring,
+      String? description});
 }
 
 /// @nodoc
@@ -315,11 +315,11 @@ class __$$HolidayItemImplCopyWithImpl<$Res>
     Object? start_date = null,
     Object? end_date = null,
     Object? type = null,
-    Object? is_company_wide = null,
+    Object? is_company_wide = freezed,
     Object? branch_id = freezed,
     Object? branch_name = null,
-    Object? is_recurring = null,
-    Object? description = null,
+    Object? is_recurring = freezed,
+    Object? description = freezed,
   }) {
     return _then(_$HolidayItemImpl(
       id: null == id
@@ -342,10 +342,10 @@ class __$$HolidayItemImplCopyWithImpl<$Res>
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as String,
-      is_company_wide: null == is_company_wide
+      is_company_wide: freezed == is_company_wide
           ? _value.is_company_wide
           : is_company_wide // ignore: cast_nullable_to_non_nullable
-              as bool,
+              as bool?,
       branch_id: freezed == branch_id
           ? _value.branch_id
           : branch_id // ignore: cast_nullable_to_non_nullable
@@ -354,14 +354,14 @@ class __$$HolidayItemImplCopyWithImpl<$Res>
           ? _value.branch_name
           : branch_name // ignore: cast_nullable_to_non_nullable
               as String,
-      is_recurring: null == is_recurring
+      is_recurring: freezed == is_recurring
           ? _value.is_recurring
           : is_recurring // ignore: cast_nullable_to_non_nullable
-              as bool,
-      description: null == description
+              as bool?,
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -397,15 +397,15 @@ class _$HolidayItemImpl extends _HolidayItem {
   @override
   final String type;
   @override
-  final bool is_company_wide;
+  final bool? is_company_wide;
   @override
   final dynamic branch_id;
   @override
   final String branch_name;
   @override
-  final bool is_recurring;
+  final bool? is_recurring;
   @override
-  final String description;
+  final String? description;
 
   @JsonKey(ignore: true)
   @override
@@ -428,11 +428,11 @@ abstract class _HolidayItem extends HolidayItem {
       required final String start_date,
       required final String end_date,
       required final String type,
-      required final bool is_company_wide,
+      required final bool? is_company_wide,
       required final dynamic branch_id,
       required final String branch_name,
-      required final bool is_recurring,
-      required final String description}) = _$HolidayItemImpl;
+      required final bool? is_recurring,
+      required final String? description}) = _$HolidayItemImpl;
   const _HolidayItem._() : super._();
 
   factory _HolidayItem.fromJson(Map<String, dynamic> json) =
@@ -449,15 +449,15 @@ abstract class _HolidayItem extends HolidayItem {
   @override
   String get type;
   @override
-  bool get is_company_wide;
+  bool? get is_company_wide;
   @override
   dynamic get branch_id;
   @override
   String get branch_name;
   @override
-  bool get is_recurring;
+  bool? get is_recurring;
   @override
-  String get description;
+  String? get description;
   @override
   @JsonKey(ignore: true)
   _$$HolidayItemImplCopyWith<_$HolidayItemImpl> get copyWith =>

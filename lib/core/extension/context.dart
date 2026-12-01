@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:newf/core/shared/widgets/app_toast.dart';
 
 extension AppRouterExtension on BuildContext {
   /// Access the [StackRouter] from any [BuildContext].
@@ -57,20 +58,22 @@ extension AppRouterExtension on BuildContext {
 //       backgroundColor: backgroundColor  ,
 //     ),
 //   );
-  Future<void> showToast( String? message, {
-  Color? textColor,
-  Color? backgroundColor,
-    bool isSuccess=true,
-  ToastGravity  gravity= .BOTTOM})async {
-    if(message==null)return ;
-    await Fluttertoast.showToast(
-        msg: message,
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: gravity  ,
-        timeInSecForIosWeb: 3,
-        backgroundColor: backgroundColor?? (isSuccess?theme.primaryColor:theme.colorScheme.error),
-        textColor: textColor?? theme.scaffoldBackgroundColor,
-        fontSize: 16.0);
+  Future<void> showToast(
+    String? message, {
+    Color? textColor,
+    Color? backgroundColor,
+    bool isSuccess = true,
+    ToastGravity gravity = .BOTTOM,
+  }) async {
+    if (message == null) return;
+    AppToast.show(
+      this,
+      message: message,
+      textColor: textColor,
+      backgroundColor: backgroundColor,
+      isSuccess: isSuccess,
+      gravity: gravity,
+    );
   }
 
 

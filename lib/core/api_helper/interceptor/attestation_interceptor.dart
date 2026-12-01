@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:newf/core/api_helper/interceptor/attestation_service.dart';
 
 class AttestationInterceptor extends Interceptor {
-  final AttestationService _attestationService = AttestationService();
+  // final AttestationService _attestationService = AttestationService();
 
   @override
   Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
@@ -14,18 +14,18 @@ class AttestationInterceptor extends Interceptor {
 
     final bool isCriticalEndpoint = options.path.contains('/auth') || options.path.contains('/payment');
 
-    if (isCriticalEndpoint) {
-      try {
-        final String nonce = DateTime.now().millisecondsSinceEpoch.toString();
-        final String token = await _attestationService.getAttestationToken(nonce);
-        options.headers['X-Hardware-Attestation'] = token;
-      } catch (e) {
-        return handler.reject(DioException(
-          requestOptions: options,
-          error: 'Security Policy Violation: Could not verify device hardware.',
-        ));
-      }
-    }
+    // if (isCriticalEndpoint) {
+    //   try {
+    //     final String nonce = DateTime.now().millisecondsSinceEpoch.toString();
+    //     final String token = await _attestationService.getAttestationToken(nonce);
+    //     options.headers['X-Hardware-Attestation'] = token;
+    //   } catch (e) {
+    //     return handler.reject(DioException(
+    //       requestOptions: options,
+    //       error: 'Security Policy Violation: Could not verify device hardware.',
+    //     ));
+    //   }
+    // }
 
     return handler.next(options);
   }

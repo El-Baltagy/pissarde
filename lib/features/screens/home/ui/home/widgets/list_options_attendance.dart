@@ -13,6 +13,12 @@ class ListOptionsAttendance extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<({IconData icon, String title, VoidCallback onTap})> items = [
+      (
+      icon: Icons.celebration_outlined,
+      title: 'official_holidays'.tr(),
+      onTap: () => context.router.push(OfficialHolidaysRoute(args: OfficialHolidaysRouteArgs( ))),
+      ),
+
       if(!StorageHelper.isAdmin)
       (
       icon: Icons.today_outlined,

@@ -21,7 +21,10 @@ class OfficialHolidaysPage extends StatefulWidget implements AutoRouteWrapper {
   final OfficialHolidaysRouteArgs args;
   @override
   Widget wrappedRoute(BuildContext context) {
-    return BlocProvider.value(value:args .profileCubit, child: this);
+    if(args .profileCubit==null){
+   return BlocProvider<ProfileCubit>(create: (context) => AppLocator()()(), child: this);
+    }
+    return BlocProvider.value(value:args .profileCubit!, child: this);
   }
 
   @override

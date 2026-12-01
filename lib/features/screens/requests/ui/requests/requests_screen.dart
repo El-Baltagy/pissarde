@@ -79,8 +79,8 @@ class _RequestsPageState extends RequestsPageBaseState {
               state is RequestsLoaded ? state.getLeaveTypesState : null,
           builder: (context, typeState) {
             return Padding(
-              padding: const EdgeInsets.only(bottom: 80),
-              child: FloatingActionButton(heroTag: null, 
+              padding:   EdgeInsets.only(bottom: context.bottomPadding+100),
+              child: FloatingActionButton(heroTag: null,
                 backgroundColor: context.theme.primaryColor,
                 onPressed: () async {
                   final types = typeState is Success

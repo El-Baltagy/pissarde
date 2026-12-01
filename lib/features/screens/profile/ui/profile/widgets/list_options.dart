@@ -24,11 +24,12 @@ class ListOptionsWidget extends StatelessWidget {
   title: 'branches'.tr(),
   onTap: () => context.router.push(BranchesRoute(args: BranchesRouteArgs(AppLocator()()()))),      ),
 ],
-      (
-        icon: Icons.celebration_outlined,
-        title: 'official_holidays'.tr(),
-        onTap: () => context.router.push(OfficialHolidaysRoute(args: OfficialHolidaysRouteArgs(profileCubit))),
-      ),
+      // (
+      //   icon: Icons.celebration_outlined,
+      //   title: 'official_holidays'.tr(),
+      //   onTap: () => context.router.push(OfficialHolidaysRoute(args: OfficialHolidaysRouteArgs(profileCubit))),
+      // ),
+
       (
         icon: Icons.privacy_tip_outlined,
         title: 'privacy_policy'.tr(),

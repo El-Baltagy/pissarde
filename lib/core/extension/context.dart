@@ -36,7 +36,8 @@ extension AppRouterExtension on BuildContext {
   bool get canPop => AutoRouter.of(this).canPop();
 
   void unfocus()=> FocusScope.of(this).unfocus();
-  // EdgeInsets get padding=> MediaQuery.of(this).padding;
+  EdgeInsets get padding=> MediaQuery.of(this).padding;
+  double get bottomPadding=> MediaQuery.of(this).viewInsets.bottom ;
   ThemeData get theme=> Theme.of(this);
   double get height=> MediaQuery.sizeOf(this).height;
   double get width=> MediaQuery.sizeOf(this).width;
@@ -71,6 +72,8 @@ extension AppRouterExtension on BuildContext {
         textColor: textColor?? theme.scaffoldBackgroundColor,
         fontSize: 16.0);
   }
+
+
   PageRouteBuilder<dynamic> _createRoute(
       Widget sc, {
         Curve curve = Curves.easeInOutCubicEmphasized,

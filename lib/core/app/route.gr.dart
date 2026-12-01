@@ -462,8 +462,8 @@ class OfficialHolidaysRoute extends PageRouteInfo<OfficialHolidaysRouteArgs> {
   PageInfo<OfficialHolidaysRouteArgs>(name);
 }
 class OfficialHolidaysRouteArgs {
-  const OfficialHolidaysRouteArgs( this.profileCubit);
-  final ProfileCubit profileCubit;
+  const OfficialHolidaysRouteArgs( [this.profileCubit]);
+  final ProfileCubit? profileCubit;
 }
 
 

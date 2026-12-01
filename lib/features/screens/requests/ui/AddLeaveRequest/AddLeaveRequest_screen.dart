@@ -51,37 +51,40 @@ class _AddLeaveRequestPageState extends AddLeaveRequestPageBaseState {
                 .copyWith(color: AppColors.roleSwitchSelectedBg),
           ),
         ),
-        body: Semantics(
-          label: 'Add leave request form',
-          child: Form(
-            key: formKey,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppPadding.p16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSizes.s16,
-                children: [
-                  const AddLeaveHeaderCardWidget(),
-                  LeaveTypeDropdownWidget(
-                    leaveTypes: widget.args.leaveTypes,
-                    selectedLeaveTypeId: selectedLeaveTypeId,
-                    onChanged: (val) => setState(() => selectedLeaveTypeId = val),
-                  ),
-                  LeaveDatePickerWidget(
-                    controllerStartDate: controllerStartDate,
-                    controllerEndDate: controllerEndDate,
-                    onPickStartDate: () => _pickDate(context, controllerStartDate),
-                    onPickEndDate: () =>
-                        _pickDate(context, controllerEndDate, isEnd: true),
-                  ),
-                  LeaveDetailsInputWidget(
-                    controllerReason: controllerReason,
-                    controllerEmergencyPhone: controllerEmergencyPhone,
-                  ),
-                  AddLeaveSubmitButtonWidget(
-                    onSubmit: _submit,
-                  ),
-                ],
+        body: SafeArea(
+          child: Semantics(
+            label: 'Add leave request form',
+            child: Form(
+              key: formKey,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppPadding.p16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: AppSizes.s16,
+                  children: [
+                    const AddLeaveHeaderCardWidget(),
+                    LeaveTypeDropdownWidget(
+                      leaveTypes: widget.args.leaveTypes,
+                      selectedLeaveTypeId: selectedLeaveTypeId,
+                      onChanged: (val) => setState(() => selectedLeaveTypeId = val),
+                    ),
+                    LeaveDatePickerWidget(
+                      controllerStartDate: controllerStartDate,
+                      controllerEndDate: controllerEndDate,
+                      onPickStartDate: () => _pickDate(context, controllerStartDate),
+                      onPickEndDate: () =>
+                          _pickDate(context, controllerEndDate, isEnd: true),
+                    ),
+                    LeaveDetailsInputWidget(
+                      controllerReason: controllerReason,
+                      controllerEmergencyPhone: controllerEmergencyPhone,
+                    ),
+                    AddLeaveSubmitButtonWidget(
+                      onSubmit: _submit,
+                    ),
+                    SizedBox.shrink()
+                  ],
+                ),
               ),
             ),
           ),

@@ -128,8 +128,8 @@ class LeaveDetailsInputWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                  validator: (val) =>
-                      (val == null || val.trim().isEmpty) ? 'emergency_phone_required'.tr() : null,
+                  // validator: (val) =>
+                  //     (val == null || val.trim().isEmpty) ? 'emergency_phone_required'.tr() : null,
                 ),
               ],
             ),

@@ -49,9 +49,9 @@ class HolidayCardWidget extends StatelessWidget {
                     spacing: AppSizes.s2,
                     children: [
                       Text(holiday.name, style: AppTextStyles.font14Bold),
-                      if (holiday.description.isNotEmpty)
+                      if (holiday.description?.isNotEmpty==true)
                         Text(
-                          holiday.description,
+                          holiday.description!,
                           style: AppTextStyles.font12Regular,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -60,7 +60,7 @@ class HolidayCardWidget extends StatelessWidget {
                   ),
                 ),
                 // ── Recurring badge ──────────────────────────────────
-                if (holiday.is_recurring)
+                if (holiday.is_recurring==true)
                   Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: AppPadding.p8, vertical: AppPadding.p4),
@@ -91,9 +91,9 @@ class HolidayCardWidget extends StatelessWidget {
               runSpacing: AppSizes.s6,
               children: [
                 _tagChip(  context,holiday.type),
-                if (holiday.is_company_wide)
+                if (holiday.is_company_wide==true)
                   _tagChip(  context,'company_wide'.tr()),
-                if (!holiday.is_company_wide && holiday.branch_name.isNotEmpty)
+                if ( holiday.is_company_wide==false && holiday.branch_name.isNotEmpty)
                   _tagChip(  context,holiday.branch_name),
               ],
             ),

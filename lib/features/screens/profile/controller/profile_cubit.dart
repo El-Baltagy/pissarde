@@ -11,6 +11,7 @@ import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_r
 import '../../../../core/base/base_service.dart';
 import '../../../../core/constants/app_constant.dart';
 import '../../../../core/shared/methods/no_parameter.dart';
+import '../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 
 part 'profile_state.dart';
 
@@ -66,7 +67,7 @@ class ProfileCubit extends BaseCubit<ProfileState> {
   Future<void> deleteAccountFunc(BaseRequestBackType baseRequestBackType,{DeleteAccountParameter? parameter}) async {
     await CancelManager.runCancelableFun(deleteAccountKeyCode, (token) async {
       await _service.deleteAccountServ(
-        RequestCallbackObserver<bool, DeleteAccountParameter>(
+        RequestCallbackObserver<DeleteShiftRes, DeleteAccountParameter>(
           baseRequestBackType: baseRequestBackType ,
           parameter: parameter,
           cancelToken: token,

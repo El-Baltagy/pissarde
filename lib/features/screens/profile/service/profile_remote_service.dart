@@ -8,6 +8,7 @@ import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_r
 
 import '../../../../core/base/base_service.dart';
 import '../../../../core/shared/methods/no_parameter.dart';
+import '../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 
 class ProfileRemoteService implements BaseProfileService {
   ProfileRemoteService(this._remoteRepo, this._localRepo);
@@ -43,7 +44,7 @@ class ProfileRemoteService implements BaseProfileService {
 
   @override
   Future<void> deleteAccountServ(
-    RequestCallbackObserver<bool, DeleteAccountParameter> requestInfo,
+    RequestCallbackObserver<DeleteShiftRes, DeleteAccountParameter> requestInfo,
   ) {
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.deleteAccountApi(

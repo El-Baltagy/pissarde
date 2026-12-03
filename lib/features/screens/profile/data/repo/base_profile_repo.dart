@@ -6,6 +6,7 @@ import 'package:newf/features/screens/profile/data/model/delete_account_paramete
 import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
 
 import '../../../../../core/shared/methods/no_parameter.dart';
+import '../../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 
 abstract class BaseProfileRepo extends BaseRepo {
   Future<Either<Failure, GetAvilableHolidaysRes>> getListHolidaysApi(
@@ -14,7 +15,7 @@ abstract class BaseProfileRepo extends BaseRepo {
   });
 
   /// Abstract contract — implemented by [ProfileRemoteRepo].
-  Future<Either<Failure, bool>> deleteAccountApi(
+  Future<Either<Failure, DeleteShiftRes>> deleteAccountApi(
     DeleteAccountParameter? parameter, {
     CancelToken? cancelToken,
   });

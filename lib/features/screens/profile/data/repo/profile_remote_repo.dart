@@ -10,6 +10,7 @@ import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_r
 import '../../../../../core/api_helper/caller_tag.dart';
 import '../../../../../core/api_helper/response_handler.dart';
 import '../../../../../core/shared/methods/no_parameter.dart';
+import '../../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 
 class ProfileRemoteRepo implements BaseProfileRepo {
   final DioHelper dio;
@@ -31,7 +32,7 @@ class ProfileRemoteRepo implements BaseProfileRepo {
   }
 
   @override
-  Future<Either<Failure, bool>> deleteAccountApi(
+  Future<Either<Failure, DeleteShiftRes>> deleteAccountApi(
     DeleteAccountParameter? parameter, {
     CancelToken? cancelToken,
   }) async {
@@ -42,7 +43,7 @@ class ProfileRemoteRepo implements BaseProfileRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: (_) => true,
+      asObject: DeleteShiftRes.fromJson,
     );
   }
 }

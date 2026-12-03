@@ -52,7 +52,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
       final activeSchedule = shift.weekly_schedule
           .where((e) => e.start_time != null && e.end_time != null)
           .toList()
-        ..sort((a, b) => a.id.compareTo(b.id));
+        ..sort((a, b) => a.id!.compareTo(b.id!));
       final firstSchedule =
           activeSchedule.isNotEmpty ? activeSchedule.first : null;
 
@@ -76,7 +76,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
       if (activeSchedule.isNotEmpty) {
         weeklyScheduleNotifier.value = {
           for (final item in activeSchedule)
-            item.id: WeeklyScheduleDayParam(
+            item.id!: WeeklyScheduleDayParam(
               start_time: DateTimeHelper.toHourMinute(item.start_time!),
               end_time: DateTimeHelper.toHourMinute(item.end_time!),
             ),

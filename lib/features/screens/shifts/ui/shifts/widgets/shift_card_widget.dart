@@ -262,12 +262,12 @@ class _WeeklyScheduleSelectorState extends State<_WeeklyScheduleSelector> {
   Widget build(BuildContext context) {
     final currentLocale = context.locale.languageCode;
     final sortedSchedule = [...widget.schedule]
-      ..sort((a, b) => a.id.compareTo(b.id));
+      ..sort((a, b) => a.id!.compareTo(b.id!));
     final selectedItem = sortedSchedule[_selectedIndex];
     final hasSelectedHours =
         selectedItem.start_time != null && selectedItem.end_time != null;
     final selectedDayName = DateTimeHelper.getWeekdayName(
-      selectedItem.id,
+      selectedItem.id!,
       locale: currentLocale,
       isShort: false,
     );
@@ -287,7 +287,7 @@ class _WeeklyScheduleSelectorState extends State<_WeeklyScheduleSelector> {
             final isSelected = index == _selectedIndex;
             final hasHours = item.start_time != null && item.end_time != null;
             final dayLabel = DateTimeHelper.getWeekdayName(
-              item.id,
+              item.id!,
               locale: currentLocale,
               isShort: true,
             );

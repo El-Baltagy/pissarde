@@ -3,6 +3,7 @@ import 'package:newf/features/screens/profile/data/model/delete_account_paramete
 import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
 
 import '../../../../core/shared/methods/no_parameter.dart';
+import '../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 
 abstract class BaseProfileService extends BaseService {
   Future<void> getListHolidaysServ(
@@ -11,6 +12,6 @@ abstract class BaseProfileService extends BaseService {
 
   /// Abstract contract — implemented by [ProfileRemoteService].
   Future<void> deleteAccountServ(
-    RequestCallbackObserver<bool, DeleteAccountParameter> requestInfo,
+    RequestCallbackObserver<DeleteShiftRes, DeleteAccountParameter> requestInfo,
   );
 }

@@ -176,9 +176,9 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
                 ),
                 ...(schedule??[]).map((item) {
                   final isToday =
-                      todayDayIndex != null && item.id % 7 == todayDayIndex;
+                      todayDayIndex != null && item.id! % 7 == todayDayIndex;
                   final dayName = DateTimeHelper.getWeekdayName(
-                    item.id,
+                    item.id!,
                     locale: locale,
                     isShort: false,
                   );

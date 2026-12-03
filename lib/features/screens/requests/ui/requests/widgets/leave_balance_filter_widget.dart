@@ -122,6 +122,10 @@ class LeaveBalanceFilterWidget extends StatelessWidget {
                     hint: 'from_month'.tr(),
                     value: effectiveFromMonth,
                     enabled: effectiveYear != null,
+                    onDisabledTap: () => context.showToast(
+                      'please_select_year_first'.tr(),
+                      isSuccess: false,
+                    ),
                     items: availableFromMonths
                         .map(
                           (m) => DropdownMenuItem<int>(
@@ -146,6 +150,12 @@ class LeaveBalanceFilterWidget extends StatelessWidget {
                     hint: 'to_month'.tr(),
                     value: effectiveToMonth,
                     enabled: effectiveFromMonth != null,
+                    onDisabledTap: () => context.showToast(
+                      effectiveYear == null
+                          ? 'please_select_year_first'.tr()
+                          : 'please_select_from_month_first'.tr(),
+                      isSuccess: false,
+                    ),
                     items: availableToMonths
                         .map(
                           (m) => DropdownMenuItem<int>(
@@ -217,6 +227,7 @@ class _FilterDropdown<T> extends StatelessWidget {
     required this.enabled,
     required this.items,
     required this.onChanged,
+    this.onDisabledTap,
   });
 
   final String label;
@@ -225,6 +236,7 @@ class _FilterDropdown<T> extends StatelessWidget {
   final bool enabled;
   final List<DropdownMenuItem<T>> items;
   final ValueChanged<T?> onChanged;
+  final VoidCallback? onDisabledTap;
 
   @override
   Widget build(BuildContext context) {
@@ -240,38 +252,45 @@ class _FilterDropdown<T> extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: AppPadding.p8),
-          decoration: BoxDecoration(
-            color: enabled
-                ? AppColors.metricContainerBg
-                : AppColors.lightSurface,
-            borderRadius: BorderRadius.circular(AppSizes.r10),
-            border: Border.all(
-              color: enabled ? AppColors.metricBorder : AppColors.cardBorder,
-            ),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<T>(
-              value: value,
-              isExpanded: true,
-              isDense: true,
-              hint: Text(
-                hint,
-                style: AppTextStyles.font11Regular.copyWith(
-                  color: AppColors.contractorGreyText,
-                ),
-                overflow: TextOverflow.ellipsis,
-              ),
-              icon: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                size: AppSizes.s18,
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: enabled ? null : onDisabledTap,
+          child: AbsorbPointer(
+            absorbing: !enabled,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: AppPadding.p8),
+              decoration: BoxDecoration(
                 color: enabled
-                    ? context.theme.primaryColor
-                    : AppColors.contractorGreyText,
+                    ? AppColors.metricContainerBg
+                    : AppColors.lightSurface,
+                borderRadius: BorderRadius.circular(AppSizes.r10),
+                border: Border.all(
+                  color: enabled ? AppColors.metricBorder : AppColors.cardBorder,
+                ),
               ),
-              items: items,
-              onChanged: enabled ? onChanged : null,
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<T>(
+                  value: value,
+                  isExpanded: true,
+                  isDense: true,
+                  hint: Text(
+                    hint,
+                    style: AppTextStyles.font11Regular.copyWith(
+                      color: AppColors.contractorGreyText,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  icon: Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: AppSizes.s18,
+                    color: enabled
+                        ? context.theme.primaryColor
+                        : AppColors.contractorGreyText,
+                  ),
+                  items: items,
+                  onChanged: enabled ? onChanged : null,
+                ),
+              ),
             ),
           ),
         ),

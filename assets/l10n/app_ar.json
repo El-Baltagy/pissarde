@@ -255,6 +255,8 @@
   "please_select_branch_first": "يرجى تحديد الفرع أولاً",
   "please_select_check_in_first": "يرجى تحديد تسجيل الحضور أولاً",
   "please_select_employee_first": "يرجى تحديد الموظف أولاً",
+  "please_select_from_month_first": "يرجى الاختيار من الشهر الأول",
+  "please_select_year_first": "الرجاء تحديد السنة أولا",
   "policy_content": "تُمنح فترة سماح مدتها 10 دقائق بعد بدء الوردية (08:00 ص). يبدأ احتساب التأخير بعد انقضاء 10 دقائق، ويستلزم موافقة مدير الفرع.",
   "policy_title": "سياسة الحضور والتأخير المعمول بها:",
   "present": "حاضر",

@@ -364,3 +364,6 @@ status_not_checked_in,Not checked in,لم يتم تسجيل الحضور,Mesai g
 year,Year,سنة,Yıl
 from_month,From month,من الشهر,Aydan itibaren
 to_month,To month,الى الشهر,aya kadar
+
+please_select_year_first,Please select year first,الرجاء تحديد السنة أولا,Lütfen önce yılı seçin
+please_select_from_month_first,Please select from month first,يرجى الاختيار من الشهر الأول,Lütfen ilk aydan itibaren seçim yapın

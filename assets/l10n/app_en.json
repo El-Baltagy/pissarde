@@ -255,6 +255,8 @@
   "please_select_branch_first": "Please select a branch first.",
   "please_select_check_in_first": "Please select a check-in record first.",
   "please_select_employee_first": "Please select an employee first.",
+  "please_select_from_month_first": "Please select from month first",
+  "please_select_year_first": "Please select year first",
   "policy_content": "A 10-minute grace period applies after the shift starts (08:00 AM). Lateness is recorded after the first 10 minutes and requires branch manager approval.",
   "policy_title": "Attendance and lateness policy:",
   "present": "Present",

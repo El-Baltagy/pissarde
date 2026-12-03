@@ -6,7 +6,7 @@ import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/requests/data/model/leave_balances_req_param.dart';
 
-/// Filter card allowing users to select a year and from/to month range for leave balances.
+/// Step-by-step filter (Year -> From Month -> To Month) bounded between 12/2026 and current month/year.
 class LeaveBalanceFilterWidget extends StatelessWidget {
   const LeaveBalanceFilterWidget({
     super.key,
@@ -18,28 +18,55 @@ class LeaveBalanceFilterWidget extends StatelessWidget {
     required this.onToMonthChanged,
   });
 
-  final int selectedYear;
-  final int fromMonth;
-  final int toMonth;
+  static const int minYear = 2026;
+  static const int minMonthIn2026 = 12;
+
+  final int? selectedYear;
+  final int? fromMonth;
+  final int? toMonth;
   final ValueChanged<int> onYearChanged;
   final ValueChanged<int> onFromMonthChanged;
   final ValueChanged<int> onToMonthChanged;
 
   @override
   Widget build(BuildContext context) {
-    final currentYear = DateTime.now().year;
-    final years = <int>{
-      for (int y = currentYear - 2; y <= currentYear + 2; y++) y,
-      selectedYear,
-    }.toList()
-      ..sort();
+    final now = DateTime.now();
+    final maxYear = now.year < minYear ? minYear : now.year;
+    final years = <int>[for (int y = minYear; y <= maxYear; y++) y];
 
-    final months = List<int>.generate(12, (i) => i + 1);
-    final activeParam = LeaveBalancesReqParam.fromMonthRange(
-      year: selectedYear,
-      fromMonth: fromMonth,
-      toMonth: toMonth,
-    );
+    final int? effectiveYear =
+        selectedYear != null && years.contains(selectedYear)
+            ? selectedYear
+            : null;
+
+    final List<int> availableFromMonths = effectiveYear == null
+        ? const []
+        : _monthsForYear(effectiveYear, now);
+
+    final int? effectiveFromMonth =
+        fromMonth != null && availableFromMonths.contains(fromMonth)
+            ? fromMonth
+            : null;
+
+    final List<int> availableToMonths =
+        (effectiveYear == null || effectiveFromMonth == null)
+            ? const []
+            : availableFromMonths
+                .where((m) => m >= effectiveFromMonth)
+                .toList();
+
+    final int? effectiveToMonth =
+        toMonth != null && availableToMonths.contains(toMonth) ? toMonth : null;
+
+    final activeParam = (effectiveYear != null &&
+            effectiveFromMonth != null &&
+            effectiveToMonth != null)
+        ? LeaveBalancesReqParam.fromMonthRange(
+            year: effectiveYear,
+            fromMonth: effectiveFromMonth,
+            toMonth: effectiveToMonth,
+          )
+        : null;
 
     return Semantics(
       label: 'Leave balance filter',
@@ -68,7 +95,9 @@ class LeaveBalanceFilterWidget extends StatelessWidget {
                   flex: 2,
                   child: _FilterDropdown<int>(
                     label: 'year'.tr(),
-                    value: selectedYear,
+                    hint: 'year'.tr(),
+                    value: effectiveYear,
+                    enabled: true,
                     items: years
                         .map(
                           (y) => DropdownMenuItem<int>(
@@ -90,13 +119,15 @@ class LeaveBalanceFilterWidget extends StatelessWidget {
                   flex: 3,
                   child: _FilterDropdown<int>(
                     label: 'from_month'.tr(),
-                    value: fromMonth,
-                    items: months
+                    hint: 'from_month'.tr(),
+                    value: effectiveFromMonth,
+                    enabled: effectiveYear != null,
+                    items: availableFromMonths
                         .map(
                           (m) => DropdownMenuItem<int>(
                             value: m,
                             child: Text(
-                              _monthName(context, selectedYear, m),
+                              _monthName(context, effectiveYear!, m),
                               style: AppTextStyles.font12Medium,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -112,13 +143,15 @@ class LeaveBalanceFilterWidget extends StatelessWidget {
                   flex: 3,
                   child: _FilterDropdown<int>(
                     label: 'to_month'.tr(),
-                    value: toMonth,
-                    items: months
+                    hint: 'to_month'.tr(),
+                    value: effectiveToMonth,
+                    enabled: effectiveFromMonth != null,
+                    items: availableToMonths
                         .map(
                           (m) => DropdownMenuItem<int>(
                             value: m,
                             child: Text(
-                              _monthName(context, selectedYear, m),
+                              _monthName(context, effectiveYear!, m),
                               style: AppTextStyles.font12Medium,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -132,26 +165,41 @@ class LeaveBalanceFilterWidget extends StatelessWidget {
                 ),
               ],
             ),
-            Row(
-              spacing: AppSizes.s6,
-              children: [
-                Icon(
-                  Icons.date_range_outlined,
-                  size: AppSizes.s14,
-                  color: context.theme.primaryColor,
-                ),
-                Text(
-                  '${activeParam.fromDate}  →  ${activeParam.toDate}',
-                  style: AppTextStyles.font11Regular.copyWith(
-                    color: AppColors.contractorGreyText,
+            if (activeParam != null)
+              Row(
+                spacing: AppSizes.s6,
+                children: [
+                  Icon(
+                    Icons.date_range_outlined,
+                    size: AppSizes.s14,
+                    color: context.theme.primaryColor,
                   ),
-                ),
-              ],
-            ),
+                  Text(
+                    '${activeParam.fromDate}  →  ${activeParam.toDate}',
+                    style: AppTextStyles.font11Regular.copyWith(
+                      color: AppColors.contractorGreyText,
+                    ),
+                  ),
+                ],
+              ),
           ],
         ),
       ),
     );
+  }
+
+  /// Returns valid months in [year] starting at 12/2026 and not exceeding current month/year.
+  List<int> _monthsForYear(int year, DateTime now) {
+    final int minMonth = year == minYear ? minMonthIn2026 : 1;
+    final int maxMonth;
+    if (now.year < minYear) {
+      maxMonth = minMonthIn2026;
+    } else if (year == now.year) {
+      maxMonth = now.month < minMonth ? minMonth : now.month;
+    } else {
+      maxMonth = 12;
+    }
+    return <int>[for (int m = minMonth; m <= maxMonth; m++) m];
   }
 
   /// Formats the localized month name for [month] in [year].
@@ -164,13 +212,17 @@ class LeaveBalanceFilterWidget extends StatelessWidget {
 class _FilterDropdown<T> extends StatelessWidget {
   const _FilterDropdown({
     required this.label,
+    required this.hint,
     required this.value,
+    required this.enabled,
     required this.items,
     required this.onChanged,
   });
 
   final String label;
-  final T value;
+  final String hint;
+  final T? value;
+  final bool enabled;
   final List<DropdownMenuItem<T>> items;
   final ValueChanged<T?> onChanged;
 
@@ -191,22 +243,35 @@ class _FilterDropdown<T> extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: AppPadding.p8),
           decoration: BoxDecoration(
-            color: AppColors.metricContainerBg,
+            color: enabled
+                ? AppColors.metricContainerBg
+                : AppColors.lightSurface,
             borderRadius: BorderRadius.circular(AppSizes.r10),
-            border: Border.all(color: AppColors.metricBorder),
+            border: Border.all(
+              color: enabled ? AppColors.metricBorder : AppColors.cardBorder,
+            ),
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<T>(
               value: value,
               isExpanded: true,
               isDense: true,
+              hint: Text(
+                hint,
+                style: AppTextStyles.font11Regular.copyWith(
+                  color: AppColors.contractorGreyText,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
               icon: Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: AppSizes.s18,
-                color: context.theme.primaryColor,
+                color: enabled
+                    ? context.theme.primaryColor
+                    : AppColors.contractorGreyText,
               ),
               items: items,
-              onChanged: onChanged,
+              onChanged: enabled ? onChanged : null,
             ),
           ),
         ),

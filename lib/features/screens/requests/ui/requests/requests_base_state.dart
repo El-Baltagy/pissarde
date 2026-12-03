@@ -7,26 +7,35 @@ abstract class RequestsPageBaseState extends State<RequestsPage>
   final RefreshController myRequestsRefreshController = RefreshController();
   final RefreshController leaveBalancesRefreshController = RefreshController();
 
-  late int selectedBalanceYear;
-  late int fromBalanceMonth;
-  late int toBalanceMonth;
+  int? selectedBalanceYear;
+  int? fromBalanceMonth;
+  int? toBalanceMonth;
 
-  /// Builds the active leave balance filter query parameters.
-  LeaveBalancesReqParam get currentBalanceParam =>
-      LeaveBalancesReqParam.fromMonthRange(
-        year: selectedBalanceYear,
-        fromMonth: fromBalanceMonth,
-        toMonth: toBalanceMonth,
+  /// Builds the active leave balance filter query parameters, falling back to current month/year.
+  LeaveBalancesReqParam get currentBalanceParam {
+    if (selectedBalanceYear != null &&
+        fromBalanceMonth != null &&
+        toBalanceMonth != null) {
+      return LeaveBalancesReqParam.fromMonthRange(
+        year: selectedBalanceYear!,
+        fromMonth: fromBalanceMonth!,
+        toMonth: toBalanceMonth!,
       );
+    }
+    final now = DateTime.now();
+    final safeDate = now.isBefore(DateTime(2026, 12))
+        ? DateTime(2026, 12)
+        : DateTime(now.year, now.month);
+    return LeaveBalancesReqParam.fromMonthRange(
+      year: safeDate.year,
+      fromMonth: safeDate.month,
+      toMonth: safeDate.month,
+    );
+  }
 
   @override
   void initState() {
     super.initState();
-    final now = DateTime.now();
-    selectedBalanceYear = now.year;
-    fromBalanceMonth = now.month;
-    toBalanceMonth = now.month;
-
     tabController = TabController(length: 2, vsync: this);
     requestsCubit = RequestsCubit.get(context: context);
     _loadMyRequests(Init());
@@ -53,31 +62,29 @@ abstract class RequestsPageBaseState extends State<RequestsPage>
     });
   }
 
-  /// Updates the selected year and reloads leave balances.
+  /// Step 1: Selecting a year resets month selections until From Month and To Month are chosen.
   void onBalanceYearChanged(int year) {
     if (year == selectedBalanceYear) return;
-    setState(() => selectedBalanceYear = year);
-    _loadLeaveBalances(Reload());
+    setState(() {
+      selectedBalanceYear = year;
+      fromBalanceMonth = null;
+      toBalanceMonth = null;
+    });
   }
 
-  /// Updates the start month (clamping [toBalanceMonth] if needed) and reloads.
+  /// Step 2: Selecting From Month resets To Month so the user picks a valid end month >= From Month.
   void onBalanceFromMonthChanged(int month) {
     setState(() {
       fromBalanceMonth = month;
-      if (toBalanceMonth < fromBalanceMonth) {
-        toBalanceMonth = fromBalanceMonth;
-      }
+      toBalanceMonth = null;
     });
-    _loadLeaveBalances(Reload());
   }
 
-  /// Updates the end month (clamping [fromBalanceMonth] if needed) and reloads.
+  /// Step 3: Selecting To Month completes the range and fetches filtered leave balances.
   void onBalanceToMonthChanged(int month) {
+    if (selectedBalanceYear == null || fromBalanceMonth == null) return;
     setState(() {
-      toBalanceMonth = month;
-      if (fromBalanceMonth > toBalanceMonth) {
-        fromBalanceMonth = toBalanceMonth;
-      }
+      toBalanceMonth = month < fromBalanceMonth! ? fromBalanceMonth : month;
     });
     _loadLeaveBalances(Reload());
   }

@@ -64,14 +64,16 @@ class _ShiftsPageState extends ShiftsPageBaseState {
         ),
         body: Semantics(
           label: 'Shifts list',
-          child: BlocSelector<ShiftsCubit, ShiftsState, BaseEmit?>(
-            selector: (state) =>
-                state is ShiftsLoaded ? state.getListShiftsState : null,
-            builder: (context, emit) => EntranceFader(
-              dx: context.isLTR?-20:20,
-              child: ShiftsListWidget(
-                emit: emit,
-                shiftsCubit: shiftsCubit,
+          child: SafeArea(
+            child: BlocSelector<ShiftsCubit, ShiftsState, BaseEmit?>(
+              selector: (state) =>
+                  state is ShiftsLoaded ? state.getListShiftsState : null,
+              builder: (context, emit) => EntranceFader(
+                dx: context.isLTR?-20:20,
+                child: ShiftsListWidget(
+                  emit: emit,
+                  shiftsCubit: shiftsCubit,
+                ),
               ),
             ),
           ),

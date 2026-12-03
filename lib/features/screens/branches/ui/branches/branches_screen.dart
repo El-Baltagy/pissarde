@@ -66,14 +66,16 @@ class _BranchesPageState extends BranchesPageBaseState {
         ),
         body: Semantics(
           label: 'Branches list',
-          child: BlocSelector<BranchesCubit, BranchesState, BaseEmit?>(
-            selector: (state) =>
-                state is BranchesLoaded ? state.getListBranchesState : null,
-            builder: (context, emit) => EntranceFader(
-              dx: context.isLTR?-30:30,
-              child: BranchesListWidget(
-                emit: emit,
-                branchesCubit: branchesCubit,
+          child: SafeArea(
+            child: BlocSelector<BranchesCubit, BranchesState, BaseEmit?>(
+              selector: (state) =>
+                  state is BranchesLoaded ? state.getListBranchesState : null,
+              builder: (context, emit) => EntranceFader(
+                dx: context.isLTR?-30:30,
+                child: BranchesListWidget(
+                  emit: emit,
+                  branchesCubit: branchesCubit,
+                ),
               ),
             ),
           ),

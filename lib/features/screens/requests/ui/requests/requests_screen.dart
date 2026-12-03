@@ -101,7 +101,7 @@ class _RequestsPageState extends RequestsPageBaseState {
   /// Builds the floating action button for submitting a new leave request.
   Widget _buildFab(BuildContext context, BaseEmit? typeState) {
     return Padding(
-      padding: EdgeInsets.only(bottom: context.bottomPadding + AppSizes.s100),
+      padding: EdgeInsets.only(bottom: context.bottomPadding + AppSizes.s120),
       child: FloatingActionButton(
         heroTag: null,
         backgroundColor: context.theme.primaryColor,

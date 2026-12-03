@@ -92,90 +92,91 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
               if (isLoadingData) {
                 return const Center(child: CircularProgressIndicator());
               }
-              return Form(
-                key: formKey,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(AppPadding.p16),
-                  child: Column(
-                    spacing: AppSizes.s20,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      TitleWithInputField(
-                        'employee_name'.tr(),
-                        NameInputData(
-                          isLabel: false,
-                          widgetPrefix: const SizedBox.shrink(),
-                          field: listFileds[0],
-                          labelText: 'employee_name'.tr(),
-                          controller: controllerName,
-                        ),
-                      ),
-                      TitleWithInputField(
-                        'email'.tr(),
-                        EmailInputData(
-                          isLabel: false,
-                          field: listFileds[1],
-                          labelText: 'email'.tr(),
-                          controller: controllerEmail,
-                        ),
-                      ),
-                      if (!_isEditMode)
+              return SafeArea(
+                child: Form(
+                  key: formKey,
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(AppPadding.p16),
+                    child: Column(
+                      spacing: AppSizes.s20,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         TitleWithInputField(
-                           'password'.tr(),
-                          PasswordInputData(
+                          'employee_name'.tr(),
+                          NameInputData(
                             isLabel: false,
-                            field: listFileds[2],
-                            labelText: 'password'.tr(),
-                            controller: controllerPassword,
+                            widgetPrefix: const SizedBox.shrink(),
+                            field: listFileds[0],
+                            labelText: 'employee_name'.tr(),
+                            controller: controllerName,
                           ),
                         ),
-                      TitleWithInputField(
-                        'phone'.tr(),
-                        PhoneInputData(
-                          isLabel: false,
-                          field: listFileds[3],
-                          controller: controllerPhone,
+                        TitleWithInputField(
+                          'email'.tr(),
+                          EmailInputData(
+                            isLabel: false,
+                            field: listFileds[1],
+                            labelText: 'email'.tr(),
+                            controller: controllerEmail,
+                          ),
                         ),
-                      ),
+                        if (!_isEditMode)
+                          TitleWithInputField(
+                             'password'.tr(),
+                            PasswordInputData(
+                              isLabel: false,
+                              field: listFileds[2],
+                              labelText: 'password'.tr(),
+                              controller: controllerPassword,
+                            ),
+                          ),
+                        TitleWithInputField(
+                          'phone'.tr(),
+                          PhoneInputData(
+                            isLabel: false,
+                            field: listFileds[3],
+                            controller: controllerPhone,
+                          ),
+                        ),
 
-                      RoleSelector(
-                        selectedNotifier: selectedRoleNotifier,
-                        field: listFileds[4],
-                        preselectValue: widget.args.employeeItem?.role.value,
-                      ),
+                        RoleSelector(
+                          selectedNotifier: selectedRoleNotifier,
+                          field: listFileds[4],
+                          preselectValue: widget.args.employeeItem?.role.value,
+                        ),
 
-                      TypeSelector(
-                        selectedNotifier: selectedEmployeeTypeNotifier,
-                        field: listFileds[5],
-                        preselectValue:
-                            widget.args.employeeItem?.employee_type.value,
-                      ),
+                        TypeSelector(
+                          selectedNotifier: selectedEmployeeTypeNotifier,
+                          field: listFileds[5],
+                          preselectValue:
+                              widget.args.employeeItem?.employee_type.value,
+                        ),
 
-                      WorkTypeSelector(
-                        selectedNotifier: selectedWorkTypeNotifier,
-                        field: listFileds[6],
-                        preselectValue:
-                            widget.args.employeeItem?.work_type.value,
-                      ),
+                        WorkTypeSelector(
+                          selectedNotifier: selectedWorkTypeNotifier,
+                          field: listFileds[6],
+                          preselectValue:
+                              widget.args.employeeItem?.work_type.value,
+                        ),
 
-                      ShiftSelectorWidget(
-                        selectedNotifier: selectedShiftNotifier,
-                        field: listFileds[7],
-                        preselectId: widget.args.employeeItem?.shift?.id
-                            .toString(),
-                      ),
+                        ShiftSelectorWidget(
+                          selectedNotifier: selectedShiftNotifier,
+                          field: listFileds[7],
+                          preselectId: widget.args.employeeItem?.shift?.id
+                              .toString(),
+                        ),
 
-                      buildSupervisor(),
+                        buildSupervisor(),
 
-                      ActiveSwitchWidget(isActiveNotifier: isActiveNotifier),
+                        ActiveSwitchWidget(isActiveNotifier: isActiveNotifier),
 
-                      SubmitButton(
-                        onPress: (bool isLoading) async =>
-                            await createOrUpdateEmployee(isLoading),
-                        isAdd: widget.args.employeeItem == null,
-                      ),
-                      SizedBox.shrink(),
-                    ],
+                        SubmitButton(
+                          onPress: (bool isLoading) async =>
+                              await createOrUpdateEmployee(isLoading),
+                          isAdd: widget.args.employeeItem == null,
+                        ) 
+                      ],
+                    ),
                   ),
                 ),
               );

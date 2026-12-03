@@ -71,141 +71,143 @@ class _AddEditBranchPageState extends AddEditBranchPageBaseState {
               }
               return Form(
                 key: formKey,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(AppPadding.p16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: AppSizes.s20,
-                    children: [
-                      TitleWithInputField(
-                        'branch_name'.tr(),
-                        NameInputData(
-                          isLabel: false,
-                          widgetPrefix: const SizedBox.shrink(),
-                          field: fieldName,
-                          labelText: 'branch_name'.tr(),
-                          controller: controllerName,
+                child: SafeArea(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(AppPadding.p16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: AppSizes.s20,
+                      children: [
+                        TitleWithInputField(
+                          'branch_name'.tr(),
+                          NameInputData(
+                            isLabel: false,
+                            widgetPrefix: const SizedBox.shrink(),
+                            field: fieldName,
+                            labelText: 'branch_name'.tr(),
+                            controller: controllerName,
+                          ),
                         ),
-                      ),
-                      // TitleWithInputField(
-                      //   'branch_code'.tr(),
-                      //   NameInputData(
-                      //     isLabel: false,
-                      //     widgetPrefix: const SizedBox.shrink(),
-                      //     field: fieldCode,
-                      //     labelText: 'branch_code'.tr(),
-                      //     controller: controllerCode,
-                      //   ),
-                      // ),
-                      TitleWithInputField(
-                        'select_location'.tr(),
-                        DropDownSingleSelectData(
-                          isLabel: false,
-                          widgetPrefix: const SizedBox.shrink(),
-                          icon: Icons.map_outlined,
-                          field: fieldLocation,
-                          labelText: 'pick_location_on_map'.tr(),
-                          controller: controllerLocation,
-                          onTap: onPickLocationOnMap,
+                        // TitleWithInputField(
+                        //   'branch_code'.tr(),
+                        //   NameInputData(
+                        //     isLabel: false,
+                        //     widgetPrefix: const SizedBox.shrink(),
+                        //     field: fieldCode,
+                        //     labelText: 'branch_code'.tr(),
+                        //     controller: controllerCode,
+                        //   ),
+                        // ),
+                        TitleWithInputField(
+                          'select_location'.tr(),
+                          DropDownSingleSelectData(
+                            isLabel: false,
+                            widgetPrefix: const SizedBox.shrink(),
+                            icon: Icons.map_outlined,
+                            field: fieldLocation,
+                            labelText: 'pick_location_on_map'.tr(),
+                            controller: controllerLocation,
+                            onTap: onPickLocationOnMap,
+                          ),
                         ),
-                      ),
-                      TitleWithInputField(
-                        'address'.tr(),
-                        NameInputData(
-                          isLabel: false,
-                          widgetPrefix: const SizedBox.shrink(),
-                          field: fieldAddress,
-                          labelText: 'address'.tr(),
-                          controller: controllerAddress,
+                        TitleWithInputField(
+                          'address'.tr(),
+                          NameInputData(
+                            isLabel: false,
+                            widgetPrefix: const SizedBox.shrink(),
+                            field: fieldAddress,
+                            labelText: 'address'.tr(),
+                            controller: controllerAddress,
+                          ),
                         ),
-                      ),
-
-                      TitleWithInputField(
-                        'geofence_radius'.tr(),
-                        NameInputData(
-                          isLabel: false,
-                          widgetPrefix: const SizedBox.shrink(),
-                          field: fieldRadius,
-                          enableValidation: false,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          labelText: '100',
-                          controller: controllerRadius,
+                  
+                        TitleWithInputField(
+                          'geofence_radius'.tr(),
+                          NameInputData(
+                            isLabel: false,
+                            widgetPrefix: const SizedBox.shrink(),
+                            field: fieldRadius,
+                            enableValidation: false,
+                            keyboardType: TextInputType.number,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            labelText: '100',
+                            controller: controllerRadius,
+                          ),
                         ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppPadding.p12,
-                          vertical: AppPadding.p8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.cardBackground,
-                          borderRadius: BorderRadius.circular(AppSizes.r10),
-                          border: Border.all(color: AppColors.cardBorder),
-                        ),
-                        child: ValueListenableBuilder<bool>(
-                          valueListenable: isActiveNotifier,
-                          builder: (context, isActive, _) {
-                            return SwitchListTile.adaptive(
-                              contentPadding: EdgeInsets.zero,
-                              title: Text(
-                                'active'.tr(),
-                                style: AppTextStyles.font14Regular,
-                              ),
-                              value: isActive,
-                              thumbColor:
-                                  WidgetStateProperty.resolveWith((states) {
-                                if (states.contains(WidgetState.selected)) {
-                                  return context.theme.scaffoldBackgroundColor;
-                                }
-                                return context.theme.primaryColor;
-                              }),
-                              onChanged: (val) =>
-                                  isActiveNotifier.value = val,
-                            );
-                          },
-                        ),
-                      ),
-                      SizedBox.shrink(),
-                      SizedBox(
-                        width: double.infinity,
-                        height: AppSizes.s48,
-                        child: BlocBuilder<BranchesCubit, BranchesState>(
-                          builder: (context, state) {
-                            final bool isLoading = state is BranchesLoaded &&
-                              state.addEditBranchState is Loading   ;
-                            return ElevatedButton(
-                              onPressed: () => createOrUpdateBranch(isLoading),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: context.theme.primaryColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(AppSizes.s8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppPadding.p12,
+                            vertical: AppPadding.p8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.cardBackground,
+                            borderRadius: BorderRadius.circular(AppSizes.r10),
+                            border: Border.all(color: AppColors.cardBorder),
+                          ),
+                          child: ValueListenableBuilder<bool>(
+                            valueListenable: isActiveNotifier,
+                            builder: (context, isActive, _) {
+                              return SwitchListTile.adaptive(
+                                contentPadding: EdgeInsets.zero,
+                                title: Text(
+                                  'active'.tr(),
+                                  style: AppTextStyles.font14Regular,
                                 ),
-                              ),
-                              child: isLoading
-                                  ? CircularProgressIndicator(
-                                      color: context
-                                          .theme.scaffoldBackgroundColor,
-                                    )
-                                  : Text(
-                                      widget.args.branchItem == null
-                                          ? 'add'.tr()
-                                          : 'save'.tr(),
-                                      style: AppTextStyles.font16SemiBold
-                                          .copyWith(
+                                value: isActive,
+                                thumbColor:
+                                    WidgetStateProperty.resolveWith((states) {
+                                  if (states.contains(WidgetState.selected)) {
+                                    return context.theme.scaffoldBackgroundColor;
+                                  }
+                                  return context.theme.primaryColor;
+                                }),
+                                onChanged: (val) =>
+                                    isActiveNotifier.value = val,
+                              );
+                            },
+                          ),
+                        ),
+                        SizedBox.shrink(),
+                        SizedBox(
+                          width: double.infinity,
+                          height: AppSizes.s48,
+                          child: BlocBuilder<BranchesCubit, BranchesState>(
+                            builder: (context, state) {
+                              final bool isLoading = state is BranchesLoaded &&
+                                state.addEditBranchState is Loading   ;
+                              return ElevatedButton(
+                                onPressed: () => createOrUpdateBranch(isLoading),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: context.theme.primaryColor,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius:
+                                        BorderRadius.circular(AppSizes.s8),
+                                  ),
+                                ),
+                                child: isLoading
+                                    ? CircularProgressIndicator(
                                         color: context
                                             .theme.scaffoldBackgroundColor,
+                                      )
+                                    : Text(
+                                        widget.args.branchItem == null
+                                            ? 'add'.tr()
+                                            : 'save'.tr(),
+                                        style: AppTextStyles.font16SemiBold
+                                            .copyWith(
+                                          color: context
+                                              .theme.scaffoldBackgroundColor,
+                                        ),
                                       ),
-                                    ),
-                            );
-                          },
-                        ),
-                      ),
-                      SizedBox.shrink(),
-                    ],
+                              );
+                            },
+                          ),
+                        )
+
+                      ],
+                    ),
                   ),
                 ),
               );

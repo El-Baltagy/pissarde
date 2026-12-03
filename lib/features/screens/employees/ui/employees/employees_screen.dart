@@ -65,80 +65,82 @@ class _EmployeesPageState extends EmployeesPageBaseState {
         ),
         body: Semantics(
           label: 'Employees list',
-          child: BlocSelector<EmployeesCubit, EmployeesState, BaseEmit?>(
-            selector: (state) =>
-            state is EmployeesLoaded ? state.getListEmployeesState : null,
-            builder: (context, emit) {
-              GetAllEmployeesRes? data;
-              if (emit is Success<GetAllEmployeesRes>) {
-                data = emit.data;
-              } else if (emit is Loading<GetAllEmployeesRes>) {
-                data = emit.item;
-              }
-              final pagination = data?.pagination;
-              final items = data?.data ?? [];
-              final isInitialLoading = data == null;
-
-              return SmartRefresher(
-                controller: refreshController,
-                onRefresh: () async =>
-                await _loadData(Reload()).whenComplete(() {
-                  refreshController.loadComplete();
-                  refreshController.refreshCompleted();
-                }),
-                onLoading: () async {
-                  if (pagination == null) {
+          child: SafeArea(
+            child: BlocSelector<EmployeesCubit, EmployeesState, BaseEmit?>(
+              selector: (state) =>
+              state is EmployeesLoaded ? state.getListEmployeesState : null,
+              builder: (context, emit) {
+                GetAllEmployeesRes? data;
+                if (emit is Success<GetAllEmployeesRes>) {
+                  data = emit.data;
+                } else if (emit is Loading<GetAllEmployeesRes>) {
+                  data = emit.item;
+                }
+                final pagination = data?.pagination;
+                final items = data?.data ?? [];
+                final isInitialLoading = data == null;
+            
+                return SmartRefresher(
+                  controller: refreshController,
+                  onRefresh: () async =>
+                  await _loadData(Reload()).whenComplete(() {
                     refreshController.loadComplete();
-                    return;
-                  }
-                  await employeesCubit.getListEmployeesFunc(
-                    pagination.toGetPaginationInfo(data),
-                    parameter: EmployeesListParam(
-                        page: pagination.current_page),
-                  );
-                  refreshController.loadComplete();
-                },
-                enablePullUp: (pagination != null &&
-                    pagination.current_page < pagination.last_page),
-                footer: CustomFooter(
-                  height: 50,
-                  builder: (BuildContext context, LoadStatus? mode) {
-                    if (mode == LoadStatus.loading) {
-                      return const Center(child: CircularProgressIndicator());
+                    refreshController.refreshCompleted();
+                  }),
+                  onLoading: () async {
+                    if (pagination == null) {
+                      refreshController.loadComplete();
+                      return;
                     }
-                    return const SizedBox.shrink();
+                    await employeesCubit.getListEmployeesFunc(
+                      pagination.toGetPaginationInfo(data),
+                      parameter: EmployeesListParam(
+                          page: pagination.current_page),
+                    );
+                    refreshController.loadComplete();
                   },
-                ),
-                child: isInitialLoading
-                    ? const Center(child: CircularProgressIndicator())
-                    : (emit is ErrorState)
-                    ? Center(
-                  child: Text(
-                    (emit).failure.message,
-                    style: AppTextStyles.font14Regular.copyWith(
-                        color: AppColors.primaryActionRed),
-                    textAlign: TextAlign.center,
+                  enablePullUp: (pagination != null &&
+                      pagination.current_page < pagination.last_page),
+                  footer: CustomFooter(
+                    height: 50,
+                    builder: (BuildContext context, LoadStatus? mode) {
+                      if (mode == LoadStatus.loading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return const SizedBox.shrink();
+                    },
                   ),
-                )
-                    : (items.isEmpty)
-                    ? Center(
-                  child: Text('no_employees'.tr(),
-                      style: AppTextStyles.font14Regular),
-                )
-                    : ListView.separated(
-                  padding:
-                  const EdgeInsets.all(AppPadding.p16),
-                  itemCount: items.length,
-                  separatorBuilder: (_, __) =>
-                  const SizedBox(height: AppSizes.s12),
-                  itemBuilder: (_, i) =>
-                      EmployeeCardWidget(
-                        employee: items[i],
-                        employeesCubit: employeesCubit,
-                      ),
-                ),
-              );
-            },
+                  child: isInitialLoading
+                      ? const Center(child: CircularProgressIndicator())
+                      : (emit is ErrorState)
+                      ? Center(
+                    child: Text(
+                      (emit).failure.message,
+                      style: AppTextStyles.font14Regular.copyWith(
+                          color: AppColors.primaryActionRed),
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                      : (items.isEmpty)
+                      ? Center(
+                    child: Text('no_employees'.tr(),
+                        style: AppTextStyles.font14Regular),
+                  )
+                      : ListView.separated(
+                    padding:
+                    const EdgeInsets.all(AppPadding.p16),
+                    itemCount: items.length,
+                    separatorBuilder: (_, __) =>
+                    const SizedBox(height: AppSizes.s12),
+                    itemBuilder: (_, i) =>
+                        EmployeeCardWidget(
+                          employee: items[i],
+                          employeesCubit: employeesCubit,
+                        ),
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),

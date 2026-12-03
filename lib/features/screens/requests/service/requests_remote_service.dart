@@ -1,3 +1,4 @@
+import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_service.dart';
 import 'package:newf/core/constants/app_constant.dart';
 import 'package:newf/core/base/base_local_repo.dart';
@@ -34,21 +35,27 @@ class RequestsRemoteService implements BaseRequestsService {
         cancelToken: token,
       ),
       fetchLocal: () async {
+        if (requestInfo.baseRequestBackType is PaginationInfo) {
+          return (requestInfo.baseRequestBackType
+                  as PaginationInfo<GetMyLeavesRequestsRes>)
+              .oldDataToCombine;
+        }
         final tuple = await _localRepo.readData(cacheKey);
-        print('wasd.........................');
-        print(tuple?.$1['pr']);
-        print(_localRepo.primarySessionId);
         if (tuple?.$1['pr'] == _localRepo.primarySessionId) {
           return GetMyLeavesRequestsRes.fromJson(tuple!.$2);
         }
         return null;
       },
       saveLocal: (old, newData) async {
-        if (newData != null) {
+        if (newData != null &&
+            requestInfo.baseRequestBackType is! PaginationInfo) {
           await _localRepo.saveData(cacheKey, savedData: newData.toJson());
         }
       },
       clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+      combinePagination: (oldData, newData) => newData.copyWith(
+        data: [...oldData.data, ...newData.data],
+      ),
     );
   }
 
@@ -83,7 +90,9 @@ class RequestsRemoteService implements BaseRequestsService {
   Future<void> getLeaveBalancesServ(
     RequestCallbackObserver<GetLeavesBalanceRes, LeaveBalancesReqParam> requestInfo,
   ) {
-    const cacheKey = AppConstant.getLeaveBalancesKeyCash;
+    final param = requestInfo.parameter;
+    final cacheKey =
+        '${AppConstant.getLeaveBalancesKeyCash}_${param?.year ?? ''}_${param?.fromDate ?? ''}_${param?.toDate ?? ''}';
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getLeaveBalancesApi(
         requestInfo.parameter,

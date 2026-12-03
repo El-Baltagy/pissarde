@@ -49,19 +49,31 @@ class RequestsCubit extends BaseCubit<RequestsState> {
     BaseRequestBackType baseRequestBackType, {
     MyLeaveRequestsReqParam? parameter,
   }) async {
-    // print('.........aaaaaaaaaaaaaaaaaaaaaaaaaaa1');
     await CancelManager.runCancelableFun(getMyLeaveRequestsKeyCode, (token) async {
       await _service.getMyLeaveRequestsServ(
         RequestCallbackObserver<GetMyLeavesRequestsRes, MyLeaveRequestsReqParam>(
           baseRequestBackType: baseRequestBackType,
           parameter: parameter,
           cancelToken: token,
-          onLoadCallback: () =>
-              safeEmit(_current.copyWith(getMyLeaveRequestsState: Loading())),
-          onRightCallback: (data) =>
-              safeEmit(_current.copyWith(getMyLeaveRequestsState: Success(data))),
-          onLeftCallback: (failure) =>
-              safeEmit(_current.copyWith(getMyLeaveRequestsState: ErrorState(failure))),
+          onLoadCallback: () => safeEmit(
+            _current.copyWith(
+              getMyLeaveRequestsState: Loading<GetMyLeavesRequestsRes>(
+                _current.getMyLeaveRequestsState is Success<GetMyLeavesRequestsRes>
+                    ? (_current.getMyLeaveRequestsState
+                            as Success<GetMyLeavesRequestsRes>)
+                        .data
+                    : null,
+              ),
+            ),
+          ),
+          onRightCallback: (data) => safeEmit(
+            _current.copyWith(
+              getMyLeaveRequestsState: Success(data, baseRequestBackType),
+            ),
+          ),
+          onLeftCallback: (failure) => safeEmit(
+            _current.copyWith(getMyLeaveRequestsState: ErrorState(failure)),
+          ),
         ),
       );
     });

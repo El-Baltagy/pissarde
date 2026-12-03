@@ -33,6 +33,7 @@ class RequestsRemoteRepo implements BaseRequestsRepo {
     return handleResponse(
       onCallData: dio.getData(
         uri: EndPoints.getMyLeaveRequests,
+        query: parameter?.toJsonParameters(),
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
@@ -60,9 +61,13 @@ class RequestsRemoteRepo implements BaseRequestsRepo {
     LeaveBalancesReqParam? parameter, {
     CancelToken? cancelToken,
   }) async {
+    final queryParams =
+        (parameter ?? LeaveBalancesReqParam(year: DateTime.now().year.toString()))
+            .toJsonParameters();
     return handleResponse(
       onCallData: dio.getData(
-        uri: '${EndPoints.getLeaveBalances}?year=${parameter?.year ?? DateTime.now().year}',
+        uri: EndPoints.getLeaveBalances,
+        query: queryParams,
         cancelToken: cancelToken,
         caller: callerTag(),
       ),

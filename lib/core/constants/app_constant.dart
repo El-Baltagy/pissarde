@@ -127,5 +127,9 @@ abstract class AppConstant {
   static const String attendanceSummaryKeyCash = 'home_attendanceSummary_cache';
 
   static const int attendanceSummaryKeyCode = 3765;
+
+  static const String deleteAccountKeyCash = 'profile_deleteAccount_cache';
+
+  static const int deleteAccountKeyCode = 4057;
 }
 

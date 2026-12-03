@@ -13,7 +13,7 @@ dynamic transformShiftSchedules(dynamic data) {
           final item = Map<String, dynamic>.from(entry.value as Map);
 
           return {
-            'id': int.parse(entry.key.toString()),
+            'id': int.tryParse(entry.key.toString())??0,
             'start_time': item['start_time'],
             'end_time': item['end_time'],
           };

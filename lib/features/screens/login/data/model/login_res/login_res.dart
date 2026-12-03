@@ -200,7 +200,7 @@ class WeeklyscheduleItem with _$WeeklyscheduleItem, EquatableMixin {
   const WeeklyscheduleItem._();
   @JsonSerializable(explicitToJson: true)
   const factory WeeklyscheduleItem({
-    required int id,
+    required int? id,
     required String? start_time,
     required String? end_time,
   }) = _WeeklyscheduleItem;

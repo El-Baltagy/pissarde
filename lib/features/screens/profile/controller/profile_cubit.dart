@@ -4,6 +4,7 @@ import 'package:newf/core/base/base_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/main.dart';
+import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/service/base_profile_service.dart';
 import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
 
@@ -26,11 +27,16 @@ class ProfileCubit extends BaseCubit<ProfileState> {
 
   int get getListHolidaysKeyCode => AppConstant.getListHolidaysKeyCode;
 
+    int get deleteAccountKeyCode => AppConstant.deleteAccountKeyCode;
+
   @override
   Future<void> init() async {}
 
   @override
   Future<void> close() {
+    // add every key in file
+    CancelManager.cancel(deleteAccountKeyCode);
+
     CancelManager.cancel(getListHolidaysKeyCode);
     return super.close();
   }
@@ -52,6 +58,21 @@ class ProfileCubit extends BaseCubit<ProfileState> {
           onLeftCallback: (failure) => safeEmit(
             _current.copyWith(getListHolidaysState: ErrorState(failure)),
           ),
+        ),
+      );
+    });
+  }
+
+  Future<void> deleteAccountFunc(BaseRequestBackType baseRequestBackType,{DeleteAccountParameter? parameter}) async {
+    await CancelManager.runCancelableFun(deleteAccountKeyCode, (token) async {
+      await _service.deleteAccountServ(
+        RequestCallbackObserver<bool, DeleteAccountParameter>(
+          baseRequestBackType: baseRequestBackType ,
+          parameter: parameter,
+          cancelToken: token,
+          onLoadCallback: () => safeEmit(_current.copyWith(deleteAccountState: Loading())),
+          onRightCallback: (data) => safeEmit(_current.copyWith(deleteAccountState: Success(data))),
+          onLeftCallback: (failure) => safeEmit(_current.copyWith(deleteAccountState: ErrorState(failure))),
         ),
       );
     });

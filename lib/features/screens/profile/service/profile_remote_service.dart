@@ -1,5 +1,7 @@
 import 'package:newf/core/constants/app_constant.dart';
 import 'package:newf/core/base/base_local_repo.dart';
+import 'package:newf/core/storage/storage_helper.dart';
+import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/data/repo/base_profile_repo.dart';
 import 'package:newf/features/screens/profile/service/base_profile_service.dart';
 import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
@@ -36,6 +38,24 @@ class ProfileRemoteService implements BaseProfileService {
         }
       },
       clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+    );
+  }
+
+  @override
+  Future<void> deleteAccountServ(
+    RequestCallbackObserver<bool, DeleteAccountParameter> requestInfo,
+  ) {
+    return requestInfo.handleRequest(
+      fetchFromClient: (token) => _remoteRepo.deleteAccountApi(
+        requestInfo.parameter,
+        cancelToken: token,
+      ),
+      saveLocal: (old, newData) async {
+        if (newData == true) {
+          await StorageHelper.deleteUserData();
+          await _localRepo.clearAllData();
+        }
+      },
     );
   }
 }

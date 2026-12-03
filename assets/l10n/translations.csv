@@ -379,3 +379,9 @@ the_password_must_be_at_least_8_characters,the password must be at least 8 chara
 warehouse,warehouse,مستودع,depo
 laboratory,laboratory,معمل,laboratuvar
 driver,driver,سائق,sürücü
+
+delete_account,Delete Account,حذف الحساب,Hesabı Sil
+are_you_sure_you_want_to_delete_your_account,Are you sure you want to delete your account,هل أنت متأكد أنك تريد حذف حسابك,Hesabınızı silmek istediğinizden emin misiniz?
+this_action_is_permanent_and_cannot_be_undone,This action is permanent and cannot be undone,هذا الإجراء دائم ولا يمكن التراجع عنه,Bu işlem kalıcıdır ve geri alınamaz
+enter_your_password_to_confirm,Enter your password to confirm,أدخل كلمة المرور الخاصة بك للتأكيد,Onaylamak için şifrenizi girin
+account_deleted_successfully,Account deleted successfully,تم حذف الحساب بنجاح,Hesap başarıyla silindi

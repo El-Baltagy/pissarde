@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:newf/core/api_helper/dio_error_handler.dart';
 import 'package:newf/core/api_helper/dio_helper.dart';
 import 'package:newf/core/constants/app_api.dart';
+import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/data/repo/base_profile_repo.dart';
 import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
 
@@ -26,6 +27,22 @@ class ProfileRemoteRepo implements BaseProfileRepo {
         caller: callerTag(),
       ),
       asObject: GetAvilableHolidaysRes.fromJson,
+    );
+  }
+
+  @override
+  Future<Either<Failure, bool>> deleteAccountApi(
+    DeleteAccountParameter? parameter, {
+    CancelToken? cancelToken,
+  }) async {
+    return handleResponse(
+      onCallData: dio.deleteData(
+        uri: EndPoints.deleteAccount,
+        data: parameter?.toJson(),
+        cancelToken: cancelToken,
+        caller: callerTag(),
+      ),
+      asObject: (_) => true,
     );
   }
 }

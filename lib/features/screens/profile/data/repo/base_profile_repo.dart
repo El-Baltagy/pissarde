@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:dartz/dartz.dart';
 import 'package:newf/core/api_helper/dio_error_handler.dart';
 import 'package:newf/core/base/base_remote_repo.dart';
+import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
 
 import '../../../../../core/shared/methods/no_parameter.dart';
@@ -9,6 +10,12 @@ import '../../../../../core/shared/methods/no_parameter.dart';
 abstract class BaseProfileRepo extends BaseRepo {
   Future<Either<Failure, GetAvilableHolidaysRes>> getListHolidaysApi(
     NoParameters? parameter, {
+    CancelToken? cancelToken,
+  });
+
+  /// Abstract contract — implemented by [ProfileRemoteRepo].
+  Future<Either<Failure, bool>> deleteAccountApi(
+    DeleteAccountParameter? parameter, {
     CancelToken? cancelToken,
   });
 }

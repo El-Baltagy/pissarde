@@ -14,4 +14,17 @@ abstract class ProfilePageBaseState extends State<ProfilePage> {
     // TODO: implement dispose
     super.dispose();
   }
+
+  /// Handles side effects for delete account success and failure states.
+  void _profileListener(BuildContext context, ProfileState state) {
+    if (state is ProfileLoaded) {
+      if (state.deleteAccountState is Success<bool>) {
+        context.showToast('account_deleted_successfully'.tr());
+        context.router.replaceAll([const LoginRoute()]);
+      } else if (state.deleteAccountState is ErrorState) {
+        final err = state.deleteAccountState as ErrorState;
+        context.showToast(err.failure.message, isSuccess: false);
+      }
+    }
+  }
 }

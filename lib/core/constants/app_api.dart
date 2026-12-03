@@ -73,6 +73,7 @@ abstract class EndPoints {
 
   static const String logout = "/api/auth/logout";
   static const String getProfile = "/api/auth/me";
+  static const String deleteAccount = "/api/auth/account";
   static const String login = '/api/auth/login';
   static const String holidays = "/api/holidays";
   static const String getNotification = "/api/notifications";

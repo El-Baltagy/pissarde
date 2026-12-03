@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:device_unique_id/device_unique_id.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
 import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/extension/double.dart';
+import 'package:newf/core/notification_helper/fcm_handler.dart';
 import 'package:newf/core/shared/widgets/entrance_fader.dart';
 import 'package:newf/core/storage/storage_helper.dart';
 import 'package:newf/core/theming/app_colors.dart';
@@ -23,6 +25,8 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../core/extension/context.dart';
 import '../../../../../core/shared/widgets/ticker_text.dart';
 import '../../../../../core/theming/app_text_styles.dart';
+import '../../../notifications/controller/notifications_cubit.dart';
+import '../../../notifications/data/model/send_fcm_parameter.dart';
 
 part 'home_base_state.dart';
 part 'widgets/list_options_attendance.dart';
@@ -41,6 +45,7 @@ class HomePage extends StatefulWidget implements AutoRouteWrapper {
       providers: [
         BlocProvider<HomeCubit>(create: (context) => AppLocator()()()),
         BlocProvider<BranchesCubit>(create: (context) => AppLocator()()()),
+        BlocProvider<NotificationsCubit>(create: (context) => AppLocator()()()),
       ],
       child: this,
     );

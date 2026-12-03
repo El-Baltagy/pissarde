@@ -18,7 +18,7 @@ abstract class ProfilePageBaseState extends State<ProfilePage> {
   /// Handles side effects for delete account success and failure states.
   void _profileListener(BuildContext context, ProfileState state) {
     if (state is ProfileLoaded) {
-      if (state.deleteAccountState is Success<bool>) {
+      if (state.deleteAccountState is Success ) {
         context.showToast('account_deleted_successfully'.tr());
         context.router.replaceAll([const LoginRoute()]);
       } else if (state.deleteAccountState is ErrorState) {

@@ -51,12 +51,7 @@ class ProfileRemoteService implements BaseProfileService {
         requestInfo.parameter,
         cancelToken: token,
       ),
-      saveLocal: (old, newData) async {
-        if (newData == true) {
-          await StorageHelper.deleteUserData();
-          await _localRepo.clearAllData();
-        }
-      },
+      clearLocal: () => _localRepo.clearAllData(),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/extension/context.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -97,35 +98,47 @@ class EmployeeCardWidget extends StatelessWidget {
             Row(
               spacing: AppSizes.s16,
               children: [
-                if (employee.phone?.isNotEmpty==true)
-                  Row(
-                    spacing: AppSizes.s4,
-                    children: [
-                      const Icon(
-                        Icons.phone_outlined,
-                        size: AppSizes.s14,
-                        color: AppColors.contractorGreyText,
-                      ),
-                      Text(
-                        employee.phone??'',
-                        style: AppTextStyles.font12Regular,
-                      ),
-                    ],
+                if (employee.phone?.isNotEmpty == true)
+                  Expanded(
+                    child: Row(
+                      spacing: AppSizes.s4,
+                      children: [
+                        const Icon(
+                          Icons.phone_outlined,
+                          size: AppSizes.s14,
+                          color: AppColors.contractorGreyText,
+                        ),
+                        Expanded(
+                          child: TickerText(
+                            child: Text(
+                              employee.phone ?? '',
+                              style: AppTextStyles.font12Regular,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                if (employee.branch?.name.isNotEmpty==true)
-                  Row(
-                    spacing: AppSizes.s4,
-                    children: [
-                      const Icon(
-                        Icons.location_city_outlined,
-                        size: AppSizes.s14,
-                        color: AppColors.contractorGreyText,
-                      ),
-                      Text(
-                        employee.branch?.name??'',
-                        style: AppTextStyles.font12Regular,
-                      ),
-                    ],
+                if (employee.branch?.name.isNotEmpty == true)
+                  Expanded(
+                    child: Row(
+                      spacing: AppSizes.s4,
+                      children: [
+                        const Icon(
+                          Icons.location_city_outlined,
+                          size: AppSizes.s14,
+                          color: AppColors.contractorGreyText,
+                        ),
+                        Expanded(
+                          child: TickerText(
+                            child: Text(
+                              employee.branch?.name ?? '',
+                              style: AppTextStyles.font12Regular,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
               ],
             ),

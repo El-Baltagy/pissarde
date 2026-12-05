@@ -12,14 +12,50 @@ class AppTheme {
        primaryColor: AppColors.primaryLightColor,
       canvasColor:AppColors.lightBorder ,
       scaffoldBackgroundColor: AppColors.lightBackground,
-      colorScheme: const  .light(
+      colorScheme: const .light(
         primary: AppColors.primaryLightColor,
         secondary: AppColors.secondryLightColor,
-        surface:AppColors. lightSurface,
-        error:AppColors.red ,
-        onPrimary: AppColors.green,
-        // onSecondary: Colors.white,
+        surface: AppColors.lightSurface,
+        error: AppColors.red,
+        onPrimary: Colors.white,
+        onSecondary: Colors.white,
+        onSurface: AppColors.lightTextPrimary,
+        outline: AppColors.lightBorder,
         tertiaryFixed: AppColors.lightTextPrimary,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primaryLightColor,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: .circular(10)),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.primaryLightColor,
+          side: const BorderSide(color: AppColors.secondryLightColor),
+          shape: RoundedRectangleBorder(borderRadius: .circular(10)),
+        ),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: AppColors.primaryLightColor,
+        foregroundColor: Colors.white,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.lightSurface,
+        border: OutlineInputBorder(
+          borderRadius: .circular(10),
+          borderSide: const BorderSide(color: AppColors.lightBorder),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: .circular(10),
+          borderSide: const BorderSide(color: AppColors.lightBorder),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: .circular(10),
+          borderSide: const BorderSide(color: AppColors.primaryLightColor, width: 1.5),
+        ),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.primaryLightColor,
@@ -63,12 +99,48 @@ class AppTheme {
       primaryColor: AppColors.primaryDarkColor,
 
       scaffoldBackgroundColor:AppColors. darkBackground,
-      colorScheme:    .dark(
+      colorScheme: .dark(
         primary: AppColors.primaryDarkColor,
         secondary: AppColors.secondryDarkColor,
         surface: AppColors.darkSurface,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
+        onSurface: AppColors.darkTextPrimary,
+        outline: AppColors.darkBorder,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primaryDarkColor,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: .circular(10)),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.primaryDarkColor,
+          side: BorderSide(color: AppColors.primaryDarkColor),
+          shape: RoundedRectangleBorder(borderRadius: .circular(10)),
+        ),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: AppColors.primaryDarkColor,
+        foregroundColor: Colors.white,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.darkSurface,
+        border: OutlineInputBorder(
+          borderRadius: .circular(10),
+          borderSide: const BorderSide(color: AppColors.darkBorder),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: .circular(10),
+          borderSide: const BorderSide(color: AppColors.darkBorder),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: .circular(10),
+          borderSide: BorderSide(color: AppColors.primaryDarkColor, width: 1.5),
+        ),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.darkSurface,
@@ -94,7 +166,7 @@ class AppTheme {
           return null;
         }),
         trackColor:  .resolveWith((states) {
-          if (states.contains(WidgetState.selected)) return AppColors.primaryDarkColor.withOpacity(0.5);
+          if (states.contains(WidgetState.selected)) return AppColors.primaryDarkColor.withValues(alpha: 0.5);
           return null;
         }),
       ),

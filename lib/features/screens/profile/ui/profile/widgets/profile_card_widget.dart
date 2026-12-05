@@ -36,21 +36,24 @@ class ProfileCardWidget extends StatelessWidget {
               size: AppSizes.s32,
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSizes.s4,
-            children: [
-              Text(
-                StorageHelper.userData!.name  ,
-                style: AppTextStyles.font16Bold.copyWith(
-                  color: AppColors.roleSwitchSelectedBg,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSizes.s4,
+              children: [
+                TickerText(
+                  child: Text(
+                    StorageHelper.userData!.name,
+                    style: AppTextStyles.font16Bold.copyWith(
+                      color: AppColors.roleSwitchSelectedBg,
+                    ),
+                  ),
                 ),
-              )
-            ],
+              ],
+            ),
           ),
       if(StorageHelper.isAdmin)
       ...[
-        Spacer(),
         IconButton(
           icon: const Icon(
             Icons.pending_actions_outlined,

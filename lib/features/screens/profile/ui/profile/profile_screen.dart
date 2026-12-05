@@ -11,6 +11,7 @@ import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/extension/context.dart';
 import 'package:newf/core/shared/widgets/text_inputs/password_text_input_data.dart';
 import 'package:newf/core/shared/widgets/text_inputs/text_input_widget.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/storage/storage_helper.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';

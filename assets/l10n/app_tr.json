@@ -57,6 +57,7 @@
   "check_in": "katılım kaydı",
   "check_in_date": "Mesai giriş tarihi",
   "check_in_instead_of_another_employee": "Başka bir çalışan adına mesai girişi kaydet",
+  "check_in_out": "Çıkış/katılım kaydı",
   "check_in_status": "Mesai giriş durumu",
   "check_in_successfully": "Mesai girişi başarıyla kaydedildi.",
   "check_in_time_label": "Mesai giriş saati",

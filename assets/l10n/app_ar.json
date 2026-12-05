@@ -57,6 +57,7 @@
   "check_in": "تسجيل الحضور",
   "check_in_date": "تاريخ الحضور",
   "check_in_instead_of_another_employee": "تسجيل الحضور نيابةً عن موظف آخر",
+  "check_in_out": "تسجيل الحضور/الانصراف",
   "check_in_status": "حالة الحضور",
   "check_in_successfully": "تم تسجيل الحضور بنجاح",
   "check_in_time_label": "وقت الحضور",

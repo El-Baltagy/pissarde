@@ -84,14 +84,17 @@ class _RequestsPageState extends RequestsPageBaseState {
               state is RequestsLoaded ? state.getLeaveTypesState : null,
           builder: (context, typeState) => _buildFab(context, typeState),
         ),
-        body: Semantics(
-          label: 'Requests and leave balances',
-          child: TabBarView(
-            controller: tabController,
-            children: [
-              _buildMyRequestsTab(),
-              _buildLeaveBalanceTab(),
-            ],
+        body: SafeArea(
+          child: Semantics(
+            label: 'Requests and leave balances',
+            child: TabBarView(
+              controller: tabController,
+              children:
+              [
+                _buildMyRequestsTab(),
+                _buildLeaveBalanceTab(),
+              ],
+            ),
           ),
         ),
       ),

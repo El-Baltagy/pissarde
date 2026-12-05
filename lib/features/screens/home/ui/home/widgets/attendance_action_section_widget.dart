@@ -378,7 +378,8 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
     required bool isLoading,
   }) {
     final Color buttonColor = isCheckedIn ? AppColors.primaryActionRed : AppColors.onlineGreen;
-    final String buttonLabel = isCheckedIn ? 'check_out'.tr() : 'check_in'.tr();
+    final String buttonLabel = 'check_in_out'.tr() ;
+    // final String buttonLabel = isCheckedIn ? 'check_out'.tr() : 'check_in'.tr();
     final IconData buttonIcon = isCheckedIn ? Icons.logout_rounded : Icons.login_rounded;
 
     return ElevatedButton(

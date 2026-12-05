@@ -1,5 +1,3 @@
-
-
 part of '../profile_screen.dart';
 
 /// Extracted mini widget: [LanguageSelectorWidget]
@@ -13,15 +11,18 @@ class LanguageSelectorWidget extends StatelessWidget {
       _LanguageOption(code: 'en', nativeName: 'English', flag: '🇬🇧'),
       _LanguageOption(code: 'tr', nativeName: 'Türkçe', flag: '🇹🇷'),
     ];
-    return _buildLanguageSelector(context,languages);
+    return _buildLanguageSelector(context, languages);
   }
+
   // ─────────────────────────── Language Selector ────────────────────────────
 
-
-  Widget _buildLanguageSelector(BuildContext context, List<_LanguageOption> languages) {
+  Widget _buildLanguageSelector(
+    BuildContext context,
+    List<_LanguageOption> languages,
+  ) {
     final currentLocale = context.locale;
     final currentLang = languages.firstWhere(
-          (l) => l.code == currentLocale.languageCode,
+      (l) => l.code == currentLocale.languageCode,
       orElse: () => languages.first,
     );
 
@@ -49,7 +50,7 @@ class LanguageSelectorWidget extends StatelessWidget {
                   color: AppColors.roleSwitchBg,
                   borderRadius: BorderRadius.circular(AppSizes.r10),
                 ),
-                child:   Icon(
+                child: Icon(
                   Icons.language_rounded,
                   color: context.theme.primaryColor,
                   size: AppSizes.s20,
@@ -63,11 +64,12 @@ class LanguageSelectorWidget extends StatelessWidget {
               ),
             ],
           ),
+
           /// LTR side: dropdown
           DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: currentLang.code,
-              icon:   Icon(
+              icon: Icon(
                 Icons.keyboard_arrow_down_rounded,
                 color: context.theme.primaryColor,
               ),
@@ -76,7 +78,16 @@ class LanguageSelectorWidget extends StatelessWidget {
               ),
               onChanged: (code) async {
                 if (code == null) return;
+
                 await context.setLocale(Locale(code));
+                BaseLocalRepo.setSecSessionId(
+                  (DateTime.now().millisecondsSinceEpoch + 1111).toString(),
+                );
+                if (context.mounted) {
+                  context.replace(
+                    MainNavigationRoute(args: const MainNavigationRouteArgs()),
+                  );
+                }
               },
               items: languages.map((lang) {
                 return DropdownMenuItem<String>(
@@ -105,6 +116,7 @@ class _LanguageOption {
     required this.nativeName,
     required this.flag,
   });
+
   final String code;
   final String nativeName;
   final String flag;

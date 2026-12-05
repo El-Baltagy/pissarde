@@ -21,6 +21,8 @@ import 'package:newf/features/screens/profile/controller/profile_cubit.dart';
 import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/ui/profile/widgets/container_list.dart';
 
+import '../../../../../core/base/base_local_repo.dart';
+
 part 'profile_base_state.dart';
 
 part 'widgets/list_options.dart';

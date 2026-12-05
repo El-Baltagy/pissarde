@@ -64,7 +64,7 @@ class _LoginPageState extends LoginPageBaseState {
                       // Logo
                       Image.asset(AppAssets.imagesLogoPng, height: 120),
                       Text(
-                        'pissarde',
+                        'PISSARDE',
                         textAlign: TextAlign.center,
                         style: AppTextStyles.font20Bold.copyWith(
                           color: context.theme.primaryColor,

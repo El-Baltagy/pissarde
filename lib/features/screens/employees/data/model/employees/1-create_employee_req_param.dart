@@ -3,7 +3,6 @@ class CreateEmployeeReqParam {
   final String? employee_id,supervisor_id;
   final String email;
   final String password;
-  final String employee_code;
   final String phone;
   final String role;
   final String employee_type;
@@ -16,7 +15,6 @@ class CreateEmployeeReqParam {
     required this.name,
     required this.email,
     required this.password,
-    required this.employee_code,
     required this.phone,
     required this.role,
     required this.employee_id,
@@ -31,8 +29,8 @@ class CreateEmployeeReqParam {
   Map<String, dynamic> toJson() => {
         'name': name,
         'email': email,
+    if(password.isNotEmpty)
         'password': password,
-        'employee_code': employee_code,
         'phone': phone,
         'role': role,
         'employee_type': employee_type,

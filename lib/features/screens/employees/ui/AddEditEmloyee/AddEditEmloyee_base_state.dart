@@ -136,7 +136,6 @@ abstract class AddEditEmloyeePageBaseState extends State<AddEditEmloyeePage> {
         name: controllerName.text.trim(),
         email: controllerEmail.text.trim(),
         password: controllerPassword.text.trim(),
-        employee_code: controllerCode.text.trim(),
         phone: controllerPhone.text.trim(),
         role: RoleSelector.options[selectedRoleNotifier.value.first].$2.apiValue,
         employee_type:

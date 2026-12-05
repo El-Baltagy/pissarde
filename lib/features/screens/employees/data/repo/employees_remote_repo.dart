@@ -81,7 +81,7 @@ class EmployeesRemoteRepo implements BaseEmployeesRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: CreateEmployeeRes.fromJson,
+      asObject:(map) =>  CreateEmployeeRes.fromJson(transformShiftSchedules(map)),
     );
   }
 

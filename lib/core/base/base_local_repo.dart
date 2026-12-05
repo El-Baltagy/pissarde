@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'package:newf/core/storage/hive_storage.dart';
 
 class BaseLocalRepo {
-  String  primarySessionId,secondarySessionId;
+  String  primarySessionId,secSessionId;
 
   BaseLocalRepo._()
       : primarySessionId = '',
-        secondarySessionId = '';
+        secSessionId = '';
 
   static final BaseLocalRepo _instance = BaseLocalRepo._();
 
@@ -14,26 +14,32 @@ class BaseLocalRepo {
        if(primarySessionId!=null){
          _instance.primarySessionId = primarySessionId;
        }
-       _instance.secondarySessionId = secondarySessionId;
+       _instance.secSessionId = secondarySessionId;
 
      return _instance;
   }
 
   static void setSecSessionId(String secondarySessionId) {
-    _instance.secondarySessionId = secondarySessionId;
+    _instance.secSessionId = secondarySessionId;
     print(secondarySessionId);
    }
-  static void testPrint( ) {
-     print('primary session id is ${ _instance.primarySessionId}');
-    print('secondary session id is ${ _instance.secondarySessionId}');
-  }
+   static BaseLocalRepo init(){
+    return BaseLocalRepo(
+       primarySessionId: DateTime.now().millisecondsSinceEpoch.toString(),
+       secondarySessionId:( DateTime.now().millisecondsSinceEpoch+1111).toString(),
+     );
+   }
+  // static void testPrint( ) {
+  //    print('primary session id is ${ _instance.primarySessionId}');
+  //   print('secondary session id is ${ _instance.secSessionId}');
+  // }
   /// Persist a map to local storage.
   Future<void> saveData(String key, {required Map<String, dynamic> savedData}) async {
     try {
       await HiveStorage().writeData(key, {
         "keys": {
           "pr": primarySessionId,
-          "sec": secondarySessionId,
+          "sec": secSessionId,
         },
         "data": savedData,
       });

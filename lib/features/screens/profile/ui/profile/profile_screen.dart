@@ -22,6 +22,8 @@ import 'package:newf/features/screens/profile/data/model/delete_account_paramete
 import 'package:newf/features/screens/profile/ui/profile/widgets/container_list.dart';
 
 import '../../../../../core/base/base_local_repo.dart';
+import '../../../../../core/constants/app_constant.dart';
+import '../../../../../core/storage/hive_storage.dart';
 
 part 'profile_base_state.dart';
 

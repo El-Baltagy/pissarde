@@ -41,7 +41,7 @@ class RequestsRemoteService implements BaseRequestsService {
               .oldDataToCombine;
         }
         final tuple = await _localRepo.readData(cacheKey);
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId) {
+        if (tuple?.$1['pr'] == _localRepo.primarySessionId&& tuple?.$1['sec'] == _localRepo.secSessionId) {
           return GetMyLeavesRequestsRes.fromJson(tuple!.$2);
         }
         return null;
@@ -72,7 +72,7 @@ class RequestsRemoteService implements BaseRequestsService {
       fetchLocal: () async {
         final tuple = await _localRepo.readData(cacheKey);
 
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId) {
+        if (tuple?.$1['pr'] == _localRepo.primarySessionId&& tuple?.$1['sec'] == _localRepo.secSessionId) {
           return GetLeavesTypesRes.fromJson(tuple!.$2);
         }
         return null;
@@ -101,7 +101,7 @@ class RequestsRemoteService implements BaseRequestsService {
       fetchLocal: () async {
         final tuple = await _localRepo.readData(cacheKey);
 
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId) {
+        if (tuple?.$1['pr'] == _localRepo.primarySessionId&& tuple?.$1['sec'] == _localRepo.secSessionId) {
           return GetLeavesBalanceRes.fromJson(tuple!.$2);
         }
         return null;
@@ -173,7 +173,7 @@ class RequestsRemoteService implements BaseRequestsService {
       fetchLocal: () async {
         final tuple = await _localRepo.readData(cacheKey);
 
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId) {
+        if (tuple?.$1['pr'] == _localRepo.primarySessionId&& tuple?.$1['sec'] == _localRepo.secSessionId) {
           return GetPendingApprovalLeavesRes.fromJson(tuple!.$2);
         }
         return null;

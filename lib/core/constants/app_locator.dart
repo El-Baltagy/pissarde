@@ -172,10 +172,7 @@ class AppLocator {
   // ── Global Services ──────────────────────────────────────────────────────
     _sl.registerLazySingleton<ThemeCubit>(() => ThemeCubit());
     _sl.registerLazySingleton<BaseLocalRepo>(
-      () => BaseLocalRepo(
-        primarySessionId: DateTime.now().millisecondsSinceEpoch.toString(),
-        secondarySessionId:( DateTime.now().millisecondsSinceEpoch+1111).toString(),
-       ),
+      () => BaseLocalRepo.init(),
     );
     _sl.registerLazySingleton<DioHelper>(() => DioHelper.instance);
   }

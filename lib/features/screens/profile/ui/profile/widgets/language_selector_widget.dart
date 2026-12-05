@@ -78,11 +78,11 @@ class LanguageSelectorWidget extends StatelessWidget {
               ),
               onChanged: (code) async {
                 if (code == null) return;
-
-                await context.setLocale(Locale(code));
-                BaseLocalRepo.setSecSessionId(
-                  (DateTime.now().millisecondsSinceEpoch + 1111).toString(),
-                );
+                await Future.wait([
+                 context.setLocale(Locale(code)),
+                HiveStorage().writeData(AppConstant.langCode, code)
+                ]);
+                BaseLocalRepo.init();
                 if (context.mounted) {
                   context.replace(
                     MainNavigationRoute(args: const MainNavigationRouteArgs()),

@@ -203,6 +203,7 @@
   "no_branches": "Şube yok",
   "no_data": "Veri yok",
   "no_employees": "Çalışan yok",
+  "no_holidays_found": "tatil bulunamadı",
   "no_leave_balances": "İzin bakiyesi yok",
   "no_leave_requests": "İzin talebi yok",
   "no_pending_approvals": "Onay bekleyen talep yok",

@@ -37,7 +37,7 @@ class NotificationsRemoteService implements BaseNotificationsService {
               .oldDataToCombine;
         }
         final tuple = await _localRepo.readData(cacheKey);
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId) {
+        if (tuple?.$1['pr'] == _localRepo.primarySessionId&& tuple?.$1['sec'] == _localRepo.secSessionId) {
           return GetNotificationsRes.fromJson(tuple!.$2);
         }
         return null;

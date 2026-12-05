@@ -1344,6 +1344,13 @@ packages:
       relative: true
     source: path
     version: "0.0.1"
+  type_changer:
+    dependency: "direct dev"
+    description:
+      path: "packages/type_changer"
+      relative: true
+    source: path
+    version: "0.0.1"
   typed_data:
     dependency: transitive
     description:

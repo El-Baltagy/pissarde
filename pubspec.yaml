@@ -92,6 +92,8 @@ dev_dependencies:
   freezed: ^2.0.0
   json_serializable: ^6.0.0
   flutter_flavorizr: ^2.4.2
+  type_changer:
+    path: packages/type_changer
 
 
 

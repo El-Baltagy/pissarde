@@ -274,8 +274,8 @@ admin_employee,Administrative employee,موظف إداري,İdari çalışan
 duty_employee,On-duty employee,موظف مناوب,Nöbetçi çalışan
 sales,Sales,مبيعات,Satış
 administrative,Administrative,إداري,İdari
-in_office,In office,في المكتب,Ofiste
-from_home,From home,من المنزل,Evden
+in_office,In office,حضوري,Ofiste
+from_home,From home,عن بعد,Evden
 created_at,Created at,تاريخ الإنشاء,Oluşturulma tarihi
 close,Close,إغلاق,Kapat
 status,Status,الحالة,Durum
@@ -367,3 +367,5 @@ to_month,To month,الى الشهر,aya kadar
 
 please_select_year_first,Please select year first,الرجاء تحديد السنة أولا,Lütfen önce yılı seçin
 please_select_from_month_first,Please select from month first,يرجى الاختيار من الشهر الأول,Lütfen ilk aydan itibaren seçim yapın
+
+no_holidays_found,no holidays found,لم يتم العثور على أيام العطل,tatil bulunamadı

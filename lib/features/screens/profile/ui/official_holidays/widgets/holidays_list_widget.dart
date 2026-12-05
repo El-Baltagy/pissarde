@@ -35,7 +35,7 @@ class HolidaysListWidget extends StatelessWidget {
           (emit as Success<GetAvilableHolidaysRes>).data?.holidays ?? [];
       if (items.isEmpty) {
         return Center(
-            child: Text('no_holidays'.tr(),
+            child: Text('no_holidays_found'.tr(),
                 style: AppTextStyles.font14Regular));
       }
       return ListView.separated(

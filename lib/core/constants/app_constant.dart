@@ -131,5 +131,9 @@ abstract class AppConstant {
   static const String deleteAccountKeyCash = 'profile_deleteAccount_cache';
 
   static const int deleteAccountKeyCode = 4057;
+
+  static const String sendNotificationKeyCash = 'notifications_sendNotification_cache';
+
+  static const int sendNotificationKeyCode = 6641;
 }
 

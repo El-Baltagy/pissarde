@@ -4,6 +4,8 @@ import 'package:newf/core/shared/methods/no_parameter.dart';
 import 'package:newf/features/screens/notifications/data/model/get_notifications_res/get_notifications_res.dart';
 import 'package:newf/features/screens/notifications/data/model/notifications_list_param.dart';
 
+import 'package:newf/features/screens/notifications/data/model/send_notification_req_param.dart';
+import 'package:newf/features/screens/notifications/data/model/send_notification_res.dart';
 import '../data/model/send_fcm_parameter.dart';
 
 /// Abstract contract for the notifications service layer.
@@ -19,5 +21,10 @@ abstract class BaseNotificationsService extends BaseService {
   /// Abstract contract — implemented by [NotificationsRemoteService].
   Future<void> setFcmTokenIntoDBServ(
     RequestCallbackObserver<bool, SendFcmParameter> requestInfo,
+  );
+
+  /// Abstract contract — implemented by [NotificationsRemoteService].
+  Future<void> sendNotificationServ(
+    RequestCallbackObserver<SendNotificationRes, SendNotificationReqParam> requestInfo,
   );
 }

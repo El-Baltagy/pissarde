@@ -12,6 +12,8 @@ import 'package:newf/features/screens/notifications/data/model/notifications_lis
 import 'package:newf/features/screens/notifications/data/repo/base_notifications_repo.dart';
 
 import '../model/send_fcm_parameter.dart';
+import '../model/send_notification_req_param.dart';
+import '../model/send_notification_res.dart';
 
 /// Concrete remote implementation of [BaseNotificationsRepo].
 class NotificationsRemoteRepo implements BaseNotificationsRepo {
@@ -47,6 +49,22 @@ class NotificationsRemoteRepo implements BaseNotificationsRepo {
         caller: callerTag(),
       ),
       asObject:  (map) => map['success']==true  ,
+    );
+  }
+
+  @override
+  Future<Either<Failure, SendNotificationRes>> sendNotificationApi(
+    SendNotificationReqParam? parameter, {
+    CancelToken? cancelToken,
+  }) async {
+    return handleResponse(
+      onCallData: dio.postData(
+        uri: EndPoints.sendNotification,
+        data: parameter?.toJson(),
+        cancelToken: cancelToken,
+        caller: callerTag(),
+      ),
+      asObject: SendNotificationRes.fromJson,
     );
   }
 }

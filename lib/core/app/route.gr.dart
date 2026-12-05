@@ -15,6 +15,16 @@ abstract class _$AppRouter extends RootStackRouter {
 
   @override
   final Map<String, PageFactory> pagesMap = {
+    SendNotificationRoute.name: (routeData) {
+      final args = routeData.argsAs<SendNotificationRouteArgs>(orElse: () =>   SendNotificationRouteArgs.noArgs());
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: WrappedRoute(
+            child: SendNotificationPage(
+           args: args ,
+        )),
+      );
+    },
     RotateBranchQrRoute.name: (routeData) {
       final args = routeData.argsAs<RotateBranchQrRouteArgs>( );
       return AutoRoutePage<dynamic>(
@@ -803,4 +813,26 @@ class RotateBranchQrRoute extends PageRouteInfo<RotateBranchQrRouteArgs> {
 class RotateBranchQrRouteArgs {
   const RotateBranchQrRouteArgs(this.homeCubit);
   final HomeCubit homeCubit;
+}
+
+/// generated route for
+/// [SendNotificationPage]
+class SendNotificationRoute extends PageRouteInfo<SendNotificationRouteArgs> {
+  SendNotificationRoute({
+   required SendNotificationRouteArgs args  ,
+    List<PageRouteInfo>? children,
+  }) : super(
+    SendNotificationRoute.name,
+    args: args,
+    initialChildren: children,
+  );
+
+  static const String name = 'SendNotificationRoute';
+
+  static const PageInfo<SendNotificationRouteArgs> page =
+  PageInfo<SendNotificationRouteArgs>(name);
+}
+class SendNotificationRouteArgs {
+  const SendNotificationRouteArgs( );
+   static SendNotificationRouteArgs noArgs()=>SendNotificationRouteArgs();
 }

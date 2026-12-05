@@ -370,3 +370,10 @@ please_select_from_month_first,Please select from month first,يرجى الاخ�
 
 no_holidays_found,no holidays found,لم يتم العثور على أيام العطل,tatil bulunamadı
 check_in_out,check in/out,تسجيل الحضور/الانصراف,Çıkış/katılım kaydı
+send_notification,Send Notification,إرسال الإخطار,Bildirim Gönder
+target_type,Target Type,الجمهور المستهدف,Hedef Türü
+notification_title,Notification Title,عنوان الإخطار,Bildirim Başlığı
+notification_body,Notification Body,هيئة الإخطار,Bildirim Kuruluşu
+notification_sent_successfully,Notification sent successfully,تم إرسال الإشعار بنجاح,Bildirim başarıyla gönderildi
+please_select_a_target,Please select a target,الرجاء تحديد الهدف,Lütfen bir hedef seçin
+all_employees,All Employees,جميع الموظفين,Tüm Çalışanlar

@@ -12,6 +12,8 @@ import 'package:newf/features/screens/notifications/data/model/notifications_lis
 import 'package:newf/main.dart';
 import 'package:newf/features/screens/notifications/service/base_notifications_service.dart';
 
+import 'package:newf/features/screens/notifications/data/model/send_notification_req_param.dart';
+import 'package:newf/features/screens/notifications/data/model/send_notification_res.dart';
 import '../data/model/send_fcm_parameter.dart';
 part 'notifications_state.dart';
 
@@ -36,6 +38,8 @@ class NotificationsCubit extends BaseCubit<NotificationsState> {
   int get getNotificationKeyCode => AppConstant.getNotificationKeyCode;
 
     int get setFcmTokenIntoDBKeyCode => AppConstant.setFcmTokenIntoDBKeyCode;
+
+    int get sendNotificationKeyCode => AppConstant.sendNotificationKeyCode;
 
   @override
   Future<void> init() async {
@@ -74,6 +78,9 @@ class NotificationsCubit extends BaseCubit<NotificationsState> {
   @override
   Future<void> close() {
     // add every key in file
+    CancelManager.cancel(sendNotificationKeyCode);
+
+    // add every key in file
     CancelManager.cancel(setFcmTokenIntoDBKeyCode);
 
     if (instance == this) {
@@ -92,6 +99,21 @@ class NotificationsCubit extends BaseCubit<NotificationsState> {
           onLoadCallback: () => safeEmit(_current.copyWith(setFcmTokenIntoDBState: Loading())),
           onRightCallback: (data) => safeEmit(_current.copyWith(setFcmTokenIntoDBState: Success(data))),
           onLeftCallback: (failure) => safeEmit(_current.copyWith(setFcmTokenIntoDBState: ErrorState(failure))),
+        ),
+      );
+    });
+  }
+
+  Future<void> sendNotificationFunc(BaseRequestBackType baseRequestBackType,{SendNotificationReqParam? parameter}) async {
+    await CancelManager.runCancelableFun(sendNotificationKeyCode, (token) async {
+      await _service.sendNotificationServ(
+        RequestCallbackObserver<SendNotificationRes, SendNotificationReqParam>(
+          baseRequestBackType: baseRequestBackType ,
+          parameter: parameter,
+          cancelToken: token,
+          onLoadCallback: () => safeEmit(_current.copyWith(sendNotificationState: Loading())),
+          onRightCallback: (data) => safeEmit(_current.copyWith(sendNotificationState: Success(data))),
+          onLeftCallback: (failure) => safeEmit(_current.copyWith(sendNotificationState: ErrorState(failure))),
         ),
       );
     });

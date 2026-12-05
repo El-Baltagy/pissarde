@@ -23,6 +23,11 @@ class ListOptionsWidget extends StatelessWidget {
   icon: Icons.location_city_outlined,
   title: 'branches'.tr(),
   onTap: () => context.router.push(BranchesRoute(args: BranchesRouteArgs(AppLocator()()()))),      ),
+  (
+  icon: Icons.notifications_active_outlined,
+  title: 'send_notification'.tr(),
+  onTap: () => context.router.push(SendNotificationRoute(args: SendNotificationRouteArgs())),
+  ),
 ],
       // (
       //   icon: Icons.celebration_outlined,

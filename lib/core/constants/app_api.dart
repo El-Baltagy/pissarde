@@ -82,4 +82,6 @@ abstract class EndPoints {
   static const String baseUrl = "https://team.pissarde.com";
 
 
+
+  static const String sendNotification = '/api/notifications/send';
 }

@@ -10,6 +10,8 @@ import 'package:newf/features/screens/notifications/data/model/pagination.dart';
 import 'package:newf/features/screens/notifications/data/repo/base_notifications_repo.dart';
 import 'package:newf/features/screens/notifications/service/base_notifications_service.dart';
 
+import 'package:newf/features/screens/notifications/data/model/send_notification_req_param.dart';
+import 'package:newf/features/screens/notifications/data/model/send_notification_res.dart';
 import '../data/model/send_fcm_parameter.dart';
 
 /// Concrete implementation of [BaseNotificationsService].
@@ -68,6 +70,18 @@ class NotificationsRemoteService implements BaseNotificationsService {
         requestInfo.parameter,
         cancelToken: token,
       )
+    );
+  }
+
+  @override
+  Future<void> sendNotificationServ(
+    RequestCallbackObserver<SendNotificationRes, SendNotificationReqParam> requestInfo,
+  ) {
+    return requestInfo.handleRequest(
+      fetchFromClient: (token) => _remoteRepo.sendNotificationApi(
+        requestInfo.parameter,
+        cancelToken: token,
+      ),
     );
   }
 }

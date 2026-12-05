@@ -46,8 +46,12 @@ class OneItemDropBottomSheetItem extends StatelessWidget {
               Row(
                 crossAxisAlignment: .start,
                 children: [
-                  Text(title, style: style),
-                  Spacer(),
+                  Expanded(
+                    child: TickerText(
+                      child: Text(title, style: style),
+                    ),
+                  ),
+                  8.horizontalSpace,
                   CustomSelectedCircleAndSquare(
                     isSelected: isSelected,
                     isRadio: isRadio,

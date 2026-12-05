@@ -104,11 +104,10 @@ class NotificationsCubit extends BaseCubit<NotificationsState> {
     });
   }
 
-  Future<void> sendNotificationFunc(BaseRequestBackType baseRequestBackType,{SendNotificationReqParam? parameter}) async {
+  Future<void> sendNotificationFunc( {SendNotificationReqParam? parameter}) async {
     await CancelManager.runCancelableFun(sendNotificationKeyCode, (token) async {
       await _service.sendNotificationServ(
         RequestCallbackObserver<SendNotificationRes, SendNotificationReqParam>(
-          baseRequestBackType: baseRequestBackType ,
           parameter: parameter,
           cancelToken: token,
           onLoadCallback: () => safeEmit(_current.copyWith(sendNotificationState: Loading())),

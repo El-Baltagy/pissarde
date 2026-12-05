@@ -125,10 +125,6 @@ abstract class SendNotificationPageBaseState
         targetId = _selectedEmployeeId();
     }
 
-    if (targetType != 'all' && targetId == null) {
-      context.showToast('please_select_a_target'.tr(), isSuccess: false);
-      return;
-    }
 
     final param = SendNotificationReqParam(
       targetType: targetType,
@@ -137,7 +133,7 @@ abstract class SendNotificationPageBaseState
       body: bodyController.text.trim(),
     );
 
-    await notificationsCubit.sendNotificationFunc(Reload(), parameter: param);
+    await notificationsCubit.sendNotificationFunc(  parameter: param);
   }
 
   /// Handles success and failure feedback for `sendNotificationState`.

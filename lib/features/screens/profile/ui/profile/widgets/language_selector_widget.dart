@@ -80,7 +80,9 @@ class LanguageSelectorWidget extends StatelessWidget {
                 if (code == null) return;
                 await Future.wait([
                  context.setLocale(Locale(code)),
-                HiveStorage().writeData(AppConstant.langCode, code)
+                HiveStorage().writeData(AppConstant.langCode, code,
+                    boxName: HiveStorage().secBoxName
+                )
                 ]);
                 BaseLocalRepo.init();
                 if (context.mounted) {

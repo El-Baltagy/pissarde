@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:newf/core/api_helper/interceptor/auth_interceptor.dart';
 import 'package:newf/core/api_helper/interceptor/logger_interceptor.dart';
 import 'package:newf/core/api_helper/interceptor/retry_interceptor.dart';
@@ -8,6 +9,7 @@ import 'package:newf/core/constants/app_constant.dart';
 import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/storage/hive_storage.dart';
 import 'package:newf/core/storage/storage_helper.dart';
+import 'package:newf/main.dart';
 
 class DioHelper {
   DioHelper._() {
@@ -160,7 +162,10 @@ class DioHelper {
       method: method,
       responseType:  .plain,
       headers: {
-        'lang': HiveStorage().readData(AppConstant.langCode) ?? 'tr',
+
+        'lang': HiveStorage().readData(AppConstant.langCode,
+            boxName: HiveStorage().secBoxName
+        ) ?? navigatorKey.currentContext?.locale.languageCode??'tr',
         ...?headers,
       },
       extra: {

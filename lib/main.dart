@@ -40,6 +40,3 @@ Future<void> main() async {
     ),
   );
 }
-
-
-// //flutter pub run custom_lint

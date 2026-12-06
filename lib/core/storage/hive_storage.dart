@@ -9,8 +9,9 @@ factory HiveStorage() => _instance;
 
 
 
-
+  /// all data will be deleted when logout
   static const String _defaultBoxName = 'app_default_box';
+  /// all data will not be deleted from hive storage in case of logout or clearAllData method call, only data with this key will be deleted.
   static const String _secBoxName = '_sec_box_name';
   String get  secBoxName=>_secBoxName;
 
@@ -23,7 +24,7 @@ factory HiveStorage() => _instance;
 
   /// Opens a custom box if it isn't already open.
   Future<Box> openBox(String boxName) async {
-   String  _boxName=boxName??_defaultBoxName;
+   String  _boxName=boxName ;
     if (Hive.isBoxOpen(_boxName)) {
       return Hive.box(_boxName);
     }

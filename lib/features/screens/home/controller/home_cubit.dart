@@ -55,7 +55,7 @@ class HomeCubit extends BaseCubit<HomeState> {
 
   @override
   Future<void> init() async {
-    await attendanceTodayFunc(Init());
+    // await attendanceTodayFunc(Init());
   }
   
 
@@ -175,8 +175,7 @@ class HomeCubit extends BaseCubit<HomeState> {
           onLoadCallback: () => safeEmit(_current.copyWith(checkInState: Loading())),
           onRightCallback: (data) {
             safeEmit(_current.copyWith(checkInState: Success(data)));
-            attendanceTodayFunc(Reload());
-          },
+           },
           onLeftCallback: (failure) => safeEmit(_current.copyWith(checkInState: ErrorState(failure))),
         ),
       );
@@ -193,8 +192,7 @@ class HomeCubit extends BaseCubit<HomeState> {
           onLoadCallback: () => safeEmit(_current.copyWith(checkOutState: Loading())),
           onRightCallback: (data) {
             safeEmit(_current.copyWith(checkOutState: Success(data)));
-            attendanceTodayFunc(Reload());
-          },
+           },
           onLeftCallback: (failure) => safeEmit(_current.copyWith(checkOutState: ErrorState(failure))),
         ),
       );

@@ -36,7 +36,7 @@ _$BranchImpl _$$BranchImplFromJson(Map<String, dynamic> json) => _$BranchImpl(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       code: json['code'] as String,
-      address: json['address'] as String,
+      address: json['address'] as String?,
       latitude: (json['latitude'] as num).toDouble(),
       longitude: (json['longitude'] as num).toDouble(),
       geofence_radius_meters: (json['geofence_radius_meters'] as num).toInt(),

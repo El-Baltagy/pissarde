@@ -15,6 +15,9 @@ import 'package:newf/features/screens/home/data/model/chech_in_res/chech_in_res.
 import 'package:newf/features/screens/home/data/model/check_in_req_param.dart';
 import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
 import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_camera_scanner_widget.dart';
+import 'package:newf/features/screens/login/controller/login_cubit.dart';
+import 'package:newf/features/screens/login/controller/login_state.dart';
+import 'package:newf/features/screens/login/data/model/login_res/login_res.dart';
 
 import '../../../data/model/check_in_today_status_res/check_in_today_status_res.dart';
 
@@ -27,6 +30,71 @@ class AttendanceActionSectionWidget extends StatefulWidget {
 
 class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionWidget> {
   bool _isLocating = false;
+
+
+  bool _listenWhen(HomeState previous, HomeState current) {
+    if (current is! HomeLoaded) return false;
+    final prevCheckIn = previous is HomeLoaded ? previous.checkInState : null;
+    final prevCheckOut = previous is HomeLoaded ? previous.checkOutState : null;
+    final checkInChanged = prevCheckIn != current.checkInState &&
+        (current.checkInState is Success<ChechInRes> || current.checkInState is ErrorState);
+    final checkOutChanged = prevCheckOut != current.checkOutState &&
+        (current.checkOutState is Success<ChechInRes> || current.checkOutState is ErrorState);
+    return checkInChanged || checkOutChanged;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<HomeCubit, HomeState>(
+      listenWhen: _listenWhen,
+      listener: _cubitListener,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: AppPadding.p16),
+        padding: const EdgeInsets.all(AppPadding.p16),
+        decoration: BoxDecoration(
+          color: AppColors.cardBackground,
+          borderRadius: BorderRadius.circular(AppSizes.r16),
+          border: Border.all(color: AppColors.cardBorder, width: AppSizes.s1),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.lightBorder.withValues(alpha: 0.3),
+              blurRadius: AppSizes.s8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: BlocSelector<LoginCubit, LoginState, bool>(
+          selector: _selectIsCheckedIn,
+          builder: (context, isCheckedIn) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSizes.s12,
+              children: [
+                BlocSelector<HomeCubit, HomeState, ({CheckInTodayStatusRes? status, bool isLoading})>(
+                  selector: _selectTodayStatus,
+                  builder: (context, today) => _buildStatusHeader(
+                    isCheckedIn: isCheckedIn,
+                    status: today.status,
+                    isLoading: today.isLoading,
+                  ),
+                ),
+                BlocSelector<HomeCubit, HomeState, bool>(
+                  selector: _selectIsActionLoading,
+                  builder: (context, isActionLoading) => _buildToggleButton(
+                    context: context,
+                    isCheckedIn: isCheckedIn,
+                    isLoading: isActionLoading || _isLocating,
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+
 
   // ─── Permission + GPS gate ────────────────────────────────────────────────
 
@@ -182,39 +250,37 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
 
     try {
       // 1. Gate: permission + GPS must be ready before anything else
-      // final bool ready = await _ensureLocationReady();
-      // if (!mounted || !ready) return;
-      //
-      // // 2. Fetch GPS coordinates (service is on + permission granted)
-      // final pos = await PositionHelper.instance.getLatLng();
-      // if (!mounted) return;
-      //
-      // if (pos == null) {
-      //   context.showToast('location_unavailable'.tr(), isSuccess: false);
-      //   return;
-      // }
-      //
-      // setState(() => _isLocating = false);
-      //
-      // // 3. Open QR scanner
-      // final scannedToken = await Navigator.of(context).push<String>(
-      //   MaterialPageRoute(builder: (_) => const QrCameraScannerPage()),
-      // );
-      //
-      // if (!mounted || scannedToken == null || scannedToken.trim().isEmpty) return;
-      //
-      // if (!validateQrToken(context, scannedToken)) return;
+      final bool ready = await _ensureLocationReady();
+      if (!mounted || !ready) return;
 
-      setState(() => _isLocating = true);
+      // 2. Fetch GPS coordinates (service is on + permission granted)
+      final pos = await PositionHelper.instance.getLatLng();
+      if (!mounted) return;
+
+      if (pos == null) {
+        context.showToast('location_unavailable'.tr(), isSuccess: false);
+        return;
+      }
+
+      setState(() => _isLocating = false);
+
+      // 3. Open QR scanner
+      final scannedToken = await Navigator.of(context).push<String>(
+        MaterialPageRoute(builder: (_) => const QrCameraScannerPage()),
+      );
+
+      if (!mounted || scannedToken == null || scannedToken.trim().isEmpty) return;
+
+      if (!validateQrToken(context, scannedToken)) return;
 
       // 4. Submit
       final cubit = context.read<HomeCubit>();
-      // final String latitude = pos.latitude.toString();
-      // final String longitude = pos.longitude.toString();
-      // final String qrToken = scannedToken.trim();
-      final String latitude =  '41.02102959999999853835106478072702884674072265625';
-      final String longitude ='28.7007076000000012072632671333849430084228515625';
-      final String qrToken = 'QR_HO_9bjh9kUAOMA4ZYQaZi8MDOynbccPWLJg';
+      final String latitude = pos.latitude.toString();
+      final String longitude = pos.longitude.toString();
+      final String qrToken = scannedToken.trim();
+      // final String latitude =  '41.0510950999999977284460328519344329833984375';
+      // final String longitude ='28.837759500000000656427801004610955715179443359375';
+      // final String qrToken = 'QR_SALEH-TEST_9DZmLCo4wZXc7EoZuThJlnOvY4Nh0L18';
 
       if (isCheckedIn) {
         await cubit.checkOutFunc(
@@ -234,94 +300,68 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
 
   // ─── Build ────────────────────────────────────────────────────────────────
 
-  @override
-  Widget build(BuildContext context) {
-    return BlocConsumer<HomeCubit, HomeState>(
-      // listenWhen: (previous, current) {
-      //   if (current is! HomeLoaded) return false;
-      //   if (ModalRoute.of(context)?.isCurrent == false) return false;
-      //   final prevCheckIn = previous is HomeLoaded ? previous.checkInState : null;
-      //   final prevCheckOut = previous is HomeLoaded ? previous.checkOutState : null;
-      //   final checkInChanged = prevCheckIn != current.checkInState &&
-      //       (current.checkInState is Success<ChechInRes> || current.checkInState is ErrorState);
-      //   final checkOutChanged = prevCheckOut != current.checkOutState &&
-      //       (current.checkOutState is Success<ChechInRes> || current.checkOutState is ErrorState);
-      //   return checkInChanged || checkOutChanged;
-      // },
-      listener: _cubitListener,
-      builder: (context, state) {
-        CheckInTodayStatusRes? status;
-        if (state is HomeLoaded && state.attendanceTodayState is Success<CheckInTodayStatusRes>) {
-          status = (state.attendanceTodayState as Success<CheckInTodayStatusRes>).data;
-        }
-
-        final bool isCheckedIn =   false;
-        // final bool isCheckedIn = status?.has_checked_in ?? false;
-        final bool isCheckingIn = state is HomeLoaded && state.checkInState is Loading;
-        final bool isCheckingOut = state is HomeLoaded && state.checkOutState is Loading;
-        final bool isActionLoading = isCheckingIn || isCheckingOut || _isLocating;
-        final bool isStatusLoading = state is HomeLoaded && state.attendanceTodayState is Loading;
-
-        return Container(
-          margin: const EdgeInsets.symmetric(horizontal: AppPadding.p16),
-          padding: const EdgeInsets.all(AppPadding.p16),
-          decoration: BoxDecoration(
-            color: AppColors.cardBackground,
-            borderRadius: BorderRadius.circular(AppSizes.r16),
-            border: Border.all(color: AppColors.cardBorder, width: AppSizes.s1),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.lightBorder.withValues(alpha: 0.3),
-                blurRadius: AppSizes.s8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSizes.s12,
-            children: [
-              _buildStatusHeader(status: status,   isLoading: isStatusLoading),
-              _buildToggleButton(
-                context: context,
-                isCheckedIn: isCheckedIn,
-                isLoading: isActionLoading,
-              ),
-            ],
-          ),
-        );
-      },
-    );
+  bool _selectIsCheckedIn(LoginState state) {
+    if (state is GetProfileState && state.baseEmit is Success<User>) {
+      return (state.baseEmit as Success<User>).data?.is_working == true;
+    }
+    return false;
   }
+
+  ({CheckInTodayStatusRes? status, bool isLoading}) _selectTodayStatus(HomeState state) {
+    if (state is! HomeLoaded) return (status: null, isLoading: false);
+    final attendanceState = state.attendanceTodayState;
+    final status = attendanceState is Success<CheckInTodayStatusRes> ? attendanceState.data : null;
+    return (status: status, isLoading: attendanceState is Loading);
+  }
+
+  bool _selectIsActionLoading(HomeState state) {
+    if (state is! HomeLoaded) return false;
+    return state.checkInState is Loading || state.checkOutState is Loading;
+  }
+
+
 
   void _cubitListener(BuildContext context, HomeState state) {
     if (state is! HomeLoaded) return;
-    final cubit = context.read<HomeCubit>();
+    final homeCubit = context.read<HomeCubit>();
 
-    if (state.checkInState is Success<ChechInRes>) {
-      final ChechInRes? res = (state.checkInState as Success<ChechInRes>).data;
-      context.showToast(res?.message.isNotEmpty == true ? res!.message : 'check_in_successfully'.tr());
-      cubit.resetCheckInState();
-    } else if (state.checkInState is ErrorState) {
-      final ErrorState error = state.checkInState as ErrorState;
-      context.showToast(error.failure.message, isSuccess: false);
-      cubit.resetCheckInState();
-    }
+    _handleActionResult(
+      context: context,
+      actionState: state.checkInState,
+      fallbackSuccessKey: 'check_in_successfully',
+      onReset: homeCubit.resetCheckInState,
+    );
+    _handleActionResult(
+      context: context,
+      actionState: state.checkOutState,
+      fallbackSuccessKey: 'check_out_successfully',
+      onReset: homeCubit.resetCheckOutState,
+    );
+  }
 
-    if (state.checkOutState is Success<ChechInRes>) {
-      final ChechInRes? res = (state.checkOutState as Success<ChechInRes>).data;
-      context.showToast(res?.message.isNotEmpty == true ? res!.message : 'check_out_successfully'.tr());
-      cubit.resetCheckOutState();
-    } else if (state.checkOutState is ErrorState) {
-      final ErrorState error = state.checkOutState as ErrorState;
-      context.showToast(error.failure.message, isSuccess: false);
-      cubit.resetCheckOutState();
+  void _handleActionResult({
+    required BuildContext context,
+    required BaseEmit? actionState,
+    required String fallbackSuccessKey,
+    required VoidCallback onReset,
+  }) {
+    if (actionState is Success<ChechInRes>) {
+      final res = actionState.data;
+      context.showToast(
+        res?.message.isNotEmpty == true ? res!.message : fallbackSuccessKey.tr(),
+      );
+      onReset();
+      context.read<LoginCubit>().getProfileFunc(Reload());
+    } else if (actionState is ErrorState) {
+      context.showToast(actionState.failure.message, isSuccess: false);
+      onReset();
     }
   }
 
   // ─── Helpers ─────────────────────────────────────────────────────────────
 
   Widget _buildStatusHeader({
+    required bool isCheckedIn,
     required CheckInTodayStatusRes? status,
     required bool isLoading,
   }) {
@@ -333,8 +373,6 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
         ),
       );
     }
-
-
 
     return Column(
       spacing: AppSizes.s4,
@@ -348,22 +386,23 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
               height: AppSizes.s8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: status?.has_checked_in==true ? AppColors.onlineGreen : AppColors.notificationRed,
+                color: isCheckedIn ? AppColors.onlineGreen : AppColors.notificationRed,
               ),
             ),
-
             Text(
-              status?.has_checked_in==true
-                  ? 'you_r_status_is_checked_in'.tr()   : 'you_r_status_is_checked_out'.tr() ,
+              isCheckedIn
+                  ? 'you_r_status_is_checked_in'.tr()
+                  : 'you_r_status_is_checked_out'.tr(),
               style: AppTextStyles.font12Medium.copyWith(
-                color: status?.has_checked_in==true ? AppColors.statusPresentText : AppColors.lightTextSecondary,
+                color: isCheckedIn ? AppColors.statusPresentText : AppColors.lightTextSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ],
         ),
-
-        if (status != null && status.shift?.name.isNotEmpty==true&& status.branch?.name.isNotEmpty==true)
+        if (status != null &&
+            status.shift?.name.isNotEmpty == true &&
+            status.branch?.name.isNotEmpty == true)
           Text(
             '${status.shift!.name} • ${status.branch!.name}',
             style: AppTextStyles.font11Regular.copyWith(color: AppColors.contractorGreyText),

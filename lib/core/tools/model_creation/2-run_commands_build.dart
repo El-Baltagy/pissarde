@@ -135,4 +135,4 @@ Future<void> main(List<String> args) async {
   // We don't need to pass code here anymore, just args and spinner
   await runCommandBuild(args, spinner);
 }
-//dart run lib/core/tools/model_creation/2-run_commands_build.dart lib/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart
+//dart run lib/core/tools/model_creation/2-run_commands_build.dart lib/features/screens/home/data/model/check_in_today_status_res/check_in_today_status_res.dart

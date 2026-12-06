@@ -27,6 +27,18 @@ abstract class MainNavigationPageBaseState extends State<MainNavigationPage> {
   }
 
   @override
+  void didUpdateWidget(covariant MainNavigationPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.args.initialIndex != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          mainNavigationCubit.changeTab(widget.args.initialIndex!);
+        }
+      });
+    }
+  }
+
+  @override
   void dispose() {
     super.dispose();
   }

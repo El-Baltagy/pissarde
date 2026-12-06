@@ -27,12 +27,15 @@ class MainNavigationPage extends StatefulWidget implements AutoRouteWrapper {
     return MultiBlocProvider(
       providers: [
         BlocProvider<MainNavigationCubit>(
+          lazy: false,
           create: (context) => AppLocator()()(),
         ),
         BlocProvider<LoginCubit>(
+          lazy: false,
           create: (context) => AppLocator()()(),
         ),
         BlocProvider<NotificationsCubit>(
+          lazy: false,
           create: (context) => AppLocator()()(),
         ),
       ],
@@ -52,103 +55,106 @@ class _MainNavigationPageState extends MainNavigationPageBaseState {
   @override
   void initState() {
     super.initState();
+    final initialIndex = widget.args.initialIndex ?? 0;
     _pages = List<Widget?>.filled(CustomBottomNavBar.listBottom(loginCubit ).length, null);
-    _pages[0] = _createPage(0);
+    _pages[initialIndex] = _createPage(initialIndex);
   }
   Widget _createPage(int index)=>CustomBottomNavBar.listBottom(loginCubit  )[index].widget;
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<LoginCubit, LoginState>(
-      buildWhen: (previous, current) => current is GetProfileState,
-      builder: (context, loginState) {
-        if (loginState is GetProfileState) {
-          if (loginState.baseEmit is Loading) {
-            return const Scaffold(
-              body: Center(
-                child: CircularProgressIndicator(),
-              ),
-            );
-          }
+    return BlocListener<MainNavigationCubit, MainNavigationState>(
+      listenWhen: (previous, current) =>
+          current is MainNavigationLoaded &&
+          (previous is! MainNavigationLoaded ||
+              previous.selectedIndex != current.selectedIndex),
+      listener: (context, state) {
+        if (state is! MainNavigationLoaded) return;
+        final index = state.selectedIndex;
+        final isNew = _pages[index] == null;
+        if (isNew) {
+          setState(() {
+            _pages[index] = _createPage(index);
+          });
+        } else if (index == 1) {
+          notificationsCubit.getNotificationFunc(Reload());
+        }
+      },
+      child: BlocBuilder<LoginCubit, LoginState>(
+        buildWhen: (previous, current) => current is GetProfileState,
+        builder: (context, loginState) {
+          if (loginState is GetProfileState) {
+            if (loginState.baseEmit is Loading) {
+              return const Scaffold(
+                body: Center(
+                  child: CircularProgressIndicator(),
+                ),
+              );
+            }
 
-          if (loginState.baseEmit is ErrorState) {
-            final failure = (loginState.baseEmit as ErrorState).failure;
-            return Scaffold(
+            if (loginState.baseEmit is ErrorState) {
+              final failure = (loginState.baseEmit as ErrorState).failure;
+              return Scaffold(
 
-              body: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppPadding.p24),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: AppSizes.s16,
-                    children: [
-                      const Icon(
-                        Icons.error_outline_rounded,
-                        color: AppColors.notificationRed,
-                        size: AppSizes.s48,
-                      ),
-                      Text(
-                        failure.message,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.font14Regular,
-                      ),
-                      ElevatedButton(
-                        onPressed: () => loginCubit.getProfileFunc(Reload()),
-                        child: const Text('إعادة المحاولة'),
-                      ),
-                    ],
+                body: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppPadding.p24),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: AppSizes.s16,
+                      children: [
+                        const Icon(
+                          Icons.error_outline_rounded,
+                          color: AppColors.notificationRed,
+                          size: AppSizes.s48,
+                        ),
+                        Text(
+                          failure.message,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.font14Regular,
+                        ),
+                        ElevatedButton(
+                          onPressed: () => loginCubit.getProfileFunc(Reload()),
+                          child: const Text('إعادة المحاولة'),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            );
-          }
-        }
-
-        return BlocConsumer<MainNavigationCubit, MainNavigationState>(
-          listenWhen: (previous, current) =>
-              current is MainNavigationLoaded &&
-              (previous is! MainNavigationLoaded ||
-                  previous.selectedIndex != current.selectedIndex),
-          listener: (context, state) {
-            if (state is! MainNavigationLoaded) return;
-            final index = state.selectedIndex;
-            final isNew = _pages[index] == null;
-            if (isNew) {
-              setState(() {
-                _pages[index] = _createPage(index);
-              });
-            } else if (index == 1) {
-              notificationsCubit.getNotificationFunc(Reload());
+              );
             }
-          },
-          builder: (context, state) {
-            final selectedIndex = state is MainNavigationLoaded ? state.selectedIndex : 0;
+          }
 
-            return Scaffold(
-              extendBody: true,
-              body: IndexedStack(
-                index: selectedIndex,
-                children: _pages
-                    .map((p) => p ?? const SizedBox.shrink())
-                    .toList(),
-              ),
-              // floatingActionButton: FloatingActionButton(heroTag: null, onPressed: () {
-              //   context.push(OnBoardingRoute(args: .new()));
-              // },),
-              bottomNavigationBar: EntranceFader(
-                dx: 0,
-                dy:  32,
-                child: CustomBottomNavBar(
-                  currentIndex: selectedIndex,
-                  onTap: (index) {
-                    mainNavigationCubit.changeTab(index);
-                  }, loginCubit: loginCubit
+          return BlocBuilder<MainNavigationCubit, MainNavigationState>(
+            builder: (context, state) {
+              final selectedIndex = state is MainNavigationLoaded ? state.selectedIndex : 0;
+
+              return Scaffold(
+                extendBody: true,
+                body: IndexedStack(
+                  index: selectedIndex,
+                  children: _pages
+                      .map((p) => p ?? const SizedBox.shrink())
+                      .toList(),
                 ),
-              ),
-            );
-          },
-        );
-      },
+                // floatingActionButton: FloatingActionButton(heroTag: null, onPressed: () {
+                //   context.push(OnBoardingRoute(args: .new()));
+                // },),
+                bottomNavigationBar: EntranceFader(
+                  dx: 0,
+                  dy:  32,
+                  child: CustomBottomNavBar(
+                    currentIndex: selectedIndex,
+                    onTap: (index) {
+                      mainNavigationCubit.changeTab(index);
+                    }, loginCubit: loginCubit
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

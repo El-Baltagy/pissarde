@@ -2,7 +2,7 @@ import 'dart:developer' as dev;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:newf/core/notification_helper/local_notification_service.dart';
-import 'package:newf/core/notification_helper/service/base_notification_type.dart';
+import 'package:newf/core/notification_helper/service/notification_factory.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -73,7 +73,7 @@ class FcmHandler {
         _lastNotificationData = message.data;
         dev.log('Foreground FCM received: title=${message.notification?.title}, body=${message.notification?.body}, data=${message.data}');
 
-        final handler = NotificationBase.getNotificationBuilder(message);
+        final handler = NotificationFactory.instance.fromMessage(message);
         await handler.handleNotificationAlert(message);
         await handler.handleAppUpdate(message.data);
       });
@@ -81,7 +81,7 @@ class FcmHandler {
       // 6. Background opened notification listener (when user taps tray notification while app in background)
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
         dev.log('FCM opened from background: ${message.data}');
-        final handler = NotificationBase.getNotificationBuilder(message);
+        final handler = NotificationFactory.instance.fromMessage(message);
         handler.handleNotificationNavigate(message.data);
       });
 
@@ -89,7 +89,7 @@ class FcmHandler {
       initialMessage = await FirebaseMessaging.instance.getInitialMessage();
       if (initialMessage != null) {
         dev.log('FCM initial message found: ${initialMessage!.data}');
-        final handler = NotificationBase.getNotificationBuilder(initialMessage!);
+        final handler = NotificationFactory.instance.fromMessage(initialMessage!);
         handler.handleNotificationNavigate(initialMessage!.data);
       }
 

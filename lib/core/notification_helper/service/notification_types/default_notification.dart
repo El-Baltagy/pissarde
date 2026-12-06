@@ -1,34 +1,15 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/notification_helper/service/alert_notification_mixin.dart';
 import 'package:newf/core/notification_helper/service/base_notification_type.dart';
-import 'package:newf/features/screens/notifications/controller/notifications_cubit.dart';
-import 'package:newf/main.dart';
 
+/// Fallback singleton strategy when no specific notification type matches.
 class DefaultNotification extends NotificationBase with NotificationAlertMixin {
   DefaultNotification._();
   static final DefaultNotification instance = DefaultNotification._();
   factory DefaultNotification() => instance;
 
   @override
-  Future<void> handleAppUpdate(Map<String, dynamic> data) async {
-    try {
-      final context = navigatorKey.currentContext;
-      if (context != null) {
-        NotificationsCubit.get(context: context).getNotificationFunc(Reload());
-      }
-    } catch (_) {
-      // Ignored if cubit not mounted in current context tree
-    }
-  }
+  int get targetTabIndex => 1;
 
   @override
-  Future<void> handleNotificationAlert(RemoteMessage message) async {
-    await sendNotificationAlert(message);
-  }
-
-  @override
-  void handleNotificationNavigate(Map<String, dynamic> data) {
-    NotificationBase.navigateToNotificationsTab();
-  }
+  bool matches(String type, Map<String, dynamic> data) => true;
 }

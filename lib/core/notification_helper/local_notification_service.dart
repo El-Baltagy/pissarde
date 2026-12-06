@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer' as dev;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:newf/core/notification_helper/service/base_notification_type.dart';
+import 'package:newf/core/notification_helper/service/notification_factory.dart';
 
 class LocalNotificationService {
   LocalNotificationService._();
@@ -35,7 +35,7 @@ class LocalNotificationService {
       settings: initSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) {
         dev.log('Notification tapped from foreground/local notification: ${response.payload}');
-        NotificationBase.handleNavigationFromPayload(response.payload);
+        NotificationFactory.instance.handleNavigationFromPayload(response.payload);
       },
     );
 

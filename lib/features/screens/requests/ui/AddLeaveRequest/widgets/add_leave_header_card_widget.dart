@@ -30,7 +30,7 @@ class AddLeaveHeaderCardWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppSizes.r10),
               ),
               child: Icon(
-                Icons.time_to_leave_outlined,
+                Icons.holiday_village_outlined,
                 color: context.theme.primaryColor,
                 size: AppSizes.s24,
               ),

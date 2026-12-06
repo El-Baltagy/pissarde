@@ -6,18 +6,12 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
   final formKey = GlobalKey<FormState>();
 
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldName = (.new(), .new());
-  (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldCode = (.new(), .new());
-  (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldStartTime = (.new(), .new());
-  (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldEndTime = (.new(), .new());
-  (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldGrace = (.new(), .new());
+   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldGrace = (.new(), .new());
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldBreak = (.new(), .new());
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldWindowStart = (.new(), .new());
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldWindowEnd = (.new(), .new());
 
   final TextEditingController controllerName = .new();
-  // final TextEditingController controllerCode = .new();
-  final TextEditingController controllerStartTime = .new();
-  final TextEditingController controllerEndTime = .new();
   final TextEditingController controllerGracePeriod = .new();
   final TextEditingController controllerBreakDuration = .new();
   final TextEditingController controllerWindowStart = .new();
@@ -57,12 +51,6 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
           activeSchedule.isNotEmpty ? activeSchedule.first : null;
 
       controllerName.text = shift.name;
-      controllerStartTime.text = firstSchedule != null
-          ? DateTimeHelper.toHourMinute(firstSchedule.start_time!)
-          : '08:00';
-      controllerEndTime.text = firstSchedule != null
-          ? DateTimeHelper.toHourMinute(firstSchedule.end_time!)
-          : '16:00';
       controllerGracePeriod.text = shift.grace_period_minutes.toString();
       controllerBreakDuration.text =
           (shift.break_duration_minutes ?? 60).toString();
@@ -83,8 +71,6 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
         };
       }
     } else {
-      controllerStartTime.text = '08:00';
-      controllerEndTime.text = '16:00';
       controllerGracePeriod.text = '10';
       controllerBreakDuration.text = '60';
       controllerWindowStart.text = '30';
@@ -95,17 +81,12 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
   @override
   void dispose() {
     fieldName.$2?.dispose();
-    fieldCode.$2?.dispose();
-    fieldStartTime.$2?.dispose();
-    fieldEndTime.$2?.dispose();
-    fieldGrace.$2?.dispose();
+     fieldGrace.$2?.dispose();
     fieldBreak.$2?.dispose();
     fieldWindowStart.$2?.dispose();
     fieldWindowEnd.$2?.dispose();
 
     controllerName.dispose();
-    controllerStartTime.dispose();
-    controllerEndTime.dispose();
     controllerGracePeriod.dispose();
     controllerBreakDuration.dispose();
     controllerWindowStart.dispose();
@@ -124,7 +105,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
 
     if (await formKey.validateAndScroll(
       context,
-      listRecorder: [fieldName, fieldCode, fieldStartTime, fieldEndTime],
+      listRecorder: [fieldName ,fieldGrace,fieldBreak ],
     )) {
       if (weeklyScheduleNotifier.value.length <
           WorkingDaysSelector.minSelectedDays) {
@@ -140,8 +121,6 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
       final param = AddEditShiftReqParam(
         id: widget.args.shiftItem?.id,
         name: controllerName.text.trim(),
-        start_time: DateTimeHelper.toHourMinute(controllerStartTime.text.trim()),
-        end_time: DateTimeHelper.toHourMinute(controllerEndTime.text.trim()),
         is_overnight: isOvernightNotifier.value ? '1' : '0',
         grace_period_minutes: controllerGracePeriod.text.trim().isEmpty
             ? '10'
@@ -181,22 +160,6 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
         context.showToast(err.failure.message, isSuccess: false);
       }
 
-      // // ── Update success ───────────────────────────────────────────────
-      // if (_isEditMode &&
-      //     state.updateShiftState is Success &&
-      //     !_isSuccessHandled) {
-      //   _isSuccessHandled = true;
-      //   final res = (state.updateShiftState as Success).data;
-      //   final message = res is ShiftCreatingRes
-      //       ? res.message
-      //       : 'shift_updated_success'.tr();
-      //   context.showToast(message);
-      //   shiftsCubit.resetStateAfterSuccess();
-      //   context.pop(true);
-      // } else if (_isEditMode && state.updateShiftState is ErrorState) {
-      //   final err = state.updateShiftState as ErrorState;
-      //   context.showToast(err.failure.message, isSuccess: false);
-      // }
     }
   }
 }

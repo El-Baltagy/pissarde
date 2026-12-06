@@ -68,7 +68,7 @@ class _RequestsPageState extends RequestsPageBaseState {
           bottom: TabBar(
             controller: tabController,
             labelColor: AppColors.roleSwitchSelectedBg,
-            unselectedLabelColor: AppColors.contractorGreyText,
+            unselectedLabelColor: context.theme.scaffoldBackgroundColor.withOpacity(0.8),
             indicatorColor: AppColors.roleSwitchSelectedBg,
             labelStyle: AppTextStyles.font14Bold,
             unselectedLabelStyle: AppTextStyles.font14Regular,

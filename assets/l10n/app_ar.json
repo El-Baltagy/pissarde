@@ -210,7 +210,7 @@
   "no_leave_requests": "لا توجد طلبات إجازة",
   "no_pending_approvals": "لا توجد طلبات بانتظار الموافقة",
   "not_checked_in": "لم يتم تسجيل الحضور",
-  "notification_body": "هيئة الإخطار",
+  "notification_body": "نص الإخطار",
   "notification_sent_successfully": "تم إرسال الإشعار بنجاح",
   "notification_title": "عنوان الإخطار",
   "notification_type_general": "عام",

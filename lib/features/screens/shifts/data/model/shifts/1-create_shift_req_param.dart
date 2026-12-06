@@ -19,8 +19,8 @@ class AddEditShiftReqParam {
   final int? id;
   final String name;
 
-  final String start_time;
-  final String end_time;
+  // final String start_time;
+  // final String end_time;
   final String is_overnight;
   final String grace_period_minutes;
   final String checkin_window_start_minutes;
@@ -32,8 +32,8 @@ class AddEditShiftReqParam {
   const AddEditShiftReqParam({
     this.id,
     required this.name,
-    required this.start_time,
-    required this.end_time,
+    // required this.start_time,
+    // required this.end_time,
     required this.is_overnight,
     required this.grace_period_minutes,
     required this.checkin_window_start_minutes,
@@ -46,8 +46,8 @@ class AddEditShiftReqParam {
   Map<String, dynamic> toJson() => {
         'name': name,
         // 'code': Random().nextInt(40000).toString(),
-        'start_time': start_time,
-        'end_time': end_time,
+        // 'start_time': start_time,
+        // 'end_time': end_time,
         'is_overnight': is_overnight,
         'grace_period_minutes': grace_period_minutes,
         'checkin_window_start_minutes': checkin_window_start_minutes,

@@ -88,15 +88,15 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                           ),
                         ),
                 
-                        AppSizes.s20.verticalSpace,
-                        StartEndTimesWidget(
-                          controllerS: controllerStartTime,
-                          controllerE: controllerEndTime,
-                          fieldS: fieldStartTime,
-                          fieldE: fieldEndTime,
-                          titleS: 'start_time'.tr(),
-                          titleE: 'end_time'.tr(),
-                        ),
+                        // AppSizes.s20.verticalSpace,
+                        // StartEndTimesWidget(
+                        //   controllerS: controllerStartTime,
+                        //   controllerE: controllerEndTime,
+                        //   fieldS: fieldStartTime,
+                        //   fieldE: fieldEndTime,
+                        //   titleS: 'start_time'.tr(),
+                        //   titleE: 'end_time'.tr(),
+                        // ),
                         AppSizes.s20.verticalSpace,
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,8 +176,8 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                         AppSizes.s10.verticalSpace,
                         WorkingDaysSelector(
                           weeklyScheduleNotifier: weeklyScheduleNotifier,
-                          defaultStartTime: () => controllerStartTime.text,
-                          defaultEndTime: () => controllerEndTime.text,
+                          defaultStartTime: () => '08:00',
+                          defaultEndTime: () => '16:00',
                         ),
                         AppSizes.s20.verticalSpace,
                         Container(

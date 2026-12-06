@@ -146,7 +146,7 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
   Widget _buildShiftCard(BuildContext context, CheckInTodayStatusRes data) {
     final parsedDate = DateTime.tryParse(data.date);
     final todayDayIndex =
-        parsedDate != null ? (parsedDate.weekday + 1) % 7 : null;
+        parsedDate != null ? parsedDate.weekday % 7 : null;
     final locale = context.locale.languageCode;
     final schedule = data.shift?.weekly_schedule;
 

@@ -16,7 +16,7 @@ abstract class DateTimeHelper{
     /// for example convert this string date (“2024-03-15 14:30:00”) into Formatted Date: 2024/03/15 14:30
   }
 
-  /// Returns localized weekday name for a day index (0 = Saturday ... 6 = Friday)
+  /// Returns localized weekday name for a day index (0 = Sunday ... 6 = Saturday)
   /// using [DateFormat] from `intl` without hardcoding days.
   static String getWeekdayName(
     int dayIndex, {
@@ -24,8 +24,8 @@ abstract class DateTimeHelper{
     bool isShort = true,
   }) {
     final normalizedDay = dayIndex % 7;
-    // 2024-01-06 is a known Saturday (0 = Saturday, 1 = Sunday, ..., 6 = Friday)
-    final referenceDate = DateTime(2024, 1, 6 + normalizedDay);
+    // 2024-01-07 is a known Sunday (0 = Sunday, 1 = Monday, ..., 6 = Saturday)
+    final referenceDate = DateTime(2024, 1, 7 + normalizedDay);
     final formatter = isShort ? DateFormat.E(locale) : DateFormat.EEEE(locale);
     return formatter.format(referenceDate);
   }

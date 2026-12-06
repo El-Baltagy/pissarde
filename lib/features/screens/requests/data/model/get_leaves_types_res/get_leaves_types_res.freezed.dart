@@ -159,7 +159,7 @@ mixin _$LeaveTypeItem {
   bool get requires_attachment => throw _privateConstructorUsedError;
   bool get is_paid => throw _privateConstructorUsedError;
   bool get is_active => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
   String get created_at => throw _privateConstructorUsedError;
   String get updated_at => throw _privateConstructorUsedError;
 
@@ -183,7 +183,7 @@ abstract class $LeaveTypeItemCopyWith<$Res> {
       bool requires_attachment,
       bool is_paid,
       bool is_active,
-      String description,
+      String? description,
       String created_at,
       String updated_at});
 }
@@ -208,7 +208,7 @@ class _$LeaveTypeItemCopyWithImpl<$Res, $Val extends LeaveTypeItem>
     Object? requires_attachment = null,
     Object? is_paid = null,
     Object? is_active = null,
-    Object? description = null,
+    Object? description = freezed,
     Object? created_at = null,
     Object? updated_at = null,
   }) {
@@ -241,10 +241,10 @@ class _$LeaveTypeItemCopyWithImpl<$Res, $Val extends LeaveTypeItem>
           ? _value.is_active
           : is_active // ignore: cast_nullable_to_non_nullable
               as bool,
-      description: null == description
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       created_at: null == created_at
           ? _value.created_at
           : created_at // ignore: cast_nullable_to_non_nullable
@@ -273,7 +273,7 @@ abstract class _$$LeaveTypeItemImplCopyWith<$Res>
       bool requires_attachment,
       bool is_paid,
       bool is_active,
-      String description,
+      String? description,
       String created_at,
       String updated_at});
 }
@@ -296,7 +296,7 @@ class __$$LeaveTypeItemImplCopyWithImpl<$Res>
     Object? requires_attachment = null,
     Object? is_paid = null,
     Object? is_active = null,
-    Object? description = null,
+    Object? description = freezed,
     Object? created_at = null,
     Object? updated_at = null,
   }) {
@@ -329,10 +329,10 @@ class __$$LeaveTypeItemImplCopyWithImpl<$Res>
           ? _value.is_active
           : is_active // ignore: cast_nullable_to_non_nullable
               as bool,
-      description: null == description
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       created_at: null == created_at
           ? _value.created_at
           : created_at // ignore: cast_nullable_to_non_nullable
@@ -380,7 +380,7 @@ class _$LeaveTypeItemImpl extends _LeaveTypeItem {
   @override
   final bool is_active;
   @override
-  final String description;
+  final String? description;
   @override
   final String created_at;
   @override
@@ -409,7 +409,7 @@ abstract class _LeaveTypeItem extends LeaveTypeItem {
       required final bool requires_attachment,
       required final bool is_paid,
       required final bool is_active,
-      required final String description,
+      required final String? description,
       required final String created_at,
       required final String updated_at}) = _$LeaveTypeItemImpl;
   const _LeaveTypeItem._() : super._();
@@ -432,7 +432,7 @@ abstract class _LeaveTypeItem extends LeaveTypeItem {
   @override
   bool get is_active;
   @override
-  String get description;
+  String? get description;
   @override
   String get created_at;
   @override

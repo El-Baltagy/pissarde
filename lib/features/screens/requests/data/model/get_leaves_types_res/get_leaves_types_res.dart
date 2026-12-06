@@ -34,7 +34,7 @@ class LeaveTypeItem with _$LeaveTypeItem, EquatableMixin {
     required bool requires_attachment,
     required bool is_paid,
     required bool is_active,
-    required String description,
+    required String? description,
     required String created_at,
     required String updated_at,
   }) = _LeaveTypeItem;

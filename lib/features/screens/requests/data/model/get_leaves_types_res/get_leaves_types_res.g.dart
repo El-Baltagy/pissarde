@@ -29,7 +29,7 @@ _$LeaveTypeItemImpl _$$LeaveTypeItemImplFromJson(Map<String, dynamic> json) =>
       requires_attachment: json['requires_attachment'] as bool,
       is_paid: json['is_paid'] as bool,
       is_active: json['is_active'] as bool,
-      description: json['description'] as String,
+      description: json['description'] as String?,
       created_at: json['created_at'] as String,
       updated_at: json['updated_at'] as String,
     );

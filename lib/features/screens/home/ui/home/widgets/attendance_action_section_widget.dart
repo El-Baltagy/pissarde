@@ -274,7 +274,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
       if (!validateQrToken(context, scannedToken)) return;
 
       // 4. Submit
-      final cubit = context.read<HomeCubit>();
+
       final String latitude = pos.latitude.toString();
       final String longitude = pos.longitude.toString();
       final String qrToken = scannedToken.trim();
@@ -282,6 +282,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
       // final String longitude ='28.837759500000000656427801004610955715179443359375';
       // final String qrToken = 'QR_SALEH-TEST_9DZmLCo4wZXc7EoZuThJlnOvY4Nh0L18';
 
+      final cubit = context.read<HomeCubit>();
       if (isCheckedIn) {
         await cubit.checkOutFunc(
           Reload(),

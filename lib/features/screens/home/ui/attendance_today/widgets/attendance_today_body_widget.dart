@@ -71,7 +71,8 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
                 rows: [
                   (label: 'branch_name'.tr(), value: data.branch!.name),
                   (label: 'branch_code'.tr(), value: data.branch!.code),
-                  (label: 'address'.tr(), value: data.branch!.address),
+                  if(data.branch!.address!=null)
+                  (label: 'address'.tr(), value: data.branch!.address!),
                 ],
               ),
             ],

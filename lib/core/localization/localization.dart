@@ -25,12 +25,6 @@ class CodegenLoader extends RootBundleAssetLoader {
     );
   }
 
-  Locale _currentLocale = const Locale('tr');
-  Locale get currentLocale => _currentLocale;
-
-  void setLocale(Locale locale) {
-    _currentLocale = locale;
-  }
 
   /// Parses filenames like `app_ar.json`, `en.json`, `app_en_US.json`, or `en-US.json`
   /// into a [Locale].
@@ -84,7 +78,6 @@ class CodegenLoader extends RootBundleAssetLoader {
     }
 
     supportedLocales = discovered;
-    _instance.setLocale(fallBackLocale);
   }
 
   @override

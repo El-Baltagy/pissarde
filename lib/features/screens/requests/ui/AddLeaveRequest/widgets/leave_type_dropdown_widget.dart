@@ -50,6 +50,7 @@ class LeaveTypeDropdownWidget extends StatelessWidget {
             ),
             DropdownButtonFormField<int>(
               initialValue: selectedLeaveTypeId,
+              isExpanded: true,
               dropdownColor: AppColors.cardBackground,
               decoration: InputDecoration(
                 filled: true,

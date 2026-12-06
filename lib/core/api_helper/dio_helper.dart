@@ -11,6 +11,8 @@ import 'package:newf/core/storage/hive_storage.dart';
 import 'package:newf/core/storage/storage_helper.dart';
 import 'package:newf/main.dart';
 
+import '../localization/localization.dart';
+
 class DioHelper {
   DioHelper._() {
     _dio = Dio(
@@ -163,9 +165,9 @@ class DioHelper {
       responseType:  .plain,
       headers: {
 
-        'lang': HiveStorage().readData(AppConstant.langCode,
+        'lang': navigatorKey.currentContext?.locale.languageCode??HiveStorage().readData(AppConstant.langCode,
             boxName: HiveStorage().secBoxName
-        ) ?? navigatorKey.currentContext?.locale.languageCode??'tr',
+        ) ?? CodegenLoader.fallBackLocale.languageCode,
         ...?headers,
       },
       extra: {

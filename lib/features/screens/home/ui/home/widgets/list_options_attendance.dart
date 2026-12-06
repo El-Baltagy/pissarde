@@ -110,19 +110,13 @@ if(StorageHelper.isAdminOrHrOrSupervisor)
     BuildContext context,
     List<({IconData icon, String title, VoidCallback onTap})> items,
   ) {
-    return GridView.builder(
+    return AutoHeightGridView(
       key: const ValueKey('options_grid'),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: items.length,
       padding: EdgeInsets.all(0),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: AppSizes.s12,
-        crossAxisSpacing: AppSizes.s12,
-        childAspectRatio: 1.35,
-      ),
-      itemBuilder: (context, index) {
+      builder: (context, index) {
         final item = items[index];
         return InkWell(
           onTap: item.onTap,

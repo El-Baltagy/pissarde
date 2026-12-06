@@ -567,8 +567,7 @@ class NotificationsRoute extends PageRouteInfo<NotificationsRouteArgs> {
   PageInfo<NotificationsRouteArgs>(name);
 }
 class NotificationsRouteArgs {
-  const NotificationsRouteArgs(this.notificationsCubit );
-  final NotificationsCubit notificationsCubit;
+  const NotificationsRouteArgs(  );
 }
 
 

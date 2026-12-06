@@ -18,14 +18,13 @@ class CustomBottomNavBar extends StatelessWidget {
   const CustomBottomNavBar({
     super.key,
     required this.currentIndex,
-    required this.onTap, required this.loginCubit, required this.notificationsCubit,
+    required this.onTap, required this.loginCubit,
   });
 
   final int currentIndex;
   final LoginCubit loginCubit;
-  final NotificationsCubit notificationsCubit;
   final ValueChanged<int> onTap;
-  static List<BottomNavItem> listBottom (LoginCubit loginCubit,NotificationsCubit notificationsCubit)=> [
+  static List<BottomNavItem> listBottom (LoginCubit loginCubit )=> [
     BottomNavItem(
       'nav_home',
       Icons.home_rounded,
@@ -37,7 +36,7 @@ class CustomBottomNavBar extends StatelessWidget {
       'notificications',
       Icons.notifications,
         NotificationsPage(
-        args: NotificationsRouteArgs(notificationsCubit),
+        args: NotificationsRouteArgs( ),
       ).wrappedRoute(navigatorKey.currentContext!),
     ),
     if(!StorageHelper.isAdmin)
@@ -68,11 +67,11 @@ class CustomBottomNavBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(
-          listBottom(loginCubit,notificationsCubit).length,
+          listBottom(loginCubit ).length,
           (index) => _buildNavItem(
             index: index,
-            icon: listBottom(loginCubit,notificationsCubit)[index].icon,
-            labelKey: listBottom(loginCubit,notificationsCubit)[index].txt,
+            icon: listBottom(loginCubit )[index].icon,
+            labelKey: listBottom(loginCubit )[index].txt,
           ),
         ),
       ),

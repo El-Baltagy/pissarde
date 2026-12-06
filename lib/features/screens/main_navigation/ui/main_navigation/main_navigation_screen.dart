@@ -52,10 +52,10 @@ class _MainNavigationPageState extends MainNavigationPageBaseState {
   @override
   void initState() {
     super.initState();
-    _pages = List<Widget?>.filled(CustomBottomNavBar.listBottom(loginCubit,notificationsCubit).length, null);
+    _pages = List<Widget?>.filled(CustomBottomNavBar.listBottom(loginCubit ).length, null);
     _pages[0] = _createPage(0);
   }
-  Widget _createPage(int index)=>CustomBottomNavBar.listBottom(loginCubit,notificationsCubit)[index].widget;
+  Widget _createPage(int index)=>CustomBottomNavBar.listBottom(loginCubit  )[index].widget;
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +135,7 @@ class _MainNavigationPageState extends MainNavigationPageBaseState {
                     if (!isNew && index == 1) {
                       notificationsCubit.getNotificationFunc(Reload());
                     }
-                  }, loginCubit: loginCubit, notificationsCubit: notificationsCubit,
+                  }, loginCubit: loginCubit
                 ),
               ),
             );

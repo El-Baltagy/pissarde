@@ -118,7 +118,7 @@ class ShiftCardWidget extends StatelessWidget {
                   label: Text(
                     'edit_shift'.tr(),
                     style: AppTextStyles.font12Regular.copyWith(
-                      color: context.theme.primaryColor,
+                      color: context.theme.primaryColor
                     ),
                   ),
                   style: OutlinedButton.styleFrom(

@@ -45,6 +45,7 @@ class SendNotificationPage extends StatefulWidget implements AutoRouteWrapper {
     return MultiBlocProvider(
       providers: [
         BlocProvider<NotificationsCubit>(
+          lazy: false,
           create: (context) => AppLocator()()(),
         ),
         BlocProvider<BranchesCubit>(create: (context) => AppLocator()()()),

@@ -105,7 +105,13 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
 
     if (await formKey.validateAndScroll(
       context,
-      listRecorder: [fieldName ,fieldGrace,fieldBreak ],
+      listRecorder: [
+        fieldName,
+        fieldGrace,
+        fieldBreak,
+        fieldWindowStart,
+        fieldWindowEnd,
+      ],
     )) {
       if (weeklyScheduleNotifier.value.length <
           WorkingDaysSelector.minSelectedDays) {

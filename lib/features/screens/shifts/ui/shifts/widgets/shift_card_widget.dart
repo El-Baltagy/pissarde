@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/extension/context.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/shifts/controller/shifts_cubit.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/2-delete_shift_req_param.dart';
- import '../../../../../../core/shared/methods/date_helper.dart';
+ import '../../../../../../core/extension/double.dart';
+import '../../../../../../core/shared/methods/date_helper.dart';
 import '../../../../login/data/model/login_res/login_res.dart';
 
 /// Displays summary information for a single shift with edit and delete actions.
@@ -102,6 +104,46 @@ class ShiftCardWidget extends StatelessWidget {
                   _timeChip(Icons.people_outline, '${shift.employees_count}'),
               ],
             ),
+            // ── Check-in window ──────────────────────────────────────────
+            if (shift.checkin_window_start_minutes != null ||
+                shift.checkin_window_end_minutes != null)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppPadding.p12,
+                  vertical: AppPadding.p8,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.roleSwitchBg,
+                  borderRadius: BorderRadius.circular(AppSizes.r10),
+                  border: Border.all(
+                    color: AppColors.cardBorder,
+                    width: AppSizes.s1,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: AppSizes.s6,
+                  children: [
+                    if (shift.checkin_window_start_minutes != null)
+                      _windowRow(
+                        context,
+                        icon: Icons.login_rounded,
+                        label:
+                            '${'checkin_window_start_minutes'.tr()} (${'minutes_before_shift'.tr()})',
+                        minutes: shift.checkin_window_start_minutes!,
+                      ),
+                    if (shift.checkin_window_end_minutes != null)
+                      _windowRow(
+                        context,
+                        icon: Icons.logout_rounded,
+                        label:
+                            '${'checkin_window_end_minutes'.tr()} (${'minutes_after_shift'.tr()})',
+                        minutes: shift.checkin_window_end_minutes!,
+                      ),
+                  ],
+                ),
+              ),
             // ── Action buttons ───────────────────────────────────────────
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -232,6 +274,55 @@ class ShiftCardWidget extends StatelessWidget {
         Icon(icon,
             size: AppSizes.s14, color: AppColors.contractorGreyText),
         Text(text, style: AppTextStyles.font12Regular),
+      ],
+    );
+  }
+
+  Widget _windowRow(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required int minutes,
+  }) {
+    return Row(
+      spacing: AppSizes.s8,
+      children: [
+        Icon(
+          icon,
+          size: AppSizes.s14,
+          color: context.theme.primaryColor,
+        ),
+        Expanded(
+          child: TickerText(
+            child: Text(
+              label,
+              style: AppTextStyles.font12Regular.copyWith(
+                color: AppColors.contractorGreyText,
+              ),
+            ),
+          ),
+        ),
+        SizedBox.shrink(),
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppPadding.p8,
+            vertical: AppPadding.p2,
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.cardBackground,
+            borderRadius: BorderRadius.circular(AppSizes.r8),
+            border: Border.all(
+              color: AppColors.cardBorder,
+              width: AppSizes.s1,
+            ),
+          ),
+          child: Text(
+            '$minutes ${'minutes'.tr()}',
+            style: AppTextStyles.font11Bold.copyWith(
+              color: context.theme.primaryColor,
+            ),
+          ),
+        ),
       ],
     );
   }

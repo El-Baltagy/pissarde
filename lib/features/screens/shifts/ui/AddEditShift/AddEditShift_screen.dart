@@ -138,6 +138,47 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                         ),
                         AppSizes.s20.verticalSpace,
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: AppSizes.s10,
+                          children: [
+                            Expanded(
+                              child: TitleWithInputField(
+                                'checkin_window_start_minutes'.tr(),
+                                isTickerText: true,
+                                NameInputData(
+                                  isLabel: false,
+                                  widgetPrefix: const SizedBox.shrink(),
+                                  field: fieldWindowStart,
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  labelText: '30',
+                                  controller: controllerWindowStart,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: TitleWithInputField(
+                                'checkin_window_end_minutes'.tr(),
+                                isTickerText: true,
+                                NameInputData(
+                                  isLabel: false,
+                                  widgetPrefix: const SizedBox.shrink(),
+                                  field: fieldWindowEnd,
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  labelText: '30',
+                                  controller: controllerWindowEnd,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        AppSizes.s20.verticalSpace,
+                        Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(

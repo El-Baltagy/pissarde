@@ -311,8 +311,9 @@ class MainNavigationRoute extends PageRouteInfo<MainNavigationRouteArgs> {
   PageInfo<MainNavigationRouteArgs>(name);
 }
 class MainNavigationRouteArgs {
-  const MainNavigationRouteArgs( );
-   static MainNavigationRouteArgs noArgs()=>MainNavigationRouteArgs();
+  const MainNavigationRouteArgs({this.initialIndex});
+  final int? initialIndex;
+  static MainNavigationRouteArgs noArgs() => const MainNavigationRouteArgs();
 }
 
 /// generated route for

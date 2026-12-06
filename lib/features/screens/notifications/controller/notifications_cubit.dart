@@ -18,17 +18,14 @@ import '../data/model/send_fcm_parameter.dart';
 part 'notifications_state.dart';
 
 class NotificationsCubit extends BaseCubit<NotificationsState> {
-  NotificationsCubit(this._service) : super(NotificationsLoaded()) {
-    instance = this;
-  }
+  NotificationsCubit(this._service) : super(NotificationsLoaded()) {  }
 
-  static NotificationsCubit? instance;
 
   /// Depends on the abstraction [BaseNotificationsService], not on a concrete implementation.
   final BaseNotificationsService _service;
   
   static NotificationsCubit get({BuildContext? context, bool listen = false}) =>
-      instance ?? BlocProvider.of(context ?? navigatorKey.currentContext!, listen: listen);
+      BlocProvider.of(context ?? navigatorKey.currentContext!, listen: listen);
   
   // Always holds the latest combined state — used by copyWith
   NotificationsLoaded get _current => state is NotificationsLoaded
@@ -83,9 +80,7 @@ class NotificationsCubit extends BaseCubit<NotificationsState> {
     // add every key in file
     CancelManager.cancel(setFcmTokenIntoDBKeyCode);
 
-    if (instance == this) {
-      instance = null;
-    }
+
     CancelManager.cancel(getNotificationKeyCode);
     return super.close();
   }

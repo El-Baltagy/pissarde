@@ -13,7 +13,6 @@ class MainNavigationCubit extends BaseCubit<MainNavigationState> {
   }
 
   static MainNavigationCubit? instance;
-  static int? pendingTabIndex;
 
   /// Depends on the abstraction [BaseMainNavigationService], not on a concrete implementation.
   // ignore: unused_field

@@ -14,15 +14,12 @@ abstract class MainNavigationPageBaseState extends State<MainNavigationPage> {
 
 
 
-    if (MainNavigationCubit.pendingTabIndex != null) {
-      final initialTab = MainNavigationCubit.pendingTabIndex!;
-      MainNavigationCubit.pendingTabIndex = null;
+    if (widget.args.initialIndex != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        mainNavigationCubit.changeTab(initialTab);
-        notificationsCubit .getNotificationFunc(Reload());
+        mainNavigationCubit.changeTab(widget.args.initialIndex!);
       });
     }
-     super.initState();
+    super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       await loginCubit.getProfileFunc(Init());

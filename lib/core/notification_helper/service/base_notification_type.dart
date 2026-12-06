@@ -3,13 +3,10 @@ import 'dart:developer' as dev;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:newf/core/app/app.dart';
 import 'package:newf/core/app/route.dart';
-import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/notification_helper/service/notification_types/attendance_notification.dart';
 import 'package:newf/core/notification_helper/service/notification_types/default_notification.dart';
 import 'package:newf/core/notification_helper/service/notification_types/leave_notification.dart';
 import 'package:newf/core/notification_helper/service/notification_types/shift_notification.dart';
-import 'package:newf/features/screens/main_navigation/controller/main_navigation_cubit.dart';
-import 'package:newf/features/screens/notifications/controller/notifications_cubit.dart';
 import 'package:newf/main.dart';
 
 abstract class NotificationBase {
@@ -30,44 +27,15 @@ abstract class NotificationBase {
     }
   }
 
-  /// Navigates to main home, sets index to 1 (Notifications tab), and reloads notifications.
+  /// Navigates to main home with `initialIndex: 1` (Notifications tab), clearing the route stack.
   static void navigateToNotificationsTab() {
     navigateWhenMounted(() {
-      MainNavigationCubit.pendingTabIndex = 1;
-
-      // Navigate to main home
-      appRouter.navigate(MainNavigationRoute(args: MainNavigationRouteArgs.noArgs()));
-      appRouter.popUntil((route) => route.settings.name == MainNavigationRoute.name);
-
-      _switchToTabAndReload(1);
+      appRouter.replaceAll([
+        MainNavigationRoute(
+          args: const MainNavigationRouteArgs(initialIndex: 1),
+        ),
+      ]);
     });
-  }
-
-  static void _switchToTabAndReload(int targetIndex, [int attempts = 0]) {
-    if (MainNavigationCubit.instance != null) {
-      MainNavigationCubit.instance!.changeTab(targetIndex);
-      if (NotificationsCubit.instance != null) {
-        NotificationsCubit.instance!.getNotificationFunc(Reload());
-      }
-      return;
-    }
-
-    final context = navigatorKey.currentContext;
-    if (context != null) {
-      try {
-        MainNavigationCubit.instance?.changeTab(targetIndex);
-        try {
-          NotificationsCubit.instance?.getNotificationFunc(Reload());
-        } catch (_) {}
-        return;
-      } catch (_) {}
-    }
-
-    if (attempts < 20) {
-      Future.delayed(const Duration(milliseconds: 150), () {
-        _switchToTabAndReload(targetIndex, attempts + 1);
-      });
-    }
   }
 
   /// Factory method to determine the notification type based on payload data.

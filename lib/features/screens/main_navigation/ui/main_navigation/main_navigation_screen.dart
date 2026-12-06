@@ -104,7 +104,23 @@ class _MainNavigationPageState extends MainNavigationPageBaseState {
           }
         }
 
-        return BlocBuilder<MainNavigationCubit, MainNavigationState>(
+        return BlocConsumer<MainNavigationCubit, MainNavigationState>(
+          listenWhen: (previous, current) =>
+              current is MainNavigationLoaded &&
+              (previous is! MainNavigationLoaded ||
+                  previous.selectedIndex != current.selectedIndex),
+          listener: (context, state) {
+            if (state is! MainNavigationLoaded) return;
+            final index = state.selectedIndex;
+            final isNew = _pages[index] == null;
+            if (isNew) {
+              setState(() {
+                _pages[index] = _createPage(index);
+              });
+            } else if (index == 1) {
+              notificationsCubit.getNotificationFunc(Reload());
+            }
+          },
           builder: (context, state) {
             final selectedIndex = state is MainNavigationLoaded ? state.selectedIndex : 0;
 
@@ -125,16 +141,7 @@ class _MainNavigationPageState extends MainNavigationPageBaseState {
                 child: CustomBottomNavBar(
                   currentIndex: selectedIndex,
                   onTap: (index) {
-                    final isNew = _pages[index] == null;
-                    if (isNew) {
-                      _pages[index] = _createPage(index);
-                    }
                     mainNavigationCubit.changeTab(index);
-                    // Call the required init function on revisit (first creation
-                    // already triggers the page's own initState/init).
-                    if (!isNew && index == 1) {
-                      notificationsCubit.getNotificationFunc(Reload());
-                    }
                   }, loginCubit: loginCubit
                 ),
               ),

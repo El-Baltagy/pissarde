@@ -1,4 +1,5 @@
 import 'dart:developer' as dev;
+import 'package:auto_route/auto_route.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:newf/core/app/app.dart';
 import 'package:newf/core/app/route.dart';
@@ -9,8 +10,16 @@ import 'package:newf/features/screens/notifications/controller/notifications_cub
 import 'package:newf/main.dart';
 
 /// Shared behavior mixin providing local alert presentation, foreground cubit
-/// refresh, and stack-clearing navigation for [NotificationBase] implementations.
+/// refresh, and stack-clearing navigation using each [NotificationBase]'s own
+/// [buildNavigationStack].
 mixin NotificationAlertMixin on NotificationBase {
+  @override
+  List<PageRouteInfo> buildNavigationStack(Map<String, dynamic> data) => [
+        MainNavigationRoute(
+          args: const MainNavigationRouteArgs(initialIndex: 1),
+        ),
+      ];
+
   @override
   Future<void> handleNotificationAlert(RemoteMessage message) =>
       sendNotificationAlert(message);
@@ -29,15 +38,11 @@ mixin NotificationAlertMixin on NotificationBase {
 
   @override
   void handleNotificationNavigate(Map<String, dynamic> data) {
+    final stack = buildNavigationStack(data);
+    if (stack.isEmpty) return;
+
     _navigateWhenMounted(() {
-      appRouter.replaceAll(
-        [
-          MainNavigationRoute(
-            args: MainNavigationRouteArgs(initialIndex: targetTabIndex),
-          ),
-        ],
-        updateExistingRoutes: false,
-      );
+      appRouter.replaceAll(stack, updateExistingRoutes: false);
     });
   }
 

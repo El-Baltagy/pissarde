@@ -160,7 +160,7 @@ class DioHelper {
       method: method,
       responseType:  .plain,
       headers: {
-        'lang': HiveStorage().readData(AppConstant.langCode) ?? 'en',
+        'lang': HiveStorage().readData(AppConstant.langCode) ?? 'tr',
         ...?headers,
       },
       extra: {

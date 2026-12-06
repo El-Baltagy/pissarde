@@ -16,8 +16,6 @@ class CheckInReqParam {
   Map<String, dynamic> toJson() {
     var map={
       'qr_token': qr_token,
-      // 'latitude': '41.0784000000000020236257114447653293609619140625',
-      // 'longitude': '29.01180000000000092086338554508984088897705078125',
       'latitude': latitude,
       'longitude': longitude,
       'target_user_id': target_user_id,

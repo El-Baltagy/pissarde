@@ -237,6 +237,7 @@ mixin _$User {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
+  bool? get is_working => throw _privateConstructorUsedError;
   String get employee_code => throw _privateConstructorUsedError;
   String get phone => throw _privateConstructorUsedError;
   Role get role => throw _privateConstructorUsedError;
@@ -261,6 +262,7 @@ abstract class $UserCopyWith<$Res> {
       {int id,
       String name,
       String email,
+      bool? is_working,
       String employee_code,
       String phone,
       Role role,
@@ -294,6 +296,7 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
     Object? id = null,
     Object? name = null,
     Object? email = null,
+    Object? is_working = freezed,
     Object? employee_code = null,
     Object? phone = null,
     Object? role = null,
@@ -317,6 +320,10 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
               as String,
+      is_working: freezed == is_working
+          ? _value.is_working
+          : is_working // ignore: cast_nullable_to_non_nullable
+              as bool?,
       employee_code: null == employee_code
           ? _value.employee_code
           : employee_code // ignore: cast_nullable_to_non_nullable
@@ -416,6 +423,7 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
       {int id,
       String name,
       String email,
+      bool? is_working,
       String employee_code,
       String phone,
       Role role,
@@ -451,6 +459,7 @@ class __$$UserImplCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? email = null,
+    Object? is_working = freezed,
     Object? employee_code = null,
     Object? phone = null,
     Object? role = null,
@@ -474,6 +483,10 @@ class __$$UserImplCopyWithImpl<$Res>
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
               as String,
+      is_working: freezed == is_working
+          ? _value.is_working
+          : is_working // ignore: cast_nullable_to_non_nullable
+              as bool?,
       employee_code: null == employee_code
           ? _value.employee_code
           : employee_code // ignore: cast_nullable_to_non_nullable
@@ -522,6 +535,7 @@ class _$UserImpl extends _User {
       {required this.id,
       required this.name,
       required this.email,
+      required this.is_working,
       required this.employee_code,
       required this.phone,
       required this.role,
@@ -542,6 +556,8 @@ class _$UserImpl extends _User {
   final String name;
   @override
   final String email;
+  @override
+  final bool? is_working;
   @override
   final String employee_code;
   @override
@@ -580,6 +596,7 @@ abstract class _User extends User {
       {required final int id,
       required final String name,
       required final String email,
+      required final bool? is_working,
       required final String employee_code,
       required final String phone,
       required final Role role,
@@ -599,6 +616,8 @@ abstract class _User extends User {
   String get name;
   @override
   String get email;
+  @override
+  bool? get is_working;
   @override
   String get employee_code;
   @override

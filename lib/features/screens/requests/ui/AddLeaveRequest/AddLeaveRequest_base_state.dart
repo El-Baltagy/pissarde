@@ -5,12 +5,14 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
   final formKey = GlobalKey<FormState>();
 
   int? selectedLeaveTypeId;
+  bool isHourly = false;
 
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldStartDate = (.new(), .new());
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldEndDate = (.new(), .new());
 
   final TextEditingController controllerStartDate = TextEditingController();
   final TextEditingController controllerEndDate = TextEditingController();
+  final TextEditingController controllerHours = TextEditingController(text: '1');
   final TextEditingController controllerReason = TextEditingController();
   final TextEditingController controllerEmergencyPhone = TextEditingController();
 
@@ -29,6 +31,7 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
     fieldEndDate.$2?.dispose();
     controllerStartDate.dispose();
     controllerEndDate.dispose();
+    controllerHours.dispose();
     controllerReason.dispose();
     controllerEmergencyPhone.dispose();
     super.dispose();
@@ -70,18 +73,27 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
       return;
     }
 
-    // Check date range
-    final start = DateTime.tryParse(controllerStartDate.text);
-    final end = DateTime.tryParse(controllerEndDate.text);
-    if (start != null && end != null && end.isBefore(start)) {
-      context.showToast('invalid_date_range'.tr(), isSuccess: false);
-      return;
+    final isAnnualHourly = selectedLeaveTypeId == 1 && isHourly;
+
+    // Check date range when requesting in days mode
+    if (!isAnnualHourly) {
+      final start = DateTime.tryParse(controllerStartDate.text);
+      final end = DateTime.tryParse(controllerEndDate.text);
+      if (start != null && end != null && end.isBefore(start)) {
+        context.showToast('invalid_date_range'.tr(), isSuccess: false);
+        return;
+      }
     }
 
     final param = CreateLeaveRequestReqParam(
       leave_type_id: selectedLeaveTypeId.toString(),
       start_date: controllerStartDate.text,
-      end_date: controllerEndDate.text,
+      end_date: isAnnualHourly
+          ? controllerStartDate.text
+          : controllerEndDate.text,
+      hours: isAnnualHourly
+          ? int.tryParse(controllerHours.text.trim())
+          : null,
       reason: controllerReason.text.trim(),
       emergency_phone: controllerEmergencyPhone.text.trim(),
     );

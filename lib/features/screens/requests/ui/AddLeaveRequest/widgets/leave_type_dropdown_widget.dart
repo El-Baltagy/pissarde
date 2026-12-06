@@ -13,14 +13,20 @@ class LeaveTypeDropdownWidget extends StatelessWidget {
     required this.leaveTypes,
     required this.selectedLeaveTypeId,
     required this.onChanged,
+    required this.isHourly,
+    required this.onHourlyChanged,
   });
 
   final List<LeaveTypeItem> leaveTypes;
   final int? selectedLeaveTypeId;
   final ValueChanged<int?> onChanged;
+  final bool isHourly;
+  final ValueChanged<bool> onHourlyChanged;
 
   @override
   Widget build(BuildContext context) {
+    final showUnitToggle = selectedLeaveTypeId == 1;
+
     return Semantics(
       label: 'Leave type selection',
       child: Container(
@@ -88,14 +94,98 @@ class LeaveTypeDropdownWidget extends StatelessWidget {
                   .map(
                     (t) => DropdownMenuItem(
                       value: t.id,
-                      child: TickerText(child: Text(t.name, style: AppTextStyles.font14Regular)),
+                      child: TickerText(
+                        child: Text(t.name, style: AppTextStyles.font14Regular),
+                      ),
                     ),
                   )
                   .toList(),
               onChanged: onChanged,
               validator: (val) => val == null ? 'leave_type_required'.tr() : null,
             ),
+            if (showUnitToggle) ...[
+              const SizedBox(height: AppSizes.s4),
+              Container(
+                padding: const EdgeInsets.all(AppPadding.p4),
+                decoration: BoxDecoration(
+                  color: AppColors.metricContainerBg,
+                  borderRadius: BorderRadius.circular(AppSizes.r10),
+                  border: Border.all(
+                    color: AppColors.cardBorder,
+                    width: AppSizes.s1,
+                  ),
+                ),
+                child: Row(
+                  spacing: AppSizes.s6,
+                  children: [
+                    _buildToggleTab(
+                      context: context,
+                      label: 'unit_days'.tr(),
+                      icon: Icons.calendar_today_outlined,
+                      selected: !isHourly,
+                      onTap: () => onHourlyChanged(false),
+                    ),
+                    _buildToggleTab(
+                      context: context,
+                      label: 'unit_hours'.tr(),
+                      icon: Icons.schedule_outlined,
+                      selected: isHourly,
+                      onTap: () => onHourlyChanged(true),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildToggleTab({
+    required BuildContext context,
+    required String label,
+    required IconData icon,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    final primary = context.theme.primaryColor;
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppSizes.r8),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.symmetric(
+            vertical: AppPadding.p10,
+            horizontal: AppPadding.p8,
+          ),
+          decoration: BoxDecoration(
+            color: selected ? primary : Colors.transparent,
+            borderRadius: BorderRadius.circular(AppSizes.r8),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: AppSizes.s6,
+            children: [
+              Icon(
+                icon,
+                size: AppSizes.s16,
+                color: selected ? Colors.white : AppColors.lightTextSecondary,
+              ),
+              Expanded(
+                child: TickerText(
+                  child: Text(
+                    label,
+                    style: AppTextStyles.font13Medium.copyWith(
+                      color: selected ? Colors.white : AppColors.lightTextPrimary,
+                      fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

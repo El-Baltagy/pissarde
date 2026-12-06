@@ -384,3 +384,12 @@ minutes_before_shift,minutes before shift,دقائق قبل الورديه,vardi
 minutes_after_shift,minutes after shift,دقائق بعد الورديه,vardiyadan dakikalar sonra
 
 minutes,minutes,دقائق,dakika
+
+
+leave_hours,leave hours,عدد ساعات المغادره,izin saatleri
+
+leave_hours_required,leave hours required,ساعات الإجازة المطلوبة,gerekli izin saatleri
+ unit_hours,unit hours,ساعات الإجازة,birim saat
+unit_days,unit days,أيام الإجازة,birim günler
+
+enter_number_between_1_and_7_hours,enter number between 1 and 7 hours,أدخل الرقم بين 1 و 7 ساعات,1 ila 7 saat arasındaki sayıyı girin

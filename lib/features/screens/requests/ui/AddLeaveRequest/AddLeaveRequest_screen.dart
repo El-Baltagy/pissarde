@@ -56,6 +56,7 @@ class _AddLeaveRequestPageState extends AddLeaveRequestPageBaseState {
             label: 'Add leave request form',
             child: Form(
               key: formKey,
+              autovalidateMode: .onUserInteraction,
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(AppPadding.p16),
                 child: Column(
@@ -66,11 +67,20 @@ class _AddLeaveRequestPageState extends AddLeaveRequestPageBaseState {
                     LeaveTypeDropdownWidget(
                       leaveTypes: widget.args.leaveTypes,
                       selectedLeaveTypeId: selectedLeaveTypeId,
-                      onChanged: (val) => setState(() => selectedLeaveTypeId = val),
+                      onChanged: (val) => setState(() {
+                        selectedLeaveTypeId = val;
+                        if (val != 1) {
+                          isHourly = false;
+                        }
+                      }),
+                      isHourly: isHourly,
+                      onHourlyChanged: (val) => setState(() => isHourly = val),
                     ),
                     LeaveDatePickerWidget(
                       controllerStartDate: controllerStartDate,
                       controllerEndDate: controllerEndDate,
+                      controllerHours: controllerHours,
+                      isHourly: selectedLeaveTypeId == 1 && isHourly,
                       onPickStartDate: () => _pickDate(context, controllerStartDate),
                       onPickEndDate: () =>
                           _pickDate(context, controllerEndDate, isEnd: true),

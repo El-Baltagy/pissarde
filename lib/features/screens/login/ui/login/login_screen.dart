@@ -82,18 +82,16 @@ class _LoginPageState extends LoginPageBaseState {
                               borderRadius: BorderRadius.circular(AppSizes.r12),
                             ),
                             child: Row(
-                              children: [
-                                _TabButton(
-                                  label: 'email'.tr(),
-                                  isSelected: selectedTab == 0,
-                                  onTap: () => selectedTabNotifier.value = 0,
-                                ),
-                                _TabButton(
-                                  label: 'phone'.tr(),
-                                  isSelected: selectedTab == 1,
-                                  onTap: () => selectedTabNotifier.value = 1,
-                                ),
-                              ],
+                              children: ['email', 'phone'].asMap().entries.map((entry) {
+                                final index = entry.key;
+                                final label = entry.value;
+
+                                return _TabButton(
+                                  label: label.tr(),
+                                  isSelected: selectedTab == index,
+                                  onTap: () => selectedTabNotifier.value = index,
+                                );
+                              }).toList()
                             ),
                           );
                         },

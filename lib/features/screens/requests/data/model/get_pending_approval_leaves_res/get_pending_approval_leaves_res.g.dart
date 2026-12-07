@@ -35,7 +35,7 @@ _$PendingApprovalLeavesItemImpl _$$PendingApprovalLeavesItemImplFromJson(
       end_date: json['end_date'] as String,
       total_days: (json['total_days'] as num).toInt(),
       reason: json['reason'] as String,
-      emergency_phone: json['emergency_phone'] as String,
+      emergency_phone: json['emergency_phone'] as String?,
       attachment_path: json['attachment_path'],
       status: json['status'] as String,
       target_reviewer_role: json['target_reviewer_role'] as String,

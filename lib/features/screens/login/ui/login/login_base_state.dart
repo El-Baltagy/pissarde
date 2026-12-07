@@ -6,7 +6,7 @@ abstract class LoginPageBaseState extends State<LoginPage> {
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
-  final ValueNotifier<int> selectedTabNotifier = ValueNotifier<int>(0);
+  final ValueNotifier<int> selectedTabNotifier = ValueNotifier<int>(1);
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) field1 = (
     GlobalKey<FormFieldState<dynamic>>(),
       .new()

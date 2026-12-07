@@ -3,7 +3,7 @@ part of 'home_screen.dart';
 abstract class HomePageBaseState extends State<HomePage> {
   late final HomeCubit homeCubit;
   late final NotificationsCubit notificationsCubit;
-  final ValueNotifier<bool> isGridOptionsNotifier = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isGridOptionsNotifier = ValueNotifier<bool>(true);
 
   @override
   void initState() {

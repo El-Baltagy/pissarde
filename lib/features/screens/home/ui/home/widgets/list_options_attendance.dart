@@ -150,12 +150,15 @@ if(StorageHelper.isAdminOrHrOrSupervisor)
                       size: AppSizes.s24,
                     ),
                   ),
-                  Text(
-                    item.title,
-                    style: AppTextStyles.font13Medium,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                  TickerText(
+                    child: Text(
+                     // '//////////////////////////////////////////',
+                      item.title,
+                      style: AppTextStyles.font13Medium,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ],
               ),

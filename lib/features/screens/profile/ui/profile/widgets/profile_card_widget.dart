@@ -60,7 +60,7 @@ class ProfileCardWidget extends StatelessWidget {
             color: AppColors.roleSwitchSelectedBg,
           ),
           tooltip: 'pending_approvals'.tr(),
-          // onPressed:(){}
+
           onPressed: () => context.push(
             PendingApprovalsRoute(
               args: PendingApprovalsRouteArgs( ),

@@ -206,7 +206,7 @@ mixin _$PendingApprovalLeavesItem {
   String get end_date => throw _privateConstructorUsedError;
   int get total_days => throw _privateConstructorUsedError;
   String get reason => throw _privateConstructorUsedError;
-  String get emergency_phone => throw _privateConstructorUsedError;
+  String? get emergency_phone => throw _privateConstructorUsedError;
   dynamic get attachment_path => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
   String get target_reviewer_role => throw _privateConstructorUsedError;
@@ -239,7 +239,7 @@ abstract class $PendingApprovalLeavesItemCopyWith<$Res> {
       String end_date,
       int total_days,
       String reason,
-      String emergency_phone,
+      String? emergency_phone,
       dynamic attachment_path,
       String status,
       String target_reviewer_role,
@@ -277,7 +277,7 @@ class _$PendingApprovalLeavesItemCopyWithImpl<$Res,
     Object? end_date = null,
     Object? total_days = null,
     Object? reason = null,
-    Object? emergency_phone = null,
+    Object? emergency_phone = freezed,
     Object? attachment_path = freezed,
     Object? status = null,
     Object? target_reviewer_role = null,
@@ -319,10 +319,10 @@ class _$PendingApprovalLeavesItemCopyWithImpl<$Res,
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
               as String,
-      emergency_phone: null == emergency_phone
+      emergency_phone: freezed == emergency_phone
           ? _value.emergency_phone
           : emergency_phone // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       attachment_path: freezed == attachment_path
           ? _value.attachment_path
           : attachment_path // ignore: cast_nullable_to_non_nullable
@@ -404,7 +404,7 @@ abstract class _$$PendingApprovalLeavesItemImplCopyWith<$Res>
       String end_date,
       int total_days,
       String reason,
-      String emergency_phone,
+      String? emergency_phone,
       dynamic attachment_path,
       String status,
       String target_reviewer_role,
@@ -443,7 +443,7 @@ class __$$PendingApprovalLeavesItemImplCopyWithImpl<$Res>
     Object? end_date = null,
     Object? total_days = null,
     Object? reason = null,
-    Object? emergency_phone = null,
+    Object? emergency_phone = freezed,
     Object? attachment_path = freezed,
     Object? status = null,
     Object? target_reviewer_role = null,
@@ -485,10 +485,10 @@ class __$$PendingApprovalLeavesItemImplCopyWithImpl<$Res>
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
               as String,
-      emergency_phone: null == emergency_phone
+      emergency_phone: freezed == emergency_phone
           ? _value.emergency_phone
           : emergency_phone // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       attachment_path: freezed == attachment_path
           ? _value.attachment_path
           : attachment_path // ignore: cast_nullable_to_non_nullable
@@ -581,7 +581,7 @@ class _$PendingApprovalLeavesItemImpl extends _PendingApprovalLeavesItem {
   @override
   final String reason;
   @override
-  final String emergency_phone;
+  final String? emergency_phone;
   @override
   final dynamic attachment_path;
   @override
@@ -629,7 +629,7 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
           required final String end_date,
           required final int total_days,
           required final String reason,
-          required final String emergency_phone,
+          required final String? emergency_phone,
           required final dynamic attachment_path,
           required final String status,
           required final String target_reviewer_role,
@@ -662,7 +662,7 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
   @override
   String get reason;
   @override
-  String get emergency_phone;
+  String? get emergency_phone;
   @override
   dynamic get attachment_path;
   @override

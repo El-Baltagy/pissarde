@@ -41,7 +41,7 @@ class PendingApprovalLeavesItem with _$PendingApprovalLeavesItem, EquatableMixin
     required String end_date,
     required int total_days,
     required String reason,
-    required String emergency_phone,
+    required String? emergency_phone,
     required dynamic attachment_path,
     required String status,
     required String target_reviewer_role,

@@ -33,6 +33,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
     final bool isPassword = data is PasswordInputData;
 
     return TextFormField(
+      onTapOutside:  (c)=>FocusScope.of(context).unfocus(),
       focusNode: data.field?.$2,
       key: data.field?.$1,
       controller: data.controller,

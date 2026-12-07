@@ -67,6 +67,7 @@ if(StorageHelper.isAdminOrHrOrSupervisor)
         ),
       ),
       ),
+      if(!StorageHelper.isAdmin)
       (
         icon: Icons.edit_calendar_outlined,
         title: 'btn_request_correction'.tr(),

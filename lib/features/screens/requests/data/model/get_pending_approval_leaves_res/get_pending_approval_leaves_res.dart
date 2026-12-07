@@ -145,7 +145,7 @@ class Branch with _$Branch, EquatableMixin {
     required int id,
     required String name,
     required String code,
-    required String address,
+    required String? address,
     required double latitude,
     required double longitude,
     required int geofence_radius_meters,

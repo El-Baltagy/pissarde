@@ -1214,7 +1214,7 @@ mixin _$Branch {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get code => throw _privateConstructorUsedError;
-  String get address => throw _privateConstructorUsedError;
+  String? get address => throw _privateConstructorUsedError;
   double get latitude => throw _privateConstructorUsedError;
   double get longitude => throw _privateConstructorUsedError;
   int get geofence_radius_meters => throw _privateConstructorUsedError;
@@ -1240,7 +1240,7 @@ abstract class $BranchCopyWith<$Res> {
       {int id,
       String name,
       String code,
-      String address,
+      String? address,
       double latitude,
       double longitude,
       int geofence_radius_meters,
@@ -1269,7 +1269,7 @@ class _$BranchCopyWithImpl<$Res, $Val extends Branch>
     Object? id = null,
     Object? name = null,
     Object? code = null,
-    Object? address = null,
+    Object? address = freezed,
     Object? latitude = null,
     Object? longitude = null,
     Object? geofence_radius_meters = null,
@@ -1294,10 +1294,10 @@ class _$BranchCopyWithImpl<$Res, $Val extends Branch>
           ? _value.code
           : code // ignore: cast_nullable_to_non_nullable
               as String,
-      address: null == address
+      address: freezed == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       latitude: null == latitude
           ? _value.latitude
           : latitude // ignore: cast_nullable_to_non_nullable
@@ -1353,7 +1353,7 @@ abstract class _$$BranchImplCopyWith<$Res> implements $BranchCopyWith<$Res> {
       {int id,
       String name,
       String code,
-      String address,
+      String? address,
       double latitude,
       double longitude,
       int geofence_radius_meters,
@@ -1380,7 +1380,7 @@ class __$$BranchImplCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? code = null,
-    Object? address = null,
+    Object? address = freezed,
     Object? latitude = null,
     Object? longitude = null,
     Object? geofence_radius_meters = null,
@@ -1405,10 +1405,10 @@ class __$$BranchImplCopyWithImpl<$Res>
           ? _value.code
           : code // ignore: cast_nullable_to_non_nullable
               as String,
-      address: null == address
+      address: freezed == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       latitude: null == latitude
           ? _value.latitude
           : latitude // ignore: cast_nullable_to_non_nullable
@@ -1484,7 +1484,7 @@ class _$BranchImpl extends _Branch {
   @override
   final String code;
   @override
-  final String address;
+  final String? address;
   @override
   final double latitude;
   @override
@@ -1525,7 +1525,7 @@ abstract class _Branch extends Branch {
       {required final int id,
       required final String name,
       required final String code,
-      required final String address,
+      required final String? address,
       required final double latitude,
       required final double longitude,
       required final int geofence_radius_meters,
@@ -1547,7 +1547,7 @@ abstract class _Branch extends Branch {
   @override
   String get code;
   @override
-  String get address;
+  String? get address;
   @override
   double get latitude;
   @override

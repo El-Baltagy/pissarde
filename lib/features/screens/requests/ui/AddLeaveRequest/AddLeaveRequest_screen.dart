@@ -91,8 +91,8 @@ class _AddLeaveRequestPageState extends AddLeaveRequestPageBaseState {
                       controllerReason: controllerReason,
                       controllerEmergencyPhone: controllerEmergencyPhone,
                     ),
+                    if(requiresAttachment)
                     LeaveAttachmentWidget(
-                      isRequired: requiresAttachment,
                       fileName: attachmentName,
                       onPickFile: _pickAttachmentFile,
                       onRemoveFile: _removeAttachmentFile,

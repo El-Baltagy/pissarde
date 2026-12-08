@@ -1,0 +1,11 @@
+{
+  "message": "Login successful",
+  "token": "mock_token",
+  "token_type": "Bearer",
+  "user": {
+    "id": 1,
+    "name": "Mansour",
+    "email": "mansour@pissarde.com",
+    "role": "supervisor"
+  }
+}

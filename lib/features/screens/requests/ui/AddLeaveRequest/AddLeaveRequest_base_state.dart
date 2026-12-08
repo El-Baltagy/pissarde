@@ -103,15 +103,15 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
     }
 
     if (formKey.currentState?.validate() != true) return;
-    if (selectedLeaveTypeId == null) {
-      context.showToast('leave_type_required'.tr(), isSuccess: false);
-      return;
-    }
+    // if (selectedLeaveTypeId == null) {
+    //   context.showToast('leave_type_required'.tr(), isSuccess: false);
+    //   return;
+    // }
 
-    if (requiresAttachment && (attachmentPath == null || attachmentPath!.isEmpty)) {
-      context.showToast('attachment_required'.tr(), isSuccess: false);
-      return;
-    }
+    // if (requiresAttachment && (attachmentPath == null || attachmentPath!.isEmpty)) {
+    //   context.showToast('attachment_required'.tr(), isSuccess: false);
+    //   return;
+    // }
 
     final isAnnualHourly = selectedLeaveTypeId == 1 && isHourly;
 

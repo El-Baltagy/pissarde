@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "Mansour",
+    "email": "mansour@pissarde.com",
+    "role": "supervisor"
+  },
+  {
+    "id": 2,
+    "name": "Ahmed",
+    "email": "ahmed@pissarde.com",
+    "role": "employee"
+  }
+]

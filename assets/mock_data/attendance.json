@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "employee_id": 1,
+    "date": "2026-12-08",
+    "check_in": "09:00",
+    "check_out": null,
+    "status": "present"
+  }
+]

@@ -75,6 +75,7 @@ dependencies:
   flutter_local_notifications:
   mobile_scanner: ^7.5.0
   qr_flutter: ^4.1.0
+  file_picker: ^13.5.0
 
 dev_dependencies:
   flutter_test:

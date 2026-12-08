@@ -6,6 +6,18 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
 
   int? selectedLeaveTypeId;
   bool isHourly = false;
+  String? attachmentPath;
+  String? attachmentName;
+
+  bool get requiresAttachment {
+    if (selectedLeaveTypeId == null) return false;
+    for (final type in widget.args.leaveTypes) {
+      if (type.id == selectedLeaveTypeId) {
+        return type.requires_attachment || type.id == 8;
+      }
+    }
+    return selectedLeaveTypeId == 8;
+  }
 
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldStartDate = (.new(), .new());
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) fieldEndDate = (.new(), .new());
@@ -61,6 +73,29 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
     }
   }
 
+  Future<void> _pickAttachmentFile() async {
+    final files = await FilePicker.pickFiles(
+      type: FileType.any,
+    );
+
+    if (files.isNotEmpty) {
+      final file = files.first;
+      if (file.path != null && file.path!.isNotEmpty) {
+        setState(() {
+          attachmentPath = file.path;
+          attachmentName = file.name;
+        });
+      }
+    }
+  }
+
+  void _removeAttachmentFile() {
+    setState(() {
+      attachmentPath = null;
+      attachmentName = null;
+    });
+  }
+
   Future<void> _submit() async {
     final state = requestsCubit.state;
     if (state is RequestsLoaded && state.createLeaveRequestState is Loading) {
@@ -70,6 +105,11 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
     if (formKey.currentState?.validate() != true) return;
     if (selectedLeaveTypeId == null) {
       context.showToast('leave_type_required'.tr(), isSuccess: false);
+      return;
+    }
+
+    if (requiresAttachment && (attachmentPath == null || attachmentPath!.isEmpty)) {
+      context.showToast('attachment_required'.tr(), isSuccess: false);
       return;
     }
 
@@ -96,6 +136,7 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
           : null,
       reason: controllerReason.text.trim(),
       emergency_phone: controllerEmergencyPhone.text.trim(),
+      attachmentPath: attachmentPath,
     );
     await requestsCubit.createLeaveRequestFunc(Init(), parameter: param);
   }

@@ -385,5 +385,10 @@
   "you_r_status_is_checked_out": "تم تسجيل الانصراف بالفعل",
   "your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel": "تُخزّن بياناتك بشكل آمن، وتُشفّر أثناء النقل، ولا يمكن الوصول إليها إلا من قِبل الأشخاص المصرّح لهم بذلك",
   "your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports": "",
-  "your_rights": "حقوقك"
+  "your_rights": "حقوقك",
+  "attachment": "المرفق",
+  "pick_file": "اختيار ملف",
+  "attachment_required": "يرجى إرفاق ملف لهذا النوع من الإجازة",
+  "required": "مطلوب",
+  "optional": "اختياري"
 }

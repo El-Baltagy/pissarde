@@ -80,10 +80,17 @@ class RequestsRemoteRepo implements BaseRequestsRepo {
     CreateLeaveRequestReqParam? parameter, {
     CancelToken? cancelToken,
   }) async {
+    final dynamic data = parameter == null
+        ? null
+        : (parameter.attachmentPath != null &&
+                parameter.attachmentPath!.isNotEmpty)
+            ? await parameter.toFormData()
+            : parameter.toJson();
+
     return handleResponse(
       onCallData: dio.postData(
         uri: EndPoints.createLeaveRequest,
-        data: parameter?.toJson(),
+        data: data,
         cancelToken: cancelToken,
         caller: callerTag(),
       ),

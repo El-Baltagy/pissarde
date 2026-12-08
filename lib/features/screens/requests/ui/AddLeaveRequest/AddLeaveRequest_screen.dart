@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/core/app/route.dart';
@@ -13,6 +14,7 @@ import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
 import 'package:newf/features/screens/requests/data/model/create_leave_request_req_param.dart';
 import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/add_leave_header_card_widget.dart';
 import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/add_leave_submit_button_widget.dart';
+import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/leave_attachment_widget.dart';
 import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/leave_date_picker_widget.dart';
 import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/leave_details_input_widget.dart';
 import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/leave_type_dropdown_widget.dart';
@@ -88,6 +90,12 @@ class _AddLeaveRequestPageState extends AddLeaveRequestPageBaseState {
                     LeaveDetailsInputWidget(
                       controllerReason: controllerReason,
                       controllerEmergencyPhone: controllerEmergencyPhone,
+                    ),
+                    LeaveAttachmentWidget(
+                      isRequired: requiresAttachment,
+                      fileName: attachmentName,
+                      onPickFile: _pickAttachmentFile,
+                      onRemoveFile: _removeAttachmentFile,
                     ),
                     AddLeaveSubmitButtonWidget(
                       onSubmit: _submit,

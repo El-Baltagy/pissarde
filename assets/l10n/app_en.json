@@ -385,5 +385,10 @@
   "you_r_status_is_checked_out": "you'r status is checked out",
   "your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel": "Your data is stored securely, encrypted in transit and accessible only to authorised personnel.",
   "your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports": "Your data is used to manage shifts, record check-in and check-out times, and generate attendance reports.",
-  "your_rights": "Your rights"
+  "your_rights": "Your rights",
+  "attachment": "Attachment",
+  "pick_file": "Pick file",
+  "attachment_required": "Please attach a file for this leave type",
+  "required": "Required",
+  "optional": "Optional"
 }

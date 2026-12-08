@@ -385,5 +385,10 @@
   "you_r_status_is_checked_out": "durumunuz kontrol edildi",
   "your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel": "",
   "your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports": "",
-  "your_rights": "Haklarınız"
+  "your_rights": "Haklarınız",
+  "attachment": "Ek",
+  "pick_file": "Dosya seç",
+  "attachment_required": "Lütfen bu izin türü için bir dosya ekleyin",
+  "required": "Zorunlu",
+  "optional": "İsteğe bağlı"
 }

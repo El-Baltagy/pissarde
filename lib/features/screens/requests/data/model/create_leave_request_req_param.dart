@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+
 class CreateLeaveRequestReqParam {
   final String leave_type_id;
   final String start_date;
@@ -5,6 +7,7 @@ class CreateLeaveRequestReqParam {
   final int? hours;
   final String reason;
   final String emergency_phone;
+  final String? attachmentPath;
 
   const CreateLeaveRequestReqParam({
     required this.leave_type_id,
@@ -13,6 +16,7 @@ class CreateLeaveRequestReqParam {
     this.hours,
     required this.reason,
     required this.emergency_phone,
+    this.attachmentPath,
   });
 
   Map<String, dynamic> toJson() => {
@@ -23,4 +27,16 @@ class CreateLeaveRequestReqParam {
         'reason': reason,
         'emergency_phone': emergency_phone,
       };
+
+  Future<FormData> toFormData() async {
+    final map = toJson();
+    if (attachmentPath != null && attachmentPath!.isNotEmpty) {
+      final fileName = attachmentPath!.split(RegExp(r'[/\\]')).last;
+      map['attachment'] = await MultipartFile.fromFile(
+        attachmentPath!,
+        filename: fileName,
+      );
+    }
+    return FormData.fromMap(map);
+  }
 }

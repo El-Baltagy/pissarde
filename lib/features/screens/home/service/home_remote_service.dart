@@ -122,7 +122,7 @@ class HomeRemoteService implements BaseHomeService {
 
   @override
   Future<void> checkInServ(
-    RequestCallbackObserver<ChechInRes, CheckInReqParam> requestInfo,
+    RequestCallbackObserver<ChechInRes, CheckInOutReqParam> requestInfo,
   ) {
      return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.checkInApi(
@@ -134,7 +134,7 @@ class HomeRemoteService implements BaseHomeService {
 
   @override
   Future<void> checkOutServ(
-    RequestCallbackObserver<ChechInRes, CheckOutReqParam> requestInfo,
+    RequestCallbackObserver<ChechInRes, CheckInOutReqParam> requestInfo,
   ) {
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.checkOutApi(

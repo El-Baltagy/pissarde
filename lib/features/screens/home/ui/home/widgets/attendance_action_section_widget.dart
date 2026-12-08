@@ -249,7 +249,9 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
     setState(() => _isLocating = true);
 
     try {
-      // 1. Gate: permission + GPS must be ready before anything else
+      /// 1. Gate: permission + GPS must be ready before anything else
+
+
       final bool ready = await _ensureLocationReady();
       if (!mounted || !ready) return;
 
@@ -285,13 +287,11 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
       final cubit = context.read<HomeCubit>();
       if (isCheckedIn) {
         await cubit.checkOutFunc(
-          Reload(),
-          parameter: CheckOutReqParam(qr_token: qrToken, latitude: latitude, longitude: longitude),
+          parameter: CheckInOutReqParam(qr_token: qrToken, latitude: latitude, longitude: longitude),
         );
       } else {
         await cubit.checkInFunc(
-          Reload(),
-          parameter: CheckInReqParam(qr_token: qrToken, latitude: latitude, longitude: longitude),
+          parameter: CheckInOutReqParam(qr_token: qrToken, latitude: latitude, longitude: longitude),
         );
       }
     } finally {

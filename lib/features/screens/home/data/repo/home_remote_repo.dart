@@ -113,7 +113,7 @@ class HomeRemoteRepo implements BaseHomeRepo {
 
   @override
   Future<Either<Failure, ChechInRes>> checkInApi(
-    CheckInReqParam? parameter, {
+    CheckInOutReqParam? parameter, {
     CancelToken? cancelToken,
   }) async {
     return handleResponse(
@@ -129,7 +129,7 @@ class HomeRemoteRepo implements BaseHomeRepo {
 
   @override
   Future<Either<Failure, ChechInRes>> checkOutApi(
-    CheckOutReqParam? parameter, {
+      CheckInOutReqParam? parameter, {
     CancelToken? cancelToken,
   }) async {
     return handleResponse(

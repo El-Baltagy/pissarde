@@ -47,12 +47,12 @@ abstract class BaseHomeService extends BaseService {
 
   /// Abstract contract — implemented by [HomeRemoteService].
   Future<void> checkInServ(
-    RequestCallbackObserver<ChechInRes, CheckInReqParam> requestInfo,
+    RequestCallbackObserver<ChechInRes, CheckInOutReqParam> requestInfo,
   );
 
   /// Abstract contract — implemented by [HomeRemoteService].
   Future<void> checkOutServ(
-    RequestCallbackObserver<ChechInRes, CheckOutReqParam> requestInfo,
+    RequestCallbackObserver<ChechInRes, CheckInOutReqParam> requestInfo,
   );
 
   /// Abstract contract — implemented by [HomeRemoteService].

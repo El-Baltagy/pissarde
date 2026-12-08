@@ -75,6 +75,7 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(AppPadding.p16),
                     child: Column(
+                      spacing: AppSizes.s20,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         TitleWithInputField(
@@ -87,18 +88,8 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                             controller: controllerName,
                           ),
                         ),
-                
-                        // AppSizes.s20.verticalSpace,
-                        // StartEndTimesWidget(
-                        //   controllerS: controllerStartTime,
-                        //   controllerE: controllerEndTime,
-                        //   fieldS: fieldStartTime,
-                        //   fieldE: fieldEndTime,
-                        //   titleS: 'start_time'.tr(),
-                        //   titleE: 'end_time'.tr(),
-                        // ),
-                        AppSizes.s20.verticalSpace,
-                        Row(
+
+                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           spacing: AppSizes.s10,
                           children: [
@@ -136,8 +127,7 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                             ),
                           ],
                         ),
-                        AppSizes.s20.verticalSpace,
-                        Row(
+                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           spacing: AppSizes.s10,
                           children: [
@@ -177,8 +167,7 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                             ),
                           ],
                         ),
-                        AppSizes.s20.verticalSpace,
-                        Row(
+                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
@@ -214,74 +203,13 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                             ),
                           ],
                         ),
-                        AppSizes.s10.verticalSpace,
-                        WorkingDaysSelector(
+                         WorkingDaysSelector(
                           weeklyScheduleNotifier: weeklyScheduleNotifier,
                           defaultStartTime: () => '08:00',
                           defaultEndTime: () => '16:00',
                         ),
-                        AppSizes.s20.verticalSpace,
                         Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppPadding.p12,
-                            vertical: AppPadding.p8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.cardBackground,
-                            borderRadius: BorderRadius.circular(AppSizes.r10),
-                            border: Border.all(color: AppColors.cardBorder),
-                          ),
-                          child: Column(
-                            children: [
-                              ValueListenableBuilder<bool>(
-                                valueListenable: isOvernightNotifier,
-                                builder: (context, isOvernight, _) {
-                                  return SwitchListTile.adaptive(
-                                    contentPadding: EdgeInsets.zero,
-                                    title: Text(
-                                      'overnight_shift'.tr(),
-                                      style: AppTextStyles.font14Regular,
-                                    ),
-                                    value: isOvernight,
-                                    activeTrackColor: context.theme.primaryColor,
-                                     thumbColor: WidgetStateProperty.resolveWith((states) {
-                                      if (states.contains(WidgetState.selected)) {
-                                        return  context.theme.scaffoldBackgroundColor;
-                                      }
-                                      return context.theme.primaryColor  ;
-                                    }),
-                                     onChanged: (val) =>
-                                        isOvernightNotifier.value = val,
-                                  );
-                                },
-                              ),
-                              const Divider(color: AppColors.cardBorder),
-                              ValueListenableBuilder<bool>(
-                                valueListenable: isActiveNotifier,
-                                builder: (context, isActive, _) {
-                                  return SwitchListTile.adaptive(
-                                    contentPadding: EdgeInsets.zero,
-                                    title: Text(
-                                      'active'.tr(),
-                                      style: AppTextStyles.font14Regular,
-                                    ),
-                                    value: isActive,
-                                    thumbColor: WidgetStateProperty.resolveWith((states) {
-                                      if (states.contains(WidgetState.selected)) {
-                                        return  context.theme.scaffoldBackgroundColor;
-                                      }
-                                      return context.theme.primaryColor  ;
-                                    }),
-                                    onChanged: (val) =>
-                                        isActiveNotifier.value = val,
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                        AppSizes.s32.verticalSpace,
-                        SizedBox(
+                          margin: .only(top:AppSizes.s12 ),
                           width: double.infinity,
                           height: AppSizes.s48,
                           child: BlocBuilder<ShiftsCubit, ShiftsState>(
@@ -317,7 +245,7 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                             },
                           ),
                         ),
-                        AppSizes.s20.verticalSpace,
+                       SizedBox.shrink()
                       ],
                     ),
                   ),
@@ -329,4 +257,5 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
       ),
     );
   }
+
 }

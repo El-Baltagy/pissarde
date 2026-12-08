@@ -165,11 +165,10 @@ class HomeCubit extends BaseCubit<HomeState> {
     return super.close();
   }
 
-  Future<void> checkInFunc(BaseRequestBackType baseRequestBackType,{CheckInReqParam? parameter}) async {
+  Future<void> checkInFunc( {CheckInOutReqParam? parameter}) async {
     await CancelManager.runCancelableFun(checkInKeyCode, (token) async {
       await _service.checkInServ(
-        RequestCallbackObserver<ChechInRes, CheckInReqParam>(
-          baseRequestBackType: baseRequestBackType ,
+        RequestCallbackObserver<ChechInRes, CheckInOutReqParam>(
           parameter: parameter,
           cancelToken: token,
           onLoadCallback: () => safeEmit(_current.copyWith(checkInState: Loading())),
@@ -182,11 +181,10 @@ class HomeCubit extends BaseCubit<HomeState> {
     });
   }
 
-  Future<void> checkOutFunc(BaseRequestBackType baseRequestBackType,{CheckOutReqParam? parameter}) async {
+  Future<void> checkOutFunc( {CheckInOutReqParam? parameter}) async {
     await CancelManager.runCancelableFun(checkOutKeyCode, (token) async {
       await _service.checkOutServ(
-        RequestCallbackObserver<ChechInRes, CheckOutReqParam>(
-          baseRequestBackType: baseRequestBackType ,
+        RequestCallbackObserver<ChechInRes, CheckInOutReqParam>(
           parameter: parameter,
           cancelToken: token,
           onLoadCallback: () => safeEmit(_current.copyWith(checkOutState: Loading())),

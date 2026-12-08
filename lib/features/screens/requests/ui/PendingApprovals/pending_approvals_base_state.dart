@@ -9,7 +9,7 @@ abstract class PendingApprovalsPageBaseState extends State<PendingApprovalsPage>
     requestsCubit = widget.args.requestsCubit??RequestsCubit.get(context: context);
     super.initState();
     requestsCubit.resetReviewLeaveRequest();
-    requestsCubit.getPendingApprovalLeavesFunc(Init());
+    requestsCubit.getPendingApprovalLeavesFunc(Reload());
   }
 
   @override

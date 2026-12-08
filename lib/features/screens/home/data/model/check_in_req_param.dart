@@ -1,11 +1,11 @@
-class CheckInReqParam {
+class CheckInOutReqParam {
   final String qr_token;
   final String latitude;
   final String longitude;
    final String target_user_id;
   final String duty_reason;
 
-  const CheckInReqParam({
+  const CheckInOutReqParam({
     this.qr_token = '',
     this.latitude = '0.0',
     this.longitude = '0.0',

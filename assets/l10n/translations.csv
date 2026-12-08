@@ -286,7 +286,7 @@ list_attendance_corrections,Attendance correction requests,طلبات تصحيح
 create_attendance_correction,Create attendance correction request,إنشاء طلب تصحيح الحضور والانصراف,Mesai kaydı düzeltme talebi oluştur
 check_qr_branch_validation,Verify branch QR code,التحقق من صلاحية رمز QR الخاص بالفرع,Şube QR kodunu doğrula
 check_in_instead_of_another_employee,Check in on behalf of another employee,تسجيل الحضور نيابةً عن موظف آخر,Başka bir çalışan adına mesai girişi kaydet
-date,Date,تاريخ,Tarih
+date,Date,التاريخ,Tarih
 open,Open,مفتوح,Açık
 closed,Closed,مغلق,Kapalı
 check_in_status,Check-in status,حالة الحضور,Mesai giriş durumu
@@ -303,8 +303,8 @@ branch_id,Branch ID,معرّف الفرع,Şube kimliği
 branch_token,Branch token,رمز الفرع,Şube belirteci
 valid,Valid,صالح,Geçerli
 invalid,Invalid,غير صالح,Geçersiz
-correction_date,Correction date,تاريخ التصحيح,Düzeltme tarihi
-correction_date_required,Correction date is required.,تاريخ التصحيح مطلوب,Düzeltme tarihi zorunludur.
+correction_date,Correction time,وقت التصحيح,Düzeltme zamanı
+correction_date_required,Correction time is required.,وقت التصحيح مطلوب,Düzeltme zamanı zorunludur.
 requested_check_in_required,Requested check-in time is required.,وقت الحضور المطلوب إلزامي,Talep edilen mesai giriş saati zorunludur.
 requested_check_out_required,Requested check-out time is required.,وقت الانصراف المطلوب إلزامي,Talep edilen mesai çıkış saati zorunludur.
 attendance_correction_sent_successfully,Attendance correction request submitted successfully.,تم إرسال طلب تصحيح الحضور والانصراف بنجاح,Mesai kaydı düzeltme talebi başarıyla gönderildi.
@@ -319,8 +319,8 @@ check_out_time_must_be_after_check_in_time,Check-out time must be after check-in
 scan_branch_qr_code_to_verify_validity,Scan the branch QR code to verify its validity.,مسح رمز QR الخاص بالفرع للتحقق من صحته,Geçerliliğini doğrulamak için şubenin QR kodunu tarayın.
 scan_qr_code,Scan QR code,مسح رمز QR,QR kodunu tara
 verify,Verify,تحقق,Doğrulamak
-check_out_date,Check-out date,تاريخ الانصراف,Mesai çıkış tarihi
-check_in_date,Check-in date,تاريخ الحضور,Mesai giriş tarihi
+check_out_date,Check-out time,وقت الانصراف,Mesai çıkış saati
+check_in_date,Check-in time,وقت الحضور,Mesai giriş saati
 rotate_branch_qr,Regenerate branch QR code,تجديد رمز QR الخاص بالفرع,Şube QR kodunu yenile
 select_a_branch_to_rotate_its_qr_code,Select a branch to regenerate its QR code.,حدد الفرع الذي تريد تجديد رمز QR الخاص به,QR kodunu yenilemek istediğiniz şubeyi seçin.
 rotate_qr,Regenerate QR code,تجديد رمز QR,QR kodunu yenile
@@ -393,3 +393,7 @@ leave_hours_required,leave hours required,ساعات الإجازة المطلو
 unit_days,unit days,أيام الإجازة,birim günler
 
 enter_number_between_1_and_7_hours,enter number between 1 and 7 hours,أدخل الرقم بين 1 و 7 ساعات,1 ila 7 saat arasındaki sayıyı girin
+notification_id,notification id,معرف الإخطار,bildirim kimliği
+take_action,take action,اتخاذ إجراء,harekete geçmek
+phone_hint,05xxxxxxxxx,05xxxxxxxxx,05xxxxxxxxx
+max_allowed_is_11_characters,max allowed is 11 characters,الحد الأقصى المسموح به هو 11 حرفًا,izin verilen maksimum 11 karakterdir

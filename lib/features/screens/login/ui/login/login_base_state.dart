@@ -7,6 +7,8 @@ abstract class LoginPageBaseState extends State<LoginPage> {
   final TextEditingController passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final ValueNotifier<int> selectedTabNotifier = ValueNotifier<int>(1);
+  late ValueNotifier<String > phoneControllerNotifier  ;
+
   (GlobalKey<FormFieldState<dynamic>>, FocusNode?) field1 = (
     GlobalKey<FormFieldState<dynamic>>(),
       .new()
@@ -27,8 +29,13 @@ abstract class LoginPageBaseState extends State<LoginPage> {
       emailController.text = 'admin@pissarde.com';
       passwordController.text = '123456mh@';
     }
+    phoneControllerNotifier =.new( phoneController.text);
+    phoneController.addListener(_phListener );
   }
-
+_phListener(){
+  phoneControllerNotifier.value=phoneController.text;
+  print(phoneControllerNotifier.value);
+}
   @override
   void dispose() {
     emailController.dispose();
@@ -38,6 +45,7 @@ abstract class LoginPageBaseState extends State<LoginPage> {
     field1.$2?.dispose();
     field2.$2?.dispose();
     field3.$2?.dispose();
+    phoneController.removeListener(_phListener );
     super.dispose();
   }
 

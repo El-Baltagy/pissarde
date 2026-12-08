@@ -47,7 +47,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       data.validator
           : null
       ,inputFormatters: data.inputFormatters,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
+      autovalidateMode:  .onUserInteraction,
       onTap: data.onTap,
       maxLines:data.maxLines ,
       decoration: InputDecoration(

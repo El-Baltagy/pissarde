@@ -1,1 +1,1 @@
-enter_number_between_1_and_7_hours
+max_allowed_is_11_characters

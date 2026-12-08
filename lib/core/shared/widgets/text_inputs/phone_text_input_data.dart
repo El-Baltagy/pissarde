@@ -8,19 +8,24 @@ class PhoneInputData extends BaseTextInputData {
     super.controller,
     super.isLabel,
     IconData? icon,
+    String? hint,
     super.field
   }) : super(
     icon: Icons.phone,
      keyboardType:  .phone,
-     labelText: 'phone'.tr(),
+     labelText: hint??'phone_hint'.tr(),
     inputFormatters: [
       FilteringTextInputFormatter.digitsOnly,
+ LengthLimitingTextInputFormatter(11)
     ],
+
     validator: (value) {
       if (value?.isEmpty == true) {
         return "can't_be_empty".tr();
       }
-
+      if ((value?.length??0)> 11) {
+        return "max_allowed_is_11_characters".tr();
+      }
       return null;
     },
   );

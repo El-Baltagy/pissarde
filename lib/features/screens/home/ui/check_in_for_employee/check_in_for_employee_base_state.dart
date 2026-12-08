@@ -208,8 +208,7 @@ abstract class CheckInForEmployeePageBaseState
 
       // 4. Submit
       await homeCubit.checkInFunc(
-        Reload(),
-        parameter: CheckInReqParam(
+        parameter: CheckInOutReqParam(
           qr_token: scannedToken.trim(),
           latitude: pos.latitude.toString(),
           longitude: pos.longitude.toString(),

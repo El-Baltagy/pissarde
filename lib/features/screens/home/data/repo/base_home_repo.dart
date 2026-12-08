@@ -40,13 +40,13 @@ abstract class BaseHomeRepo extends BaseRepo {
 
   /// Abstract contract — implemented by [HomeRemoteRepo].
   Future<Either<Failure, ChechInRes>> checkInApi(
-    CheckInReqParam? parameter, {
+    CheckInOutReqParam? parameter, {
     CancelToken? cancelToken,
   });
 
   /// Abstract contract — implemented by [HomeRemoteRepo].
   Future<Either<Failure, ChechInRes>> checkOutApi(
-    CheckOutReqParam? parameter, {
+      CheckInOutReqParam? parameter, {
     CancelToken? cancelToken,
   });
 

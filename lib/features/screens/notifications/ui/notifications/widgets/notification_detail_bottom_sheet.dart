@@ -1,9 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:newf/core/extension/context.dart';
+import 'package:newf/core/storage/storage_helper.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/notifications/data/model/get_notifications_res/get_notifications_res.dart';
+
+import '../../../../../../core/app/route.dart';
+import '../../../../../../core/extension/double.dart';
+import '../../../../../../core/shared/widgets/ticker_text.dart';
 
 class NotificationDetailBottomSheet extends StatelessWidget {
   const NotificationDetailBottomSheet({
@@ -26,7 +32,7 @@ class NotificationDetailBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final meta = item.data.data is Map ? item.data.data as Map : null;
     final String? status = meta?['status']?.toString();
-    final dynamic leaveId = meta?['leave_id'];
+    // final dynamic leaveId = meta?['leave_id'];
 
     return Container(
       decoration: const BoxDecoration(
@@ -102,46 +108,49 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                 spacing: AppSizes.s8,
                 children: [
                   _buildInfoRow(
-                    label: 'created_at'.tr().isNotEmpty ? 'created_at'.tr() : 'التاريخ',
+                    context,
+                    label: 'date'.tr() ,
                     value: _formatFullDate(item.created_at),
                     icon: Icons.calendar_today_rounded,
                   ),
                   if (status != null && status.isNotEmpty)
                     _buildInfoRow(
-                      label: 'status'.tr().isNotEmpty ? 'status'.tr() : 'الحالة',
+                      context,
+                      label: 'status'.tr() ,
                       value: status,
                       icon: Icons.info_outline_rounded,
                     ),
-                  if (leaveId != null)
-                    _buildInfoRow(
-                      label: 'رقم الإجازة',
-                      value: '#$leaveId',
-                      icon: Icons.confirmation_number_outlined,
-                    ),
+                  // if (leaveId != null)
+                  //   _buildInfoRow(
+                  //     context,
+                  //     label: 'رقم الإجازة',
+                  //     value: '#$leaveId',
+                  //     icon: Icons.confirmation_number_outlined,
+                  //   ),
                   _buildInfoRow(
-                    label: 'معرّف الإشعار',
+                    context,
+                    label: 'notification_id'.tr(),
                     value: item.id,
                     icon: Icons.tag_rounded,
                   ),
                 ],
               ),
             ),
-            ElevatedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.headerBackground,
-                foregroundColor: AppColors.roleSwitchSelectedBg,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSizes.r12),
+            Row(
+              spacing:AppPadding.p10 ,
+              children: [
+
+                Expanded(
+                  child: buildClosedButton(() => Navigator.of(context).pop(),'close'.tr()),
                 ),
-                padding: const EdgeInsets.symmetric(vertical: AppPadding.p12),
-              ),
-              child: Text(
-                'close'.tr().isNotEmpty ? 'close'.tr() : 'إغلاق',
-                style: AppTextStyles.font14Bold.copyWith(
-                  color: AppColors.roleSwitchSelectedBg,
+                if(StorageHelper.isAdminOrHr)
+                Expanded(
+                  child: buildClosedButton((){
+                    Navigator.of(context).pop();
+                    context.push(PendingApprovalsRoute(args: PendingApprovalsRouteArgs()) );
+                  },'take_action'.tr(),true),
                 ),
-              ),
+              ],
             ),
           ],
         ),
@@ -149,7 +158,32 @@ class NotificationDetailBottomSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow({
+  ElevatedButton buildClosedButton(void Function()? onPressed,String txt,[bool reverse=false]  ) {
+    return ElevatedButton(
+                  onPressed:onPressed  ,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:reverse ? AppColors.roleSwitchSelectedBg : AppColors.headerBackground,
+                    foregroundColor: !reverse ? AppColors.roleSwitchSelectedBg : AppColors.headerBackground  ,
+
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppSizes.r12),
+                      side: .new(
+                        color: AppColors.headerBackground
+                      )
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: AppPadding.p12),
+                  ),
+                  child: Text(
+                    txt ,
+                    style: AppTextStyles.font14Bold.copyWith(
+                      color: !reverse ? AppColors.roleSwitchSelectedBg : AppColors.headerBackground
+
+                    ),
+                  ),
+                );
+  }
+
+  Widget _buildInfoRow(BuildContext cont,{
     required String label,
     required String value,
     required IconData icon,
@@ -169,11 +203,16 @@ class NotificationDetailBottomSheet extends StatelessWidget {
             ),
           ],
         ),
-        Text(
-          value,
-          style: AppTextStyles.font12Medium.copyWith(
-            color: AppColors.lightTextPrimary,
-            fontWeight: FontWeight.bold,
+        Container(
+          constraints:   BoxConstraints(maxWidth: cont.width*0.5),
+          child: TickerText(
+            child: Text(
+              value,
+              style: AppTextStyles.font12Medium.copyWith(
+                color: AppColors.lightTextPrimary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ),
       ],

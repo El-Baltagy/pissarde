@@ -13,6 +13,7 @@ class PasswordInputData extends BaseTextInputData {
          icon: Icons.lock,
          isObscureText: true,
          labelText: labelText ?? 'password'.tr(),
+
          validator: (String? val) {
            if (val?.isEmpty == true) {
              return "can't_be_empty".tr();

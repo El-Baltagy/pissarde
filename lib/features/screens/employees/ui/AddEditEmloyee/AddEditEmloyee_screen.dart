@@ -120,12 +120,11 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                             controller: controllerEmail,
                           ),
                         ),
-                        if (!_isEditMode)
+                        // if (!_isEditMode)
                           TitleWithInputField(
                              'password'.tr(),
                             PasswordInputData(
-                              isLabel: false,
-                              field: listFileds[2],
+                              field: !_isEditMode?listFileds[2]:null,
                               labelText: 'password'.tr(),
                               controller: controllerPassword,
                             ),

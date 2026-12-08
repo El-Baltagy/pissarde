@@ -26,7 +26,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
       ),
   });
   final ValueNotifier<bool> isOvernightNotifier = .new(false);
-  final ValueNotifier<bool> isActiveNotifier = .new(true);
+  // final ValueNotifier<bool> isActiveNotifier = .new(true);
   late final ValueNotifier<bool> isLoadingNotifier;
 
   bool _isSuccessHandled = false;
@@ -60,7 +60,6 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
           (shift.checkin_window_end_minutes ?? 30).toString();
       isOvernightNotifier.value = firstSchedule != null &&
           firstSchedule.end_time!.compareTo(firstSchedule.start_time!) < 0;
-      isActiveNotifier.value = shift.is_active ?? true;
       if (activeSchedule.isNotEmpty) {
         weeklyScheduleNotifier.value = {
           for (final item in activeSchedule)
@@ -94,7 +93,6 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
 
     weeklyScheduleNotifier.dispose();
     isOvernightNotifier.dispose();
-    isActiveNotifier.dispose();
     isLoadingNotifier.dispose();
 
     super.dispose();
@@ -141,7 +139,6 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
             ? '60'
             : controllerBreakDuration.text.trim(),
         weekly_schedule: weeklyScheduleMap,
-        is_active: isActiveNotifier.value ? '1' : '0',
       );
 
       await shiftsCubit.addEditShiftFunc(Init(), parameter: param);

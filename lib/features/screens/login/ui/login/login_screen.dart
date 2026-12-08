@@ -109,14 +109,20 @@ class _LoginPageState extends LoginPageBaseState {
                               ),
                             );
                           }
-                          return TextInputWidget(
-                            data: PhoneInputData(
-                              controller: phoneController,
-                              field: field3,
-                            ),
-                          );
+                          //phoneControllerNotifier
+                          return ValueListenableBuilder(valueListenable: phoneControllerNotifier, builder: (context, phoneControllerValue, child) {
+                            return TextInputWidget(
+                              data: PhoneInputData(
+                                 hint:phoneControllerValue .trim().isEmpty ? null : 'phone'.tr(),
+                                isLabel: phoneControllerValue .trim().isNotEmpty ,
+                                controller: phoneController,
+                                field: field3,
+                              ),
+                            );
+                          },);
                         },
                       ),
+
                       TextInputWidget(
                         data: PasswordInputData(
                           controller: passwordController,

@@ -34,7 +34,6 @@ abstract class LoginPageBaseState extends State<LoginPage> {
   }
 _phListener(){
   phoneControllerNotifier.value=phoneController.text;
-  print(phoneControllerNotifier.value);
 }
   @override
   void dispose() {

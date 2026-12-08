@@ -26,8 +26,15 @@ abstract class LoginPageBaseState extends State<LoginPage> {
     super.initState();
     argData = LoginCubit.get(context: context);
     if (kDebugMode) {
-      emailController.text = 'admin@pissarde.com';
-      passwordController.text = '123456mh@';
+      final mock = MockDataManager.instance;
+      emailController.text = mock.getEnvOr(
+        'EMAIL_TEST',
+        fallback: '',
+      );
+      passwordController.text = mock.getEnvOr(
+        'PASSWORD_TEST',
+        fallback: '',
+      );
     }
     phoneControllerNotifier =.new( phoneController.text);
     phoneController.addListener(_phListener );

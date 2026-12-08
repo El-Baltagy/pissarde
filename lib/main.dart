@@ -10,6 +10,7 @@ import 'package:newf/core/localization/localization.dart';
 import 'package:newf/core/notification_helper/fcm_handler.dart';
 import 'package:newf/core/storage/hive_storage.dart';
 import 'package:newf/core/theming/theme_cubit.dart';
+import 'core/mock/mock_data_manager.dart';
 import 'firebase_options.dart';
 import 'core/app/app.dart';
 
@@ -24,6 +25,7 @@ Future<void> main() async {
   await HiveStorage().init();
   await EasyLocalization.ensureInitialized();
   await CodegenLoader.init();
+  await MockDataManager.instance.load(path: 'assets/mock_data');
   AppLocator().init();
 
   runApp(

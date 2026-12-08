@@ -10,6 +10,7 @@ import 'package:newf/core/constants/app_assets.dart';
 import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/extension/context.dart';
 import 'package:newf/core/extension/form_auto_scroll.dart';
+import 'package:newf/core/mock/mock_data_manager.dart';
 import 'package:newf/core/shared/widgets/entrance_fader.dart';
 import 'package:newf/core/shared/widgets/loading_widget_app.dart';
 import 'package:newf/core/shared/widgets/text_inputs/email_text_input_data.dart';

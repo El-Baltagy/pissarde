@@ -114,3 +114,4 @@ flutter:
     - assets/l10n/
     - assets/images/
     - assets/images/on_boaring/
+    - assets/mock_data/

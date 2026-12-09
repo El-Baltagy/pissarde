@@ -390,5 +390,6 @@
   "pick_file": "اختيار ملف",
   "attachment_required": "يرجى إرفاق ملف لهذا النوع من الإجازة",
   "required": "مطلوب",
-  "optional": "اختياري"
+  "optional": "اختياري",
+  "completed": "مكتملة"
 }

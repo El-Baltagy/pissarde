@@ -54,78 +54,160 @@ class _AttendanceCorrectionsPageState
         appBar: CustomAppBar(title: 'list_attendance_corrections'.tr()),
         body: Semantics(
           label: 'Attendance corrections',
-          child: BlocSelector<HomeCubit, HomeState, BaseEmit?>(
-            selector: (state) => state is HomeLoaded
-                ? state.attendanceCorrectionsState
-                : null,
-            builder: (context, emit) {
-              ListAttendanceCorrectionsRes? data;
-              if (emit is Success<ListAttendanceCorrectionsRes>) {
-                data = emit.data;
-              } else if (emit is Loading<ListAttendanceCorrectionsRes>) {
-                data = emit.item;
-              }
-              final pagination = data?.pagination;
-              final items = data?.data ?? [];
-              final isInitialLoading = data == null;
-
-              return SmartRefresher(
-                controller: refreshController,
-                onRefresh: () async => await _loadData(Reload()).whenComplete(() {
-                  refreshController.loadComplete();
-                  refreshController.refreshCompleted();
-                }),
-                onLoading: () async {
-                  if (pagination == null) {
-                    refreshController.loadComplete();
-                    return;
-                  }
-                  await homeCubit.getAttendanceCorrectionsFunc(
-                    pagination.toGetPaginationInfo(data),
-                    parameter: AttendanceCorrectionsParam(
-                        page: pagination.current_page),
-                  );
-                  refreshController.loadComplete();
-                },
-                enablePullUp: (pagination != null &&
-                    pagination.current_page < pagination.last_page),
-                footer: CustomFooter(
-                  height: 50,
-                  builder: (BuildContext context, LoadStatus? mode) {
-                    if (mode == LoadStatus.loading) {
-                      return const Center(child: CircularProgressIndicator());
+          child: Column(
+            children: [
+              _CorrectionFilterBar(
+                selectedType: selectedType,
+                onTypeChanged: onTypeChanged,
+              ),
+              Expanded(
+                child: BlocSelector<HomeCubit, HomeState, BaseEmit?>(
+                  selector: (state) => state is HomeLoaded
+                      ? state.attendanceCorrectionsState
+                      : null,
+                  builder: (context, emit) {
+                    ListAttendanceCorrectionsRes? data;
+                    if (emit is Success<ListAttendanceCorrectionsRes>) {
+                      data = emit.data;
+                    } else if (emit is Loading<ListAttendanceCorrectionsRes>) {
+                      data = emit.item;
                     }
-                    return const SizedBox.shrink();
+                    final pagination = data?.pagination;
+                    final items = data?.data ?? [];
+                    final isInitialLoading = data == null;
+
+                    return SmartRefresher(
+                      controller: refreshController,
+                      onRefresh: () async =>
+                          await _loadData( ).whenComplete(() {
+                        refreshController.loadComplete();
+                        refreshController.refreshCompleted();
+                      }),
+                      onLoading: () async {
+                        if (pagination == null) {
+                          refreshController.loadComplete();
+                          return;
+                        }
+                        await homeCubit.getAttendanceCorrectionsFunc(
+                          pagination.toGetPaginationInfo(data),
+                          parameter: AttendanceCorrectionsParam(
+                            page: pagination.current_page,
+                            type: selectedType,
+                          ),
+                        );
+                        refreshController.loadComplete();
+                      },
+                      enablePullUp: (pagination != null &&
+                          pagination.current_page < pagination.last_page),
+                      footer: CustomFooter(
+                        height: 50,
+                        builder: (BuildContext context, LoadStatus? mode) {
+                          if (mode == LoadStatus.loading) {
+                            return const Center(
+                                child: CircularProgressIndicator());
+                          }
+                          return const SizedBox.shrink();
+                        },
+                      ),
+                      child: isInitialLoading
+                          ? const Center(child: CircularProgressIndicator())
+                          : (emit is ErrorState)
+                              ? Center(
+                                  child: Text(
+                                    (emit).failure.message,
+                                    style: AppTextStyles.font14Regular.copyWith(
+                                        color: AppColors.primaryActionRed),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                )
+                              : (items.isEmpty)
+                                  ? Center(
+                                      child: Text(
+                                          'no_attendance_corrections'.tr(),
+                                          style: AppTextStyles.font14Regular),
+                                    )
+                                  : ListView.separated(
+                                      padding: const EdgeInsets.all(
+                                          AppPadding.p16),
+                                      itemCount: items.length,
+                                      separatorBuilder: (_, __) =>
+                                          const SizedBox(height: AppSizes.s12),
+                                      itemBuilder: (_, i) =>
+                                          _CorrectionCard(item: items[i]),
+                                    ),
+                    );
                   },
                 ),
-                child: isInitialLoading
-                    ? const Center(child: CircularProgressIndicator())
-                    : (emit is ErrorState)
-                        ? Center(
-                            child: Text(
-                              (emit).failure.message,
-                              style: AppTextStyles.font14Regular.copyWith(
-                                  color: AppColors.primaryActionRed),
-                              textAlign: TextAlign.center,
-                            ),
-                          )
-                        : (items.isEmpty)
-                            ? Center(
-                                child: Text('no_attendance_corrections'.tr(),
-                                    style: AppTextStyles.font14Regular),
-                              )
-                            : ListView.separated(
-                                padding:
-                                    const EdgeInsets.all(AppPadding.p16),
-                                itemCount: items.length,
-                                separatorBuilder: (_, __) =>
-                                    const SizedBox(height: AppSizes.s12),
-                                itemBuilder: (_, i) =>
-                                    _CorrectionCard(item: items[i]),
-                              ),
-              );
-            },
+              ),
+            ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CorrectionFilterBar extends StatelessWidget {
+  const _CorrectionFilterBar({
+    required this.selectedType,
+    required this.onTypeChanged,
+  });
+
+  final String selectedType;
+  final ValueChanged<String> onTypeChanged;
+
+  static const List<({String key, String labelKey})> _filters = [
+    (key: 'pending', labelKey: 'pending'),
+    (key: 'completed', labelKey: 'completed'),
+    (key: 'rejected', labelKey: 'rejected'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppPadding.p16,
+        AppPadding.p12,
+        AppPadding.p16,
+        AppPadding.p4,
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(AppPadding.p4),
+        decoration: BoxDecoration(
+          color: AppColors.cardBackground,
+          borderRadius: BorderRadius.circular(AppSizes.r10),
+          border: Border.all(color: AppColors.cardBorder),
+        ),
+        child: Row(
+          children: _filters.map((filter) {
+            final isSelected = selectedType == filter.key;
+            return Expanded(
+              child: GestureDetector(
+                onTap: () => onTypeChanged(filter.key),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(vertical: AppPadding.p10),
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? AppColors.headerBackground
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(AppSizes.r8),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    filter.labelKey.tr(),
+                    style: AppTextStyles.font12Medium.copyWith(
+                      color: isSelected
+                          ? AppColors.roleSwitchSelectedBg
+                          : AppColors.lightTextSecondary,
+                      fontWeight:
+                          isSelected ? FontWeight.w600 : FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }).toList(),
         ),
       ),
     );

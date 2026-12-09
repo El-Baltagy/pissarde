@@ -390,5 +390,6 @@
   "pick_file": "Pick file",
   "attachment_required": "Please attach a file for this leave type",
   "required": "Required",
-  "optional": "Optional"
+  "optional": "Optional",
+  "completed": "Completed"
 }

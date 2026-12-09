@@ -390,5 +390,6 @@
   "pick_file": "Dosya seç",
   "attachment_required": "Lütfen bu izin türü için bir dosya ekleyin",
   "required": "Zorunlu",
-  "optional": "İsteğe bağlı"
+  "optional": "İsteğe bağlı",
+  "completed": "Tamamlandı"
 }

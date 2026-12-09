@@ -114,7 +114,7 @@ abstract class CreateAttendanceCorrectionPageBaseState
       requested_check_out_at: '$date ${controllerCheckOut.text.trim()}',
       reason: controllerReason.text.trim(),
     );
-    await cubit.createAttendanceCorrectionFunc(Init(), parameter: param);
+    await cubit.createAttendanceCorrectionFunc(  parameter: param);
   }
 
   /// Handles submission feedback and pops on success.

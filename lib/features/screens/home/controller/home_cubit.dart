@@ -125,10 +125,9 @@ class HomeCubit extends BaseCubit<HomeState> {
     );
   }
 
-  Future<void> createAttendanceCorrectionFunc(BaseRequestBackType baseRequestBackType, {CreateAttendanceCorrectionReqParam? parameter}) async {
+  Future<void> createAttendanceCorrectionFunc(  {CreateAttendanceCorrectionReqParam? parameter}) async {
     await _service.createAttendanceCorrectionServ(
       RequestCallbackObserver<AttendanceCorrectionRequestRes, CreateAttendanceCorrectionReqParam>(
-        baseRequestBackType: baseRequestBackType,
         parameter: parameter,
         onLoadCallback: () => safeEmit(_current.copyWith(createAttendanceCorrectionState: Loading())),
         onRightCallback: (data) => safeEmit(_current.copyWith(createAttendanceCorrectionState: Success(data))),

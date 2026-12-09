@@ -236,7 +236,7 @@ User _$UserFromJson(Map<String, dynamic> json) {
 mixin _$User {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  String get email => throw _privateConstructorUsedError;
+  String? get email => throw _privateConstructorUsedError;
   bool? get is_working => throw _privateConstructorUsedError;
   String get employee_code => throw _privateConstructorUsedError;
   String get phone => throw _privateConstructorUsedError;
@@ -261,7 +261,7 @@ abstract class $UserCopyWith<$Res> {
   $Res call(
       {int id,
       String name,
-      String email,
+      String? email,
       bool? is_working,
       String employee_code,
       String phone,
@@ -295,7 +295,7 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? email = null,
+    Object? email = freezed,
     Object? is_working = freezed,
     Object? employee_code = null,
     Object? phone = null,
@@ -316,10 +316,10 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      email: null == email
+      email: freezed == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       is_working: freezed == is_working
           ? _value.is_working
           : is_working // ignore: cast_nullable_to_non_nullable
@@ -422,7 +422,7 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
   $Res call(
       {int id,
       String name,
-      String email,
+      String? email,
       bool? is_working,
       String employee_code,
       String phone,
@@ -458,7 +458,7 @@ class __$$UserImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? email = null,
+    Object? email = freezed,
     Object? is_working = freezed,
     Object? employee_code = null,
     Object? phone = null,
@@ -479,10 +479,10 @@ class __$$UserImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      email: null == email
+      email: freezed == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       is_working: freezed == is_working
           ? _value.is_working
           : is_working // ignore: cast_nullable_to_non_nullable
@@ -555,7 +555,7 @@ class _$UserImpl extends _User {
   @override
   final String name;
   @override
-  final String email;
+  final String? email;
   @override
   final bool? is_working;
   @override
@@ -595,7 +595,7 @@ abstract class _User extends User {
   const factory _User(
       {required final int id,
       required final String name,
-      required final String email,
+      required final String? email,
       required final bool? is_working,
       required final String employee_code,
       required final String phone,
@@ -615,7 +615,7 @@ abstract class _User extends User {
   @override
   String get name;
   @override
-  String get email;
+  String? get email;
   @override
   bool? get is_working;
   @override

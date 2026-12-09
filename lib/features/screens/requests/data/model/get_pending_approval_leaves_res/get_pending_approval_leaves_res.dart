@@ -2,7 +2,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
-import '../../../../login/data/model/login_res/login_res.dart' hide User, Branch;
+import '../../../../login/data/model/login_res/login_res.dart' hide Branch;
 import '../get_leaves_types_res/get_leaves_types_res.dart';
 
 part 'get_pending_approval_leaves_res.freezed.dart';
@@ -82,103 +82,6 @@ class PendingApprovalLeavesItem with _$PendingApprovalLeavesItem, EquatableMixin
 
 }
 
-@freezed
-class User with _$User, EquatableMixin {
-  const User._();
-  @JsonSerializable(explicitToJson: true)
-  const factory User({
-    required int id,
-    required String employee_code,
-    required String name,
-    required String email,
-    required String phone,
-    required dynamic email_verified_at,
-    required String role,
-    required String employee_type,
-    required String work_type,
-    required int branch_id,
-    required dynamic supervisor_id,
-    required int shift_id,
-    required dynamic duty_authorized_branch_ids,
-    required bool is_active,
-    required dynamic avatar_url,
-    required String created_at,
-    required String updated_at,
-    required dynamic deleted_at,
-    required Branch? branch,
-    required Shift? shift,
-  }) = _User;
-
-  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
-
-  @override
-  List<Object?> get props => [
-    id,
-    employee_code,
-    name,
-    email,
-    phone,
-    email_verified_at,
-    role,
-    employee_type,
-    work_type,
-    branch_id,
-    supervisor_id,
-    shift_id,
-    duty_authorized_branch_ids,
-    is_active,
-    avatar_url,
-    created_at,
-    updated_at,
-    deleted_at,
-    branch,
-    shift,
-  ];
-
-}
-
-@freezed
-class Branch with _$Branch, EquatableMixin {
-  const Branch._();
-  @JsonSerializable(explicitToJson: true)
-  const factory Branch({
-    required int id,
-    required String name,
-    required String code,
-    required String? address,
-    required double latitude,
-    required double longitude,
-    required int geofence_radius_meters,
-    required String qr_secret,
-    required String qr_token,
-    required String qr_generated_at,
-    required bool is_active,
-    required dynamic deleted_at,
-    required String created_at,
-    required String updated_at,
-  }) = _Branch;
-
-  factory Branch.fromJson(Map<String, dynamic> json) => _$BranchFromJson(json);
-
-  @override
-  List<Object?> get props => [
-    id,
-    name,
-    code,
-    address,
-    latitude,
-    longitude,
-    geofence_radius_meters,
-    qr_secret,
-    qr_token,
-    qr_generated_at,
-    is_active,
-    deleted_at,
-    created_at,
-    updated_at,
-  ];
-
-}
 
 
 

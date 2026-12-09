@@ -27,7 +27,7 @@ Map<String, dynamic> _$$LoginResImplToJson(_$LoginResImpl instance) =>
 _$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
-      email: json['email'] as String,
+      email: json['email'] as String?,
       is_working: json['is_working'] as bool?,
       employee_code: json['employee_code'] as String,
       phone: json['phone'] as String,

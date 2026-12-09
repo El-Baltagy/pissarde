@@ -37,7 +37,7 @@ class User with _$User, EquatableMixin {
   const factory User({
     required int id,
     required String name,
-    required String email,
+    required String? email,
     required bool? is_working,
     required String employee_code,
     required String phone,

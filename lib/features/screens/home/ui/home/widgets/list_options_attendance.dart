@@ -10,84 +10,87 @@ class ListOptionsAttendance extends StatelessWidget {
 
   final HomeCubit homeCubit;
   final bool isGrid;
+
   @override
   Widget build(BuildContext context) {
     final List<({IconData icon, String title, VoidCallback onTap})> items = [
       (
-      icon: Icons.celebration_outlined,
-      title: 'official_holidays'.tr(),
-      onTap: () => context.router.push(OfficialHolidaysRoute(args: OfficialHolidaysRouteArgs( ))),
-      ),
-
-      if(!StorageHelper.isAdmin)
-      (
-      icon: Icons.today_outlined,
-      title: 'attendance_today'.tr(),
-      onTap: () => context.router.push(
-        AttendanceTodayRoute(args: AttendanceTodayRouteArgs (homeCubit)),
-      ),
-      ),
-
-      if(StorageHelper.isAdminOrHr)
-      ...[
-         (
-        icon: Icons.history_outlined,
-        title: 'attendance_history'.tr(),
+        icon: Icons.celebration_outlined,
+        title: 'official_holidays'.tr(),
         onTap: () => context.router.push(
-          AttendanceHistoryRoute(args: AttendanceHistoryRouteArgs (homeCubit)),
+          OfficialHolidaysRoute(args: OfficialHolidaysRouteArgs()),
         ),
-        ),
+      ),
+
+      if (!StorageHelper.isAdmin) ...[
         (
-        icon: Icons.fact_check_outlined,
-        title: 'list_attendance_corrections'.tr(),
-        onTap: () => context.router.push(
-          AttendanceCorrectionsRoute(
-            args: AttendanceCorrectionsRouteArgs (homeCubit),
+          icon: Icons.today_outlined,
+          title: 'attendance_today'.tr(),
+          onTap: () => context.router.push(
+            AttendanceTodayRoute(args: AttendanceTodayRouteArgs(homeCubit)),
           ),
         ),
-        ),
+
         (
-        icon: Icons.qr_code_2_outlined,
-        title: 'rotate_branch_qr'.tr(),
-        onTap: () => context.router.push(
-          RotateBranchQrRoute(
-            args: RotateBranchQrRouteArgs(homeCubit),
+          icon: Icons.edit_calendar_outlined,
+          title: 'btn_request_correction'.tr(),
+          onTap: () => context.router.push(
+            CreateAttendanceCorrectionRoute(
+              args: CreateAttendanceCorrectionRouteArgs(homeCubit),
+            ),
           ),
         ),
-        ),
-
       ],
-if(StorageHelper.isAdminOrHrOrSupervisor)
-      (
-      icon: Icons.qr_code_scanner_outlined,
-      title: 'check_qr_branch_validation'.tr(),
-      onTap: () => context.router.push(
-        QrBranchValidationRoute(
-          args: QrBranchValidationRouteArgs (homeCubit),
-        ),
-      ),
-      ),
-      if(!StorageHelper.isAdmin)
-      (
-        icon: Icons.edit_calendar_outlined,
-        title: 'btn_request_correction'.tr(),
-        onTap: () => context.router.push(
-          CreateAttendanceCorrectionRoute(
-            args: CreateAttendanceCorrectionRouteArgs (homeCubit),
-          ),
-        ),
-      ),
 
-      if(StorageHelper.isDutyEmployee)
-      (
-        icon: Icons.person_add_alt_1_outlined,
-        title: 'check_in_instead_of_another_employee'.tr(),
-        onTap: () => context.router.push(
-          CheckInForEmployeeRoute(
-            args: CheckInForEmployeeRouteArgs (homeCubit),
+
+      if (StorageHelper.isAdminOrHr) ...[
+        (
+          icon: Icons.history_outlined,
+          title: 'attendance_history'.tr(),
+          onTap: () => context.router.push(
+            AttendanceHistoryRoute(args: AttendanceHistoryRouteArgs(homeCubit)),
           ),
         ),
-      ),
+        (
+          icon: Icons.qr_code_2_outlined,
+          title: 'rotate_branch_qr'.tr(),
+          onTap: () => context.router.push(
+            RotateBranchQrRoute(args: RotateBranchQrRouteArgs(homeCubit)),
+          ),
+        ),
+      ],
+
+      if (StorageHelper.isAdminOrHrOrSupervisor) ...[
+        (
+          icon: Icons.fact_check_outlined,
+          title: 'list_attendance_corrections'.tr(),
+          onTap: () => context.router.push(
+            AttendanceCorrectionsRoute(
+              args: AttendanceCorrectionsRouteArgs(homeCubit),
+            ),
+          ),
+        ),
+        (
+          icon: Icons.qr_code_scanner_outlined,
+          title: 'check_qr_branch_validation'.tr(),
+          onTap: () => context.router.push(
+            QrBranchValidationRoute(
+              args: QrBranchValidationRouteArgs(homeCubit),
+            ),
+          ),
+        ),
+      ],
+
+      if (StorageHelper.isDutyEmployee)
+        (
+          icon: Icons.person_add_alt_1_outlined,
+          title: 'check_in_instead_of_another_employee'.tr(),
+          onTap: () => context.router.push(
+            CheckInForEmployeeRoute(
+              args: CheckInForEmployeeRouteArgs(homeCubit),
+            ),
+          ),
+        ),
     ];
 
     return Padding(
@@ -123,7 +126,7 @@ if(StorageHelper.isAdminOrHrOrSupervisor)
           onTap: item.onTap,
           borderRadius: BorderRadius.circular(AppSizes.r14),
           child: EntranceFader(
-            delay: Duration(milliseconds: 200*index),
+            delay: Duration(milliseconds: 200 * index),
             child: Container(
               padding: const EdgeInsets.all(AppPadding.p12),
               decoration: BoxDecoration(
@@ -152,7 +155,7 @@ if(StorageHelper.isAdminOrHrOrSupervisor)
                   ),
                   TickerText(
                     child: Text(
-                     // '//////////////////////////////////////////',
+                      // '//////////////////////////////////////////',
                       item.title,
                       style: AppTextStyles.font13Medium,
                       textAlign: TextAlign.center,

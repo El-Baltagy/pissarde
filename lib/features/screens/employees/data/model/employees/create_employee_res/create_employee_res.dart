@@ -104,8 +104,8 @@ class Employeetype with _$Employeetype, EquatableMixin {
     value,
     label,
   ];
-
 }
+
 
 @freezed
 class Worktype with _$Worktype, EquatableMixin {

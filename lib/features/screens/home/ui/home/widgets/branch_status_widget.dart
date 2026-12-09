@@ -1,8 +1,8 @@
 part of '../home_screen.dart';
 
 class BranchStatusCardWidget extends StatefulWidget {
-  const BranchStatusCardWidget({super.key});
-
+  const BranchStatusCardWidget({super.key, required this.homeCubit});
+final HomeCubit homeCubit;
   @override
   State<BranchStatusCardWidget> createState() => _BranchStatusCardWidgetState();
 }
@@ -75,7 +75,15 @@ bool disableSelection=StorageHelper.isSupervisor;
               _buildHeaderRow(context, summary, isLoading),
               Skeletonizer(
                 enabled: isLoading,
-                child: _buildStatusMetricsRow(summary),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(AppSizes.r12),
+                  onTap: () => context.push(
+                    AttendanceRecordsRoute(
+                     args: AttendanceRecordsRouteArgs(widget.homeCubit)
+                      ),
+                  ),
+                  child: _buildStatusMetricsRow(summary),
+                ),
               ),
             ],
           );

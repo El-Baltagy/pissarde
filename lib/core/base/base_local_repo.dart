@@ -49,7 +49,7 @@ class BaseLocalRepo {
   }
 
   /// Remove data from local storage by key.
-  Future<void> clearDataToKey(String key, {String? boxName  }) async {
+  Future<void> clearData(String key, {String? boxName  }) async {
     try {
       await HiveStorage().deleteData(key,boxName:boxName );
     } catch (e) {

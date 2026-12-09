@@ -86,4 +86,6 @@ abstract class EndPoints {
 
 
   static const String sendNotification = '/api/notifications/send';
+
+  static const String getAttendanceRecords = '/api/attendance/records';
 }

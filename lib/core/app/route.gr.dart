@@ -15,6 +15,15 @@ abstract class _$AppRouter extends RootStackRouter {
 
   @override
   final Map<String, PageFactory> pagesMap = {
+    AttendanceRecordsRoute.name: (routeData) {
+      final args = routeData.argsAs<AttendanceRecordsRouteArgs>( );
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: WrappedRoute(
+          child: AttendanceRecordsPage(args: args),
+        ),
+      );
+    },
     SendNotificationRoute.name: (routeData) {
       final args = routeData.argsAs<SendNotificationRouteArgs>(orElse: () =>   SendNotificationRouteArgs.noArgs());
       return AutoRoutePage<dynamic>(
@@ -835,4 +844,27 @@ class SendNotificationRoute extends PageRouteInfo<SendNotificationRouteArgs> {
 class SendNotificationRouteArgs {
   const SendNotificationRouteArgs( );
    static SendNotificationRouteArgs noArgs()=>SendNotificationRouteArgs();
+}
+
+/// generated route for
+/// [AttendanceRecordsPage]
+class AttendanceRecordsRoute extends PageRouteInfo<AttendanceRecordsRouteArgs> {
+  AttendanceRecordsRoute({
+    required AttendanceRecordsRouteArgs args,
+    List<PageRouteInfo>? children,
+  }) : super(
+          AttendanceRecordsRoute.name,
+          args: args,
+          initialChildren: children,
+        );
+
+  static const String name = 'AttendanceRecordsRoute';
+
+  static const PageInfo<AttendanceRecordsRouteArgs> page =
+      PageInfo<AttendanceRecordsRouteArgs>(name);
+}
+
+class AttendanceRecordsRouteArgs {
+  const AttendanceRecordsRouteArgs(this.homeCubit);
+  final HomeCubit homeCubit;
 }

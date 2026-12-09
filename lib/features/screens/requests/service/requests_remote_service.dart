@@ -52,7 +52,7 @@ class RequestsRemoteService implements BaseRequestsService {
           await _localRepo.saveData(cacheKey, savedData: newData.toJson());
         }
       },
-      clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+      clearLocal: () => _localRepo.clearData(cacheKey),
       combinePagination: (oldData, newData) => newData.copyWith(
         data: [...oldData.data, ...newData.data],
       ),
@@ -82,7 +82,7 @@ class RequestsRemoteService implements BaseRequestsService {
           await _localRepo.saveData(cacheKey, savedData: newData.toJson());
         }
       },
-      clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+      clearLocal: () => _localRepo.clearData(cacheKey),
     );
   }
 
@@ -111,7 +111,7 @@ class RequestsRemoteService implements BaseRequestsService {
           await _localRepo.saveData(cacheKey, savedData: newData.toJson());
         }
       },
-      clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+      clearLocal: () => _localRepo.clearData(cacheKey),
     );
   }
 
@@ -183,7 +183,7 @@ class RequestsRemoteService implements BaseRequestsService {
           await _localRepo.saveData(cacheKey, savedData: newData.toJson());
         }
       },
-      clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+      clearLocal: () => _localRepo.clearData(cacheKey),
     );
   }
 }

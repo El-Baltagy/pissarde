@@ -80,7 +80,7 @@ class LoginRemoteService implements BaseLoginService {
           await _localRepo.saveData(cacheKey, savedData: newData.toJson());
         }
       },
-      clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+      clearLocal: () => _localRepo.clearData(cacheKey),
     );
   }
 }

@@ -32,6 +32,7 @@
   "attendance_correction_sent_successfully": "Mesai kaydı düzeltme talebi başarıyla gönderildi.",
   "attendance_history": "Giriş-çıkış geçmişi",
   "attendance_hours_this_month": "Bu ayki mesai süresi",
+  "attendance_records": "katılım kayıtları",
   "attendance_reminder_notifications": "Mesai hatırlatma bildirimleri",
   "attendance_today": "Bugünkü mesai durumu",
   "badge_delay": "Geç kaldı",
@@ -385,11 +386,5 @@
   "you_r_status_is_checked_out": "durumunuz kontrol edildi",
   "your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel": "",
   "your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports": "",
-  "your_rights": "Haklarınız",
-  "attachment": "Ek",
-  "pick_file": "Dosya seç",
-  "attachment_required": "Lütfen bu izin türü için bir dosya ekleyin",
-  "required": "Zorunlu",
-  "optional": "İsteğe bağlı",
-  "completed": "Tamamlandı"
+  "your_rights": "Haklarınız"
 }

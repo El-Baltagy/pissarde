@@ -5,7 +5,9 @@ import 'package:newf/core/shared/methods/no_parameter.dart';
 import 'package:newf/features/screens/home/data/model/check_in_req_param.dart';
 import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
 
+import '../data/model/attendance_records_param.dart';
 import '../data/model/check_in_today_status_res/check_in_today_status_res.dart';
+import '../data/model/get_currenttendance_users/get_currenttendance_users.dart';
 import '../data/model/history_attendacne_res/history_attendacne_res.dart';
 import '../data/model/list_attendance_corrections_res/list_attendance_corrections_res.dart';
 import '../data/model/attendance_correction_request_res/attendance_correction_request_res.dart';
@@ -69,5 +71,10 @@ abstract class BaseHomeService extends BaseService {
   /// Abstract contract — implemented by [HomeRemoteService].
   Future<void> attendanceSummaryServ(
     RequestCallbackObserver<DailyAttendanceSummaryRes, GetDailySummaryAttendanceParam> requestInfo,
+  );
+
+  /// Abstract contract — implemented by [HomeRemoteService].
+  Future<void> getAttendanceRecordsServ(
+    RequestCallbackObserver<GetCurrenttendanceUsers, AttendanceRecordsParam> requestInfo,
   );
 }

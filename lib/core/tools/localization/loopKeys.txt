@@ -1,1 +1,1 @@
-max_allowed_is_11_characters
+attendance_records

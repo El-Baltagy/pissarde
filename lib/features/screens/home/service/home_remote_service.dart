@@ -9,7 +9,9 @@ import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
 import 'package:newf/features/screens/home/data/repo/base_home_repo.dart';
 import 'package:newf/features/screens/home/service/base_home_service.dart';
 
+import '../data/model/attendance_records_param.dart';
 import '../data/model/check_in_today_status_res/check_in_today_status_res.dart';
+import '../data/model/get_currenttendance_users/get_currenttendance_users.dart';
 import '../data/model/history_attendacne_res/history_attendacne_res.dart';
 import '../data/model/list_attendance_corrections_res/list_attendance_corrections_res.dart';
 import '../data/model/attendance_correction_request_res/attendance_correction_request_res.dart';
@@ -193,7 +195,45 @@ class HomeRemoteService implements BaseHomeService {
           await _localRepo.saveData(cacheKey, savedData: newData.toJson());
         }
       },
-      clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+      clearLocal: () => _localRepo.clearData(cacheKey),
+    );
+  }
+
+  @override
+  Future<void> getAttendanceRecordsServ(
+    RequestCallbackObserver<GetCurrenttendanceUsers, AttendanceRecordsParam> requestInfo,
+  ) {
+    const cacheKey = AppConstant.getAttendanceRecordsKeyCash;
+    return requestInfo.handleRequest(
+      fetchFromClient: (token) => _remoteRepo.getAttendanceRecordsApi(
+        requestInfo.parameter,
+        cancelToken: token,
+      ),
+      fetchLocal: () async {
+        if (requestInfo.baseRequestBackType is PaginationInfo) {
+          return (requestInfo.baseRequestBackType
+                  as PaginationInfo<GetCurrenttendanceUsers>)
+              .oldDataToCombine;
+        }
+        final tuple = await _localRepo.readData(cacheKey);
+
+        if (tuple?.$1['pr'] == _localRepo.primarySessionId&&tuple?.$1['sec'] == _localRepo.secSessionId) {
+          return GetCurrenttendanceUsers.fromJson(tuple!.$2);
+        }
+        return null;
+      },
+      saveLocal: (old, newData) async {
+        if (newData != null &&
+            requestInfo.baseRequestBackType is! PaginationInfo) {
+          await _localRepo.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => _localRepo.clearData(cacheKey),
+      combinePagination: (oldData, newData) {
+        return newData.copyWith(
+          data: [...oldData.data, ...newData.data],
+        );
+      },
     );
   }
 }

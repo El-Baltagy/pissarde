@@ -50,7 +50,7 @@ class NotificationsRemoteService implements BaseNotificationsService {
           await _localRepo.saveData(cacheKey, savedData: newData.toJson());
         }
       },
-      clearLocal: () => _localRepo.clearDataToKey(cacheKey),
+      clearLocal: () => _localRepo.clearData(cacheKey),
       combinePagination: (oldData, newData) {
         return newData.copyWith(
           notifications: newData.notifications.copyWith(

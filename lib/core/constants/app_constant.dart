@@ -135,5 +135,9 @@ abstract class AppConstant {
   static const String sendNotificationKeyCash = 'notifications_sendNotification_cache';
 
   static const int sendNotificationKeyCode = 6641;
+
+  static const String getAttendanceRecordsKeyCash = 'home_getAttendanceRecords_cache';
+
+  static const int getAttendanceRecordsKeyCode = 9162;
 }
 

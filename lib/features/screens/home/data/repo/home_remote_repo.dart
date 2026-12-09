@@ -13,7 +13,9 @@ import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
 import 'package:newf/features/screens/home/data/repo/base_home_repo.dart';
 
 import '../../../login/data/model/shift_reusable_transformer.dart';
+import '../model/attendance_records_param.dart';
 import '../model/check_in_today_status_res/check_in_today_status_res.dart';
+import '../model/get_currenttendance_users/get_currenttendance_users.dart';
 import '../model/history_attendacne_res/history_attendacne_res.dart';
 import '../model/list_attendance_corrections_res/list_attendance_corrections_res.dart';
 import '../model/attendance_correction_request_res/attendance_correction_request_res.dart';
@@ -189,6 +191,22 @@ class HomeRemoteRepo implements BaseHomeRepo {
         caller: callerTag(),
       ),
       asObject: DailyAttendanceSummaryRes.fromJson,
+    );
+  }
+
+  @override
+  Future<Either<Failure, GetCurrenttendanceUsers>> getAttendanceRecordsApi(
+    AttendanceRecordsParam? parameter, {
+    CancelToken? cancelToken,
+  }) async {
+    return handleResponse(
+      onCallData: dio.getData(
+        uri: EndPoints.getAttendanceRecords,
+        query: parameter?.toJsonParameters(),
+        cancelToken: cancelToken,
+        caller: callerTag(),
+      ),
+      asObject: GetCurrenttendanceUsers.fromJson,
     );
   }
 }

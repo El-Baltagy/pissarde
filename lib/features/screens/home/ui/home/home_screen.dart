@@ -75,7 +75,7 @@ class _HomePageState extends HomePageBaseState {
               if( StorageHelper.isAdminOrHrOrSupervisor)
                  Semantics(
                   label: 'Branch Status Overview',
-                  child: const BranchStatusCardWidget(),
+                  child:   BranchStatusCardWidget(homeCubit: homeCubit ),
                 ),
 
               Semantics(

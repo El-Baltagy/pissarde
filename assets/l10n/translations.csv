@@ -397,3 +397,5 @@ notification_id,notification id,معرف الإخطار,bildirim kimliği
 take_action,take action,اتخاذ إجراء,harekete geçmek
 phone_hint,05xxxxxxxxx,05xxxxxxxxx,05xxxxxxxxx
 max_allowed_is_11_characters,max allowed is 11 characters,الحد الأقصى المسموح به هو 11 حرفًا,izin verilen maksimum 11 karakterdir
+
+attendance_records,attendance records,سجلات الحضور,katılım kayıtları

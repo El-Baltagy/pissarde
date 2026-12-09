@@ -12,7 +12,9 @@ import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
 import 'package:newf/main.dart';
 import 'package:newf/features/screens/home/service/base_home_service.dart';
 
+import '../data/model/attendance_records_param.dart';
 import '../data/model/check_in_today_status_res/check_in_today_status_res.dart';
+import '../data/model/get_currenttendance_users/get_currenttendance_users.dart';
 import '../data/model/history_attendacne_res/history_attendacne_res.dart';
 import '../data/model/history_pagination.dart';
 import '../data/model/attendance_history_req_param.dart';
@@ -54,6 +56,8 @@ class HomeCubit extends BaseCubit<HomeState> {
     int get rotateBranchQrKeyCode => AppConstant.rotateBranchQrKeyCode;
 
     int get attendanceSummaryKeyCode => AppConstant.attendanceSummaryKeyCode;
+
+    int get getAttendanceRecordsKeyCode => AppConstant.getAttendanceRecordsKeyCode;
 
   @override
   Future<void> init() async {
@@ -175,6 +179,9 @@ class HomeCubit extends BaseCubit<HomeState> {
   @override
   Future<void> close() {
     // add every key in file
+    CancelManager.cancel(getAttendanceRecordsKeyCode);
+
+    // add every key in file
     CancelManager.cancel(attendanceSummaryKeyCode);
 
     // add every key in file
@@ -253,6 +260,38 @@ class HomeCubit extends BaseCubit<HomeState> {
           onLoadCallback: () => safeEmit(_current.copyWith(attendanceSummaryState: Loading())),
           onRightCallback: (data) => safeEmit(_current.copyWith(attendanceSummaryState: Success(data))),
           onLeftCallback: (failure) => safeEmit(_current.copyWith(attendanceSummaryState: ErrorState(failure))),
+        ),
+      );
+    });
+  }
+
+  Future<void> getAttendanceRecordsFunc(BaseRequestBackType baseRequestBackType,{AttendanceRecordsParam? parameter}) async {
+    await CancelManager.runCancelableFun(getAttendanceRecordsKeyCode, (token) async {
+      await _service.getAttendanceRecordsServ(
+        RequestCallbackObserver<GetCurrenttendanceUsers, AttendanceRecordsParam>(
+          baseRequestBackType: baseRequestBackType ,
+          parameter: parameter,
+          cancelToken: token,
+          onLoadCallback: () => safeEmit(
+            _current.copyWith(
+              getAttendanceRecordsState: (baseRequestBackType is Reload)
+                  ? Loading<GetCurrenttendanceUsers>()
+                  : Loading<GetCurrenttendanceUsers>(
+                      _current.getAttendanceRecordsState
+                              is Success<GetCurrenttendanceUsers>
+                          ? (_current.getAttendanceRecordsState
+                                  as Success<GetCurrenttendanceUsers>)
+                              .data
+                          : null,
+                    ),
+            ),
+          ),
+          onRightCallback: (data) => safeEmit(
+            _current.copyWith(
+              getAttendanceRecordsState: Success(data, baseRequestBackType),
+            ),
+          ),
+          onLeftCallback: (failure) => safeEmit(_current.copyWith(getAttendanceRecordsState: ErrorState(failure))),
         ),
       );
     });

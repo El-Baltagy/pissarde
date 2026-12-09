@@ -63,6 +63,8 @@ abstract class EndPoints {
 
   // تقديم طلب تصحيح بصمة منسية أو خاطئة مع السبب
   static const String createAttendanceCorrection = "/api/attendance/corrections";
+  static String reviewAttendanceCorrection(int id) =>
+      "/api/attendance/corrections/$id/review";
   static const String attendanceHistory = "/api/attendance/history";
   static const String attendanceToday = "/api/attendance/today";
   static const String checkOut = "/api/attendance/check-out";

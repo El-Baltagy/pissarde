@@ -23,6 +23,8 @@ import '../model/verify_branch_qr_code_res/verify_branch_qr_code_res.dart';
 import '../model/attendance_history_req_param.dart';
 import '../model/attendance_corrections_param.dart';
 import '../model/create_attendance_correction_req_param.dart';
+import '../model/review_attendance_correction_req_param.dart';
+import '../model/review_attendance_correction_res.dart';
 import '../model/verify_branch_qr_param.dart';
 import 'package:newf/features/screens/home/data/model/daily_attendance_summary_res/daily_attendance_summary_res.dart';
 import 'package:newf/features/screens/home/data/model/get_daily_summary_attendance_param.dart';
@@ -92,6 +94,22 @@ class HomeRemoteRepo implements BaseHomeRepo {
         caller: callerTag(),
       ),
       asObject: AttendanceCorrectionRequestRes.fromJson,
+    );
+  }
+
+  @override
+  Future<Either<Failure, ReviewAttendanceCorrectionRes>> reviewAttendanceCorrectionApi(
+    ReviewAttendanceCorrectionReqParam? parameter, {
+    CancelToken? cancelToken,
+  }) async {
+    return handleResponse(
+      onCallData: dio.postData(
+        uri: EndPoints.reviewAttendanceCorrection(parameter!.id),
+        data: parameter.toJson(),
+        cancelToken: cancelToken,
+        caller: callerTag(),
+      ),
+      asObject: ReviewAttendanceCorrectionRes.fromJson,
     );
   }
 

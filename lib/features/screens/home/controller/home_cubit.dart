@@ -24,6 +24,8 @@ import '../data/model/rotate_branch_qr_code_res/rotate_branch_qr_code_res.dart';
 import '../data/model/rotate_branch_qr_param.dart';
 import '../data/model/verify_branch_qr_code_res/verify_branch_qr_code_res.dart';
 import '../data/model/create_attendance_correction_req_param.dart';
+import '../data/model/review_attendance_correction_req_param.dart';
+import '../data/model/review_attendance_correction_res.dart';
 import '../data/model/verify_branch_qr_param.dart';
 import 'package:newf/features/screens/home/data/model/daily_attendance_summary_res/daily_attendance_summary_res.dart';
 import 'package:newf/features/screens/home/data/model/get_daily_summary_attendance_param.dart';
@@ -134,6 +136,29 @@ class HomeCubit extends BaseCubit<HomeState> {
         onLeftCallback: (failure) => safeEmit(_current.copyWith(createAttendanceCorrectionState: ErrorState(failure))),
       ),
     );
+  }
+
+  Future<void> reviewAttendanceCorrectionFunc({
+    required ReviewAttendanceCorrectionReqParam parameter,
+  }) async {
+    await _service.reviewAttendanceCorrectionServ(
+      RequestCallbackObserver<ReviewAttendanceCorrectionRes,
+          ReviewAttendanceCorrectionReqParam>(
+        parameter: parameter,
+        onLoadCallback: () =>
+            safeEmit(_current.copyWith(reviewAttendanceCorrectionState: Loading())),
+        onRightCallback: (data) => safeEmit(
+          _current.copyWith(reviewAttendanceCorrectionState: Success(data)),
+        ),
+        onLeftCallback: (failure) => safeEmit(
+          _current.copyWith(reviewAttendanceCorrectionState: ErrorState(failure)),
+        ),
+      ),
+    );
+  }
+
+  void resetReviewAttendanceCorrection() {
+    safeEmit(_current.copyWith(resetReviewAttendanceCorrection: true));
   }
 
   Future<void> verifyBranchQrFunc(BaseRequestBackType baseRequestBackType, {VerifyBranchQrParam? parameter}) async {

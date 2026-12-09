@@ -19,6 +19,8 @@ import '../data/model/verify_branch_qr_code_res/verify_branch_qr_code_res.dart';
 import '../data/model/attendance_history_req_param.dart';
 import '../data/model/attendance_corrections_param.dart';
 import '../data/model/create_attendance_correction_req_param.dart';
+import '../data/model/review_attendance_correction_req_param.dart';
+import '../data/model/review_attendance_correction_res.dart';
 import '../data/model/verify_branch_qr_param.dart';
 import 'package:newf/features/screens/home/data/model/daily_attendance_summary_res/daily_attendance_summary_res.dart';
 import 'package:newf/features/screens/home/data/model/get_daily_summary_attendance_param.dart';
@@ -102,6 +104,18 @@ class HomeRemoteService implements BaseHomeService {
   ) {
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.createAttendanceCorrectionApi(
+        requestInfo.parameter,
+        cancelToken: token,
+      ),
+    );
+  }
+
+  @override
+  Future<void> reviewAttendanceCorrectionServ(
+    RequestCallbackObserver<ReviewAttendanceCorrectionRes, ReviewAttendanceCorrectionReqParam> requestInfo,
+  ) {
+    return requestInfo.handleRequest(
+      fetchFromClient: (token) => _remoteRepo.reviewAttendanceCorrectionApi(
         requestInfo.parameter,
         cancelToken: token,
       ),

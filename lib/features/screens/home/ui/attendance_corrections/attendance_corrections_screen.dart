@@ -7,10 +7,9 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/extension/double.dart';
 import 'package:newf/core/shared/widgets/app_bar.dart';
+import 'package:newf/core/storage/storage_helper.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -18,6 +17,8 @@ import 'package:newf/features/screens/home/controller/home_cubit.dart';
 import 'package:newf/features/screens/home/data/model/list_attendance_corrections_res/list_attendance_corrections_res.dart';
 import 'package:newf/features/screens/home/data/model/corrections_pagination.dart';
 import 'package:newf/features/screens/home/data/model/attendance_corrections_param.dart';
+import 'package:newf/features/screens/home/data/model/review_attendance_correction_req_param.dart';
+import 'package:newf/features/screens/home/data/model/review_attendance_correction_res.dart';
 
 part 'attendance_corrections_base_state.dart';
 
@@ -42,13 +43,7 @@ class _AttendanceCorrectionsPageState
   @override
   Widget build(BuildContext context) {
     return BlocListener<HomeCubit, HomeState>(
-      listener: (context, state) {
-        if (state is HomeLoaded &&
-            state.attendanceCorrectionsState is ErrorState) {
-          final err = state.attendanceCorrectionsState as ErrorState;
-          context.showToast(err.failure.message, isSuccess: false);
-        }
-      },
+      listener: _listener,
       child: Scaffold(
         backgroundColor: AppColors.lightSurface,
         appBar: CustomAppBar(title: 'list_attendance_corrections'.tr()),
@@ -132,8 +127,13 @@ class _AttendanceCorrectionsPageState
                                       itemCount: items.length,
                                       separatorBuilder: (_, __) =>
                                           const SizedBox(height: AppSizes.s12),
-                                      itemBuilder: (_, i) =>
-                                          _CorrectionCard(item: items[i]),
+                                      itemBuilder: (_, i) => _CorrectionCard(
+                                        item: items[i],
+                                        onApprove: () => _showReviewDialog(
+                                            context, items[i], 'approved'),
+                                        onReject: () => _showReviewDialog(
+                                            context, items[i], 'rejected'),
+                                      ),
                                     ),
                     );
                   },
@@ -142,6 +142,74 @@ class _AttendanceCorrectionsPageState
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  void _showReviewDialog(
+    BuildContext context,
+    DataItem item,
+    String status,
+  ) {
+    final notesCtrl = TextEditingController();
+    final isApprove = status == 'approved';
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text((isApprove ? 'confirm_approve' : 'confirm_reject').tr()),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${item.user.name} • ${item.date}',
+              style: AppTextStyles.font14Bold,
+            ),
+            const SizedBox(height: AppSizes.s12),
+            TextField(
+              controller: notesCtrl,
+              maxLines: 3,
+              decoration: InputDecoration(
+                hintText: 'review_notes'.tr(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(AppSizes.r10),
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(
+              'cancel'.tr(),
+              style: AppTextStyles.font14Regular.copyWith(
+                color: context.theme.colorScheme.onSurface,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              lastReviewedStatus = status;
+              homeCubit.reviewAttendanceCorrectionFunc(
+                parameter: ReviewAttendanceCorrectionReqParam(
+                  id: item.id,
+                  status: status,
+                  reviewNotes: notesCtrl.text.trim(),
+                ),
+              );
+            },
+            child: Text(
+              (isApprove ? 'approve' : 'reject').tr(),
+              style: AppTextStyles.font14SemiBold.copyWith(
+                color: isApprove
+                    ? AppColors.tagApprovedText
+                    : AppColors.primaryActionRed,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -215,34 +283,73 @@ class _CorrectionFilterBar extends StatelessWidget {
 }
 
 class _CorrectionCard extends StatelessWidget {
-  const _CorrectionCard({required this.item});
+  const _CorrectionCard({
+    required this.item,
+    required this.onApprove,
+    required this.onReject,
+  });
+
   final DataItem item;
+  final VoidCallback onApprove;
+  final VoidCallback onReject;
 
   @override
   Widget build(BuildContext context) {
+    final isPending = item.status.value == 'pending';
+    final canReview = isPending && StorageHelper.isAdminOrHrOrSupervisor;
     final statusColor = item.status.value == 'approved'
         ? AppColors.contractorGreen
         : (item.status.value == 'rejected'
             ? AppColors.primaryActionRed
             : AppColors.contractorGreyText);
+    final reviewNotes = item.review_notes?.toString().trim() ?? '';
+
     return Container(
       padding: const EdgeInsets.all(AppPadding.p16),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(AppSizes.r10),
+        borderRadius: BorderRadius.circular(AppSizes.r14),
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSizes.s8,
+        spacing: AppSizes.s12,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                item.date,
-                style: AppTextStyles.font14SemiBold.copyWith(
-                  color: context.theme.colorScheme.onSurface,
+              Container(
+                padding: const EdgeInsets.all(AppPadding.p8),
+                decoration: BoxDecoration(
+                  color: AppColors.roleSwitchBg,
+                  borderRadius: BorderRadius.circular(AppSizes.r10),
+                ),
+                child: Icon(
+                  Icons.person_outline,
+                  color: context.theme.primaryColor,
+                  size: AppSizes.s20,
+                ),
+              ),
+              const SizedBox(width: AppSizes.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.user.name,
+                      style: AppTextStyles.font14Bold.copyWith(
+                        color: context.theme.colorScheme.onSurface,
+                      ),
+                    ),
+                    if (item.user.employee_code.isNotEmpty) ...[
+                      const SizedBox(height: AppSizes.s2),
+                      Text(
+                        item.user.employee_code,
+                        style: AppTextStyles.font11Regular.copyWith(
+                          color: AppColors.contractorGreyText,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
               Container(
@@ -262,19 +369,48 @@ class _CorrectionCard extends StatelessWidget {
             ],
           ),
           Row(
-            spacing: AppSizes.s12,
+            spacing: AppSizes.s6,
             children: [
-              _TimeChip(
-                icon: Icons.login_rounded,
-                label: 'check_in_date'.tr(),
-                value: DateTimeHelper.formatDateTimeFromString(item.requested_check_in_at, DateFormat(DateTimeHelper.formatTimeOnly)),
+              const Icon(
+                Icons.calendar_today_outlined,
+                size: AppSizes.s14,
+                color: AppColors.contractorGreyText,
               ),
-              _TimeChip(
-                icon: Icons.logout_rounded,
-                label: 'check_out_date'.tr(),
-                value: DateTimeHelper.formatDateTimeFromString(item.requested_check_out_at, DateFormat(DateTimeHelper.formatTimeOnly)),
+              Text(
+                item.date,
+                style: AppTextStyles.font12Medium.copyWith(
+                  color: context.theme.colorScheme.onSurface,
+                ),
               ),
             ],
+          ),
+          Container(
+            padding: const EdgeInsets.all(AppPadding.p10),
+            decoration: BoxDecoration(
+              color: AppColors.lightSurface,
+              borderRadius: BorderRadius.circular(AppSizes.r10),
+            ),
+            child: Row(
+              spacing: AppSizes.s12,
+              children: [
+                _TimeChip(
+                  icon: Icons.login_rounded,
+                  label: 'check_in_date'.tr(),
+                  value: DateTimeHelper.formatDateTimeFromString(
+                    item.requested_check_in_at,
+                    DateFormat(DateTimeHelper.formatTimeOnly),
+                  ),
+                ),
+                _TimeChip(
+                  icon: Icons.logout_rounded,
+                  label: 'check_out_date'.tr(),
+                  value: DateTimeHelper.formatDateTimeFromString(
+                    item.requested_check_out_at,
+                    DateFormat(DateTimeHelper.formatTimeOnly),
+                  ),
+                ),
+              ],
+            ),
           ),
           if (item.reason.isNotEmpty)
             Text(
@@ -282,6 +418,83 @@ class _CorrectionCard extends StatelessWidget {
               style: AppTextStyles.font12Regular.copyWith(
                 color: AppColors.contractorGreyText,
               ),
+            ),
+          if (reviewNotes.isNotEmpty)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(AppPadding.p10),
+              decoration: BoxDecoration(
+                color: statusColor.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(AppSizes.r8),
+              ),
+              child: Text(
+                reviewNotes,
+                style: AppTextStyles.font12Regular.copyWith(
+                  color: statusColor,
+                ),
+              ),
+            ),
+          if (canReview)
+            Row(
+              spacing: AppSizes.s10,
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: onReject,
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      size: AppSizes.s16,
+                      color: AppColors.primaryActionRed,
+                    ),
+                    label: Text(
+                      'reject'.tr(),
+                      style: AppTextStyles.font12Medium.copyWith(
+                        color: AppColors.primaryActionRed,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppPadding.p10,
+                      ),
+                      side: const BorderSide(
+                        color: AppColors.primaryActionRed,
+                        width: AppSizes.s1,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppSizes.r8),
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: onApprove,
+                    icon: const Icon(
+                      Icons.check_rounded,
+                      size: AppSizes.s16,
+                      color: AppColors.tagApprovedText,
+                    ),
+                    label: Text(
+                      'approve'.tr(),
+                      style: AppTextStyles.font12Medium.copyWith(
+                        color: AppColors.tagApprovedText,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppPadding.p10,
+                      ),
+                      side: const BorderSide(
+                        color: AppColors.tagApprovedText,
+                        width: AppSizes.s1,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppSizes.r8),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
         ],
       ),

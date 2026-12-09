@@ -13,6 +13,7 @@ class HomeLoaded extends HomeState {
     this.attendanceHistoryState,
     this.attendanceCorrectionsState,
     this.createAttendanceCorrectionState,
+    this.reviewAttendanceCorrectionState,
     this.verifyBranchQrState,
     this.allWorkersEmit,
     this.refreshOrInit,
@@ -25,6 +26,7 @@ class HomeLoaded extends HomeState {
       attendanceHistoryState,
       attendanceCorrectionsState,
       createAttendanceCorrectionState,
+      reviewAttendanceCorrectionState,
       verifyBranchQrState,
       rotateBranchQrState, attendanceSummaryState;
   final HomeState? refreshOrInit;
@@ -40,6 +42,8 @@ class HomeLoaded extends HomeState {
     BaseEmit? attendanceHistoryState,
     BaseEmit? attendanceCorrectionsState,
     BaseEmit? createAttendanceCorrectionState,
+    BaseEmit? reviewAttendanceCorrectionState,
+    bool resetReviewAttendanceCorrection = false,
     BaseEmit? verifyBranchQrState,
     BaseEmit? allWorkersEmit,
     HomeState? refreshOrInit,
@@ -54,6 +58,10 @@ class HomeLoaded extends HomeState {
       attendanceCorrectionsState: attendanceCorrectionsState ?? this.attendanceCorrectionsState,
       createAttendanceCorrectionState:
           createAttendanceCorrectionState ?? this.createAttendanceCorrectionState,
+      reviewAttendanceCorrectionState: resetReviewAttendanceCorrection
+          ? null
+          : (reviewAttendanceCorrectionState ??
+              this.reviewAttendanceCorrectionState),
       verifyBranchQrState: verifyBranchQrState ?? this.verifyBranchQrState,
       refreshOrInit: refreshOrInit ?? this.refreshOrInit,
       allWorkersEmit: allWorkersEmit ?? this.allWorkersEmit,

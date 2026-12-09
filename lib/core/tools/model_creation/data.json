@@ -1,1015 +1,146 @@
 {
-  "data": [
-    {
-      "id": 8,
-      "user": {
-        "id": 7,
-        "name": "22",
-        "employee_code": "EMP-0007"
-      },
-      "branch": {
-        "id": 14,
-        "name": "صالح تست",
-        "code": "Saleh-test"
-      },
-      "shift": {
-        "id": 4,
-        "name": "تست صالح",
-        "weekly_schedule": {
-          "0": {
-            "start_time": "21:35",
-            "end_time": "23:59"
-          },
-          "1": {
-            "start_time": "02:15",
-            "end_time": "02:00"
-          },
-          "2": {
-            "start_time": "12:00",
-            "end_time": "23:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "6": {
-            "start_time": "20:20",
-            "end_time": "21:02"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": "2026-12-08T01:44:00+00:00",
-      "check_out_at": "2026-12-08T06:44:00+00:00",
-      "check_in_method": {
-        "value": "qr_in_office",
-        "label": "حضوري (QR والموقع الجغرافي)"
-      },
-      "check_out_method": {
-        "value": "qr_in_office",
-        "label": "حضوري (QR والموقع الجغرافي)"
-      },
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "present",
-        "label": "حاضر في الموعد"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 1281,
-      "total_work_minutes": 300,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 300,
-      "worked_time": "05:00"
+  "date": "2026-12-09",
+  "has_checked_in": true,
+  "is_open": false,
+  "active_attendance": {
+    "id": 73,
+    "user": {
+      "id": 4,
+      "name": "Ghaffa Alomar",
+      "employee_code": "EMP-0004"
     },
-    {
-      "id": 18,
-      "user": {
-        "id": 13,
-        "name": "AHMAD DALAL",
-        "employee_code": "EMP-0013"
-      },
-      "branch": {
-        "id": 1,
-        "name": "موقع المعمل والمستودع",
-        "code": "IND-01"
-      },
-      "shift": {
-        "id": 1,
-        "name": "وردية المستودع والمعمل",
-        "weekly_schedule": {
-          "1": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "2": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "6": {
-            "start_time": "08:00",
-            "end_time": "13:00"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 19,
-      "user": {
-        "id": 14,
-        "name": "CEVDET ABDULRRAHİM",
-        "employee_code": "EMP-0014"
-      },
-      "branch": {
-        "id": 1,
-        "name": "موقع المعمل والمستودع",
-        "code": "IND-01"
-      },
-      "shift": {
-        "id": 1,
-        "name": "وردية المستودع والمعمل",
-        "weekly_schedule": {
-          "1": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "2": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "6": {
-            "start_time": "08:00",
-            "end_time": "13:00"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 20,
-      "user": {
-        "id": 15,
-        "name": "GAYIS TAKİKA",
-        "employee_code": "EMP-0015"
-      },
-      "branch": {
-        "id": 1,
-        "name": "موقع المعمل والمستودع",
-        "code": "IND-01"
-      },
-      "shift": {
-        "id": 1,
-        "name": "وردية المستودع والمعمل",
-        "weekly_schedule": {
-          "1": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "2": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "6": {
-            "start_time": "08:00",
-            "end_time": "13:00"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 21,
-      "user": {
-        "id": 16,
-        "name": "HAIDAR KIKI",
-        "employee_code": "EMP-0016"
-      },
-      "branch": {
-        "id": 1,
-        "name": "موقع المعمل والمستودع",
-        "code": "IND-01"
-      },
-      "shift": {
-        "id": 1,
-        "name": "وردية المستودع والمعمل",
-        "weekly_schedule": {
-          "1": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "2": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "6": {
-            "start_time": "08:00",
-            "end_time": "13:00"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 22,
-      "user": {
-        "id": 17,
-        "name": "HASAN TAKİKA (T) (MAMUN)",
-        "employee_code": "EMP-0017"
-      },
-      "branch": {
-        "id": 1,
-        "name": "موقع المعمل والمستودع",
-        "code": "IND-01"
-      },
-      "shift": {
-        "id": 1,
-        "name": "وردية المستودع والمعمل",
-        "weekly_schedule": {
-          "1": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "2": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "6": {
-            "start_time": "08:00",
-            "end_time": "13:00"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 72,
-      "user": {
-        "id": 67,
-        "name": "YUSUF DURSUN",
-        "employee_code": "EMP-0067"
-      },
-      "branch": {
-        "id": 1,
-        "name": "موقع المعمل والمستودع",
-        "code": "IND-01"
-      },
-      "shift": {
-        "id": 1,
-        "name": "وردية المستودع والمعمل",
-        "weekly_schedule": {
-          "1": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "2": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "6": {
-            "start_time": "08:00",
-            "end_time": "13:00"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 9,
-      "user": {
-        "id": 2,
-        "name": "محمود العلي",
-        "employee_code": "EMP-0002"
-      },
-      "branch": {
-        "id": 14,
-        "name": "صالح تست",
-        "code": "Saleh-test"
-      },
-      "shift": {
-        "id": 4,
-        "name": "تست صالح",
-        "weekly_schedule": {
-          "0": {
-            "start_time": "21:35",
-            "end_time": "23:59"
-          },
-          "1": {
-            "start_time": "02:15",
-            "end_time": "02:00"
-          },
-          "2": {
-            "start_time": "12:00",
-            "end_time": "23:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "6": {
-            "start_time": "20:20",
-            "end_time": "21:02"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 10,
-      "user": {
-        "id": 4,
-        "name": "Ghaffa Alomar",
-        "employee_code": "EMP-0004"
-      },
-      "branch": {
-        "id": 14,
-        "name": "صالح تست",
-        "code": "Saleh-test"
-      },
-      "shift": {
-        "id": 4,
-        "name": "تست صالح",
-        "weekly_schedule": {
-          "0": {
-            "start_time": "21:35",
-            "end_time": "23:59"
-          },
-          "1": {
-            "start_time": "02:15",
-            "end_time": "02:00"
-          },
-          "2": {
-            "start_time": "12:00",
-            "end_time": "23:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "6": {
-            "start_time": "20:20",
-            "end_time": "21:02"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 11,
-      "user": {
-        "id": 5,
-        "name": "سليمان العبود",
-        "employee_code": "EMP-0005"
-      },
-      "branch": {
-        "id": 14,
-        "name": "صالح تست",
-        "code": "Saleh-test"
-      },
-      "shift": {
-        "id": 4,
-        "name": "تست صالح",
-        "weekly_schedule": {
-          "0": {
-            "start_time": "21:35",
-            "end_time": "23:59"
-          },
-          "1": {
-            "start_time": "02:15",
-            "end_time": "02:00"
-          },
-          "2": {
-            "start_time": "12:00",
-            "end_time": "23:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "6": {
-            "start_time": "20:20",
-            "end_time": "21:02"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 12,
-      "user": {
-        "id": 6,
-        "name": "test_user",
-        "employee_code": "EMP-0006"
-      },
-      "branch": {
-        "id": 14,
-        "name": "صالح تست",
-        "code": "Saleh-test"
-      },
-      "shift": {
-        "id": 4,
-        "name": "تست صالح",
-        "weekly_schedule": {
-          "0": {
-            "start_time": "21:35",
-            "end_time": "23:59"
-          },
-          "1": {
-            "start_time": "02:15",
-            "end_time": "02:00"
-          },
-          "2": {
-            "start_time": "12:00",
-            "end_time": "23:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "6": {
-            "start_time": "20:20",
-            "end_time": "21:02"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
-      "id": 13,
-      "user": {
-        "id": 8,
-        "name": "بائع",
-        "employee_code": "EMP-0008"
-      },
-      "branch": {
-        "id": 3,
-        "name": "2101006-LELAS Historia Oud Mall - Istanbul",
-        "code": "2101006"
-      },
-      "shift": {
-        "id": 4,
-        "name": "تست صالح",
-        "weekly_schedule": {
-          "0": {
-            "start_time": "21:35",
-            "end_time": "23:59"
-          },
-          "1": {
-            "start_time": "02:15",
-            "end_time": "02:00"
-          },
-          "2": {
-            "start_time": "12:00",
-            "end_time": "23:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "6": {
-            "start_time": "20:20",
-            "end_time": "21:02"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
-    },
-    {
+    "branch": {
       "id": 14,
-      "user": {
-        "id": 9,
-        "name": "test user",
-        "employee_code": "EMP-0009"
-      },
-      "branch": {
-        "id": 14,
-        "name": "صالح تست",
-        "code": "Saleh-test"
-      },
-      "shift": {
-        "id": 4,
-        "name": "تست صالح",
-        "weekly_schedule": {
-          "0": {
-            "start_time": "21:35",
-            "end_time": "23:59"
-          },
-          "1": {
-            "start_time": "02:15",
-            "end_time": "02:00"
-          },
-          "2": {
-            "start_time": "12:00",
-            "end_time": "23:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "16:00"
-          },
-          "6": {
-            "start_time": "20:20",
-            "end_time": "21:02"
-          }
-        }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
+      "name": "\u0635\u0627\u0644\u062d \u062a\u0633\u062a",
+      "code": "Saleh-test"
     },
-    {
-      "id": 15,
-      "user": {
-        "id": 10,
-        "name": "AHMAD AL SMADI",
-        "employee_code": "EMP-0010"
-      },
-      "branch": {
-        "id": 1,
-        "name": "موقع المعمل والمستودع",
-        "code": "IND-01"
-      },
-      "shift": {
-        "id": 1,
-        "name": "وردية المستودع والمعمل",
-        "weekly_schedule": {
-          "1": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "2": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "6": {
-            "start_time": "08:00",
-            "end_time": "13:00"
-          }
+    "shift": {
+      "id": 4,
+      "name": "\u062a\u0633\u062a \u0635\u0627\u0644\u062d",
+      "weekly_schedule": {
+        "0": {
+          "start_time": "21:35",
+          "end_time": "23:59"
+        },
+        "1": {
+          "start_time": "02:15",
+          "end_time": "02:00"
+        },
+        "2": {
+          "start_time": "12:00",
+          "end_time": "23:00"
+        },
+        "3": {
+          "start_time": "08:00",
+          "end_time": "16:00"
+        },
+        "4": {
+          "start_time": "08:00",
+          "end_time": "16:00"
+        },
+        "5": {
+          "start_time": "08:00",
+          "end_time": "16:00"
+        },
+        "6": {
+          "start_time": "20:20",
+          "end_time": "21:02"
         }
-      },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
-      },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
-      },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
+      }
     },
-    {
-      "id": 16,
-      "user": {
-        "id": 11,
-        "name": "ADİL ELÖMER",
-        "employee_code": "EMP-0011"
+    "date": "2026-12-09",
+    "check_in_at": "2026-12-09T13:18:02+00:00",
+    "check_out_at": "2026-12-09T13:18:08+00:00",
+    "check_in_method": {
+      "value": "qr_in_office",
+      "label": "\u062d\u0636\u0648\u0631\u064a (QR \u0648\u0627\u0644\u0645\u0648\u0642\u0639 \u0627\u0644\u062c\u063a\u0631\u0627\u0641\u064a)"
+    },
+    "check_out_method": {
+      "value": "qr_in_office",
+      "label": "\u062d\u0636\u0648\u0631\u064a (QR \u0648\u0627\u0644\u0645\u0648\u0642\u0639 \u0627\u0644\u062c\u063a\u0631\u0627\u0641\u064a)"
+    },
+    "recorded_by": null,
+    "duty_reason": null,
+    "status": {
+      "value": "late",
+      "label": "\u062a\u0623\u062e\u064a\u0631 \u0639\u0646 \u0627\u0644\u062f\u0648\u0627\u0645"
+    },
+    "late_minutes": 318,
+    "early_departure_minutes": 161,
+    "total_work_minutes": 0,
+    "overtime_minutes": 0,
+    "is_open": false,
+    "is_working": false,
+    "worked_minutes": 0,
+    "worked_time": "00:00"
+  },
+  "shift": {
+    "id": 4,
+    "name": "\u062a\u0633\u062a \u0635\u0627\u0644\u062d",
+    "name_ar": "\u062a\u0633\u062a \u0635\u0627\u0644\u062d",
+    "name_en": "\u062a\u0633\u062a \u0635\u0627\u0644\u062d",
+    "name_tr": "\u062a\u0633\u062a \u0635\u0627\u0644\u062d",
+    "code": "Saleh-test",
+    "grace_period_minutes": 15,
+    "checkin_window_start_minutes": 10,
+    "checkin_window_end_minutes": 10,
+    "break_duration_minutes": 15,
+    "is_active": true,
+    "deleted_at": null,
+    "created_at": "2026-12-05T17:02:27.000000Z",
+    "updated_at": "2026-12-08T01:38:11.000000Z",
+    "weekly_schedule": {
+      "0": {
+        "start_time": "21:35",
+        "end_time": "23:59"
       },
-      "branch": {
-        "id": 1,
-        "name": "موقع المعمل والمستودع",
-        "code": "IND-01"
+      "1": {
+        "start_time": "02:15",
+        "end_time": "02:00"
       },
-      "shift": {
-        "id": 1,
-        "name": "وردية المستودع والمعمل",
-        "weekly_schedule": {
-          "1": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "2": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "3": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "4": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "5": {
-            "start_time": "08:00",
-            "end_time": "17:00"
-          },
-          "6": {
-            "start_time": "08:00",
-            "end_time": "13:00"
-          }
-        }
+      "2": {
+        "start_time": "12:00",
+        "end_time": "23:00"
       },
-      "date": "2026-12-08",
-      "check_in_at": null,
-      "check_out_at": null,
-      "check_in_method": {
-        "value": "system_absent",
-        "label": "تسجيل غياب تلقائي"
+      "3": {
+        "start_time": "08:00",
+        "end_time": "16:00"
       },
-      "check_out_method": null,
-      "recorded_by": null,
-      "duty_reason": null,
-      "status": {
-        "value": "absent",
-        "label": "غائب"
+      "4": {
+        "start_time": "08:00",
+        "end_time": "16:00"
       },
-      "late_minutes": 0,
-      "early_departure_minutes": 0,
-      "total_work_minutes": 0,
-      "overtime_minutes": 0,
-      "is_open": false,
-      "is_working": false,
-      "worked_minutes": 0,
-      "worked_time": "00:00"
+      "5": {
+        "start_time": "08:00",
+        "end_time": "16:00"
+      },
+      "6": {
+        "start_time": "20:20",
+        "end_time": "21:02"
+      }
     }
-  ],
-  "meta": {
-    "current_page": 1,
-    "last_page": 5,
-    "total": 71
+  },
+  "branch": {
+    "id": 14,
+    "name": "\u0635\u0627\u0644\u062d \u062a\u0633\u062a",
+    "name_ar": "\u0635\u0627\u0644\u062d \u062a\u0633\u062a",
+    "name_en": "\u0635\u0627\u0644\u062d \u062a\u0633\u062a",
+    "name_tr": "\u0635\u0627\u0644\u062d \u062a\u0633\u062a",
+    "code": "Saleh-test",
+    "country_code": "TR",
+    "address": null,
+    "address_ar": null,
+    "address_en": null,
+    "address_tr": null,
+    "latitude": 41.0510950999999977284460328519344329833984375,
+    "longitude": 28.837759500000000656427801004610955715179443359375,
+    "geofence_radius_meters": 15,
+    "qr_secret": "IWtditMuVcZHV1r8BROG4SOB21Ju7m0b8e5JbJ64vkoKftKNvgxxapOpftBL6c8O",
+    "qr_token": "QR_SALEH-TEST_9DZmLCo4wZXc7EoZuThJlnOvY4Nh0L18",
+    "qr_generated_at": "2026-12-06T04:39:52.000000Z",
+    "is_active": true,
+    "deleted_at": null,
+    "created_at": "2026-12-05T17:13:16.000000Z",
+    "updated_at": "2026-12-06T04:39:52.000000Z"
   }
 }

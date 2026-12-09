@@ -2,7 +2,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
-import '../../../../login/data/model/login_res/login_res.dart';
+import '../get_currenttendance_users/get_currenttendance_users.dart';
 
 part 'check_in_today_status_res.freezed.dart';
 part 'check_in_today_status_res.g.dart';
@@ -15,8 +15,7 @@ class CheckInTodayStatusRes with _$CheckInTodayStatusRes, EquatableMixin {
     required String date,
     required bool has_checked_in,
     required bool is_open,
-    required dynamic active_attendance,
-    required Shift? shift,
+    required Activeattendance? active_attendance,
     required Branch? branch,
   }) = _CheckInTodayStatusRes;
 
@@ -33,6 +32,32 @@ class CheckInTodayStatusRes with _$CheckInTodayStatusRes, EquatableMixin {
   ];
 
 }
+
+@freezed
+class Activeattendance with _$Activeattendance, EquatableMixin {
+  const Activeattendance._();
+  @JsonSerializable(explicitToJson: true)
+  const factory Activeattendance({
+    required int id,
+    required String? check_in_at,
+    required String? check_out_at,
+    required Checkinmethod? check_in_method,
+    required Checkoutmethod? check_out_method,
+  }) = _Activeattendance;
+
+  factory Activeattendance.fromJson(Map<String, dynamic> json) => _$ActiveattendanceFromJson(json);
+
+  @override
+  List<Object?> get props => [
+    id,
+    check_in_at,
+    check_out_at,
+    check_in_method,
+    check_out_method,
+  ];
+
+}
+
 
 
 @freezed
@@ -77,4 +102,3 @@ class Branch with _$Branch, EquatableMixin {
   ];
 
 }
-

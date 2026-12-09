@@ -15,6 +15,16 @@ abstract class _$AppRouter extends RootStackRouter {
 
   @override
   final Map<String, PageFactory> pagesMap = {
+    ChangePasswordRoute.name: (routeData) {
+      final args = routeData.argsAs<ChangePasswordRouteArgs>(orElse: () =>   ChangePasswordRouteArgs.noArgs());
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: WrappedRoute(
+            child: ChangePasswordPage(
+           args: args ,
+        )),
+      );
+    },
     AttendanceRecordsRoute.name: (routeData) {
       final args = routeData.argsAs<AttendanceRecordsRouteArgs>( );
       return AutoRoutePage<dynamic>(
@@ -867,4 +877,26 @@ class AttendanceRecordsRoute extends PageRouteInfo<AttendanceRecordsRouteArgs> {
 class AttendanceRecordsRouteArgs {
   const AttendanceRecordsRouteArgs(this.homeCubit);
   final HomeCubit homeCubit;
+}
+
+/// generated route for
+/// [ChangePasswordPage]
+class ChangePasswordRoute extends PageRouteInfo<ChangePasswordRouteArgs> {
+  ChangePasswordRoute({
+   required ChangePasswordRouteArgs args  ,
+    List<PageRouteInfo>? children,
+  }) : super(
+    ChangePasswordRoute.name,
+    args: args,
+    initialChildren: children,
+  );
+
+  static const String name = 'ChangePasswordRoute';
+
+  static const PageInfo<ChangePasswordRouteArgs> page =
+  PageInfo<ChangePasswordRouteArgs>(name);
+}
+class ChangePasswordRouteArgs {
+  const ChangePasswordRouteArgs( );
+   static ChangePasswordRouteArgs noArgs()=>ChangePasswordRouteArgs();
 }

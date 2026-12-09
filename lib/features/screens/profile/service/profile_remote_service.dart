@@ -1,6 +1,8 @@
+import 'package:newf/core/constants/app_typedef.dart';
 import 'package:newf/core/constants/app_constant.dart';
 import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/core/storage/storage_helper.dart';
+import 'package:newf/features/screens/profile/data/model/change_password_parm.dart';
 import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/data/repo/base_profile_repo.dart';
 import 'package:newf/features/screens/profile/service/base_profile_service.dart';
@@ -52,6 +54,18 @@ class ProfileRemoteService implements BaseProfileService {
         cancelToken: token,
       ),
       clearLocal: () => _localRepo.clearAllData(),
+    );
+  }
+
+  @override
+  Future<void> changePasswordServ(
+    RequestCallbackObserver<DeleteShiftRes, ChangePasswordParm> requestInfo,
+  ) {
+    return requestInfo.handleRequest(
+      fetchFromClient: (token) => _remoteRepo.changePasswordApi(
+        requestInfo.parameter,
+        cancelToken: token,
+      ),
     );
   }
 }

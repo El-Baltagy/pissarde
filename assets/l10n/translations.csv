@@ -401,3 +401,14 @@ max_allowed_is_11_characters,max allowed is 11 characters,الحد الأقصى 
 attendance_records,attendance records,سجلات الحضور,katılım kayıtları
 
 completed,completed,مكتمل,tamamlanmış
+
+change_password,change password,تغيير كلمة المرور,şifre değiştir
+current_password,current password,كلمة المرور الحالية,Mevcut Şifre
+new_password,new password,كلمة المرور الجديدة,Yeni Şifre
+confirm_password,confirm password,تأكيد كلمة المرور,şifreyi onayla
+passwords_do_not_match,passwords do not match,كلمات المرور غير متطابقة,şifreler eşleşmiyor
+password_changed_successfully,password changed successfully,تم تغيير كلمة المرور بنجاح,şifre başarıyla değiştirildi
+enter_current_password,enter current password,أدخل كلمة المرور الحالية,mevcut şifreyi girin
+enter_new_password,enter new password,أدخل كلمة المرور الجديدة,yeni şifreyi girin
+enter_confirm_password,enter confirm password,أدخل تأكيد كلمة المرور,şifreyi girin onaylayın
+you_r_status_is_not_checked_in,you'r status is not checked in,حالتك الحالية: لم يتم تسجيل الحضور,Mevcut durumunuz: Mesai girişiniz kaydedilmedi

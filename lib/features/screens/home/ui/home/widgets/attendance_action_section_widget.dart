@@ -18,6 +18,7 @@ import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_ca
 import 'package:newf/features/screens/login/controller/login_cubit.dart';
 import 'package:newf/features/screens/login/controller/login_state.dart';
 import 'package:newf/features/screens/login/data/model/login_res/login_res.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../data/model/check_in_today_status_res/check_in_today_status_res.dart';
 
@@ -63,34 +64,24 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
             ),
           ],
         ),
-        child: BlocSelector<LoginCubit, LoginState, bool>(
-          selector: _selectIsCheckedIn,
-          builder: (context, isCheckedIn) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSizes.s12,
-              children: [
-                // if(false)
-                BlocSelector<HomeCubit, HomeState, ({CheckInTodayStatusRes? status, bool isLoading})>(
-                  selector: _selectTodayStatus,
-                  builder: (context, today) => _buildStatusHeader(
-                    isCheckedIn: isCheckedIn,
-                    status: today.status,
-                    isLoading: today.isLoading,
-                  ),
-                ),
-                BlocSelector<HomeCubit, HomeState, bool>(
-                  selector: _selectIsActionLoading,
-                  builder: (context, isActionLoading) => _buildToggleButton(
-                    context: context,
-                    isCheckedIn: isCheckedIn,
-                    isLoading: isActionLoading || _isLocating,
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
+        child: BlocSelector<HomeCubit, HomeState, ({CheckInTodayStatusRes? status, bool isLoading})>(selector: _selectTodayStatus,  builder: (context, today) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSizes.s12,
+            children: [
+              // if(false)
+              _buildStatusHeader(
+                status: today.status,
+                isLoading: today.isLoading,
+              ),
+              _buildToggleButton(
+                context: context,
+                isCheckedIn: today.status?.active_attendance==null,
+                isLoading: today.isLoading || _isLocating,
+              )
+            ],
+          );
+        },)
       ),
     );
   }
@@ -253,37 +244,37 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
       /// 1. Gate: permission + GPS must be ready before anything else
 
 
-      final bool ready = await _ensureLocationReady();
-      if (!mounted || !ready) return;
-
-      // 2. Fetch GPS coordinates (service is on + permission granted)
-      final pos = await PositionHelper.instance.getLatLng();
-      if (!mounted) return;
-
-      if (pos == null) {
-        context.showToast('location_unavailable'.tr(), isSuccess: false);
-        return;
-      }
-
-      setState(() => _isLocating = false);
-
-      // 3. Open QR scanner
-      final scannedToken = await Navigator.of(context).push<String>(
-        MaterialPageRoute(builder: (_) => const QrCameraScannerPage()),
-      );
-
-      if (!mounted || scannedToken == null || scannedToken.trim().isEmpty) return;
-
-      if (!validateQrToken(context, scannedToken)) return;
+      // final bool ready = await _ensureLocationReady();
+      // if (!mounted || !ready) return;
+      //
+      // // 2. Fetch GPS coordinates (service is on + permission granted)
+      // final pos = await PositionHelper.instance.getLatLng();
+      // if (!mounted) return;
+      //
+      // if (pos == null) {
+      //   context.showToast('location_unavailable'.tr(), isSuccess: false);
+      //   return;
+      // }
+      //
+      // setState(() => _isLocating = false);
+      //
+      // // 3. Open QR scanner
+      // final scannedToken = await Navigator.of(context).push<String>(
+      //   MaterialPageRoute(builder: (_) => const QrCameraScannerPage()),
+      // );
+      //
+      // if (!mounted || scannedToken == null || scannedToken.trim().isEmpty) return;
+      //
+      // if (!validateQrToken(context, scannedToken)) return;
 
       // 4. Submit
 
-      final String latitude = pos.latitude.toString();
-      final String longitude = pos.longitude.toString();
-      final String qrToken = scannedToken.trim();
-      // final String latitude =  '41.0510950999999977284460328519344329833984375';
-      // final String longitude ='28.837759500000000656427801004610955715179443359375';
-      // final String qrToken = 'QR_SALEH-TEST_9DZmLCo4wZXc7EoZuThJlnOvY4Nh0L18';
+      // final String latitude = pos.latitude.toString();
+      // final String longitude = pos.longitude.toString();
+      // final String qrToken = scannedToken.trim();
+      final String latitude =  '41.0510950999999977284460328519344329833984375';
+      final String longitude ='28.837759500000000656427801004610955715179443359375';
+      final String qrToken = 'QR_SALEH-TEST_9DZmLCo4wZXc7EoZuThJlnOvY4Nh0L18';
 
       final cubit = context.read<HomeCubit>();
       if (isCheckedIn) {
@@ -300,14 +291,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
     }
   }
 
-  // ─── Build ────────────────────────────────────────────────────────────────
 
-  bool _selectIsCheckedIn(LoginState state) {
-    if (state is GetProfileState && state.baseEmit is Success<User>) {
-      return (state.baseEmit as Success<User>).data?.is_working == true;
-    }
-    return false;
-  }
 
   ({CheckInTodayStatusRes? status, bool isLoading}) _selectTodayStatus(HomeState state) {
     if (state is! HomeLoaded) return (status: null, isLoading: false);
@@ -316,10 +300,6 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
     return (status: status, isLoading: attendanceState is Loading);
   }
 
-  bool _selectIsActionLoading(HomeState state) {
-    if (state is! HomeLoaded) return false;
-    return state.checkInState is Loading || state.checkOutState is Loading;
-  }
 
 
 
@@ -363,15 +343,17 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
   // ─── Helpers ─────────────────────────────────────────────────────────────
 
   Widget _buildStatusHeader({
-    required bool isCheckedIn,
     required CheckInTodayStatusRes? status,
     required bool isLoading,
   }) {
+    // if (true) {
     if (isLoading && status == null) {
-      return Center(
-        child: Text(
-          'current_status_attendance_time'.tr(),
-          style: AppTextStyles.font12Medium.copyWith(color: AppColors.lightTextSecondary),
+      return Skeletonizer(
+        child: Center(
+          child: Text(
+            'current_status_attendance_time'.tr(),
+            style: AppTextStyles.font12Medium.copyWith(color: AppColors.lightTextSecondary),
+          ),
         ),
       );
     }
@@ -388,15 +370,17 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
               height: AppSizes.s8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isCheckedIn ? AppColors.onlineGreen : AppColors.notificationRed,
+                color: status?.active_attendance!=null ? AppColors.onlineGreen : AppColors.notificationRed,
               ),
             ),
             Text(
-              isCheckedIn
-                  ? 'you_r_status_is_checked_in'.tr()
-                  : 'you_r_status_is_checked_out'.tr(),
+            status?.active_attendance==null?
+            'you_r_status_is_not_checked_in'.tr():
+    [status?.active_attendance?.check_in_method,status?.active_attendance?.check_out_method]
+        .every((e) => e!=null)?'you_r_status_is_checked_out'.tr():
+    'you_r_status_is_checked_in'.tr(),
               style: AppTextStyles.font12Medium.copyWith(
-                color: isCheckedIn ? AppColors.statusPresentText : AppColors.lightTextSecondary,
+                color: status?.active_attendance!=null ? AppColors.statusPresentText : AppColors.lightTextSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),

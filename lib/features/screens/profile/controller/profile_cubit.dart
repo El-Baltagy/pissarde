@@ -4,6 +4,7 @@ import 'package:newf/core/base/base_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/main.dart';
+import 'package:newf/features/screens/profile/data/model/change_password_parm.dart';
 import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/service/base_profile_service.dart';
 import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
@@ -30,11 +31,16 @@ class ProfileCubit extends BaseCubit<ProfileState> {
 
     int get deleteAccountKeyCode => AppConstant.deleteAccountKeyCode;
 
+    int get changePasswordKeyCode => AppConstant.changePasswordKeyCode;
+
   @override
   Future<void> init() async {}
 
   @override
   Future<void> close() {
+    // add every key in file
+    CancelManager.cancel(changePasswordKeyCode);
+
     // add every key in file
     CancelManager.cancel(deleteAccountKeyCode);
 
@@ -74,6 +80,21 @@ class ProfileCubit extends BaseCubit<ProfileState> {
           onLoadCallback: () => safeEmit(_current.copyWith(deleteAccountState: Loading())),
           onRightCallback: (data) => safeEmit(_current.copyWith(deleteAccountState: Success(data))),
           onLeftCallback: (failure) => safeEmit(_current.copyWith(deleteAccountState: ErrorState(failure))),
+        ),
+      );
+    });
+  }
+
+  Future<void> changePasswordFunc(BaseRequestBackType baseRequestBackType,{ChangePasswordParm? parameter}) async {
+    await CancelManager.runCancelableFun(changePasswordKeyCode, (token) async {
+      await _service.changePasswordServ(
+        RequestCallbackObserver<DeleteShiftRes, ChangePasswordParm>(
+          baseRequestBackType: baseRequestBackType ,
+          parameter: parameter,
+          cancelToken: token,
+          onLoadCallback: () => safeEmit(_current.copyWith(changePasswordState: Loading())),
+          onRightCallback: (data) => safeEmit(_current.copyWith(changePasswordState: Success(data))),
+          onLeftCallback: (failure) => safeEmit(_current.copyWith(changePasswordState: ErrorState(failure))),
         ),
       );
     });

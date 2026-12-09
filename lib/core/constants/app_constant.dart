@@ -139,5 +139,9 @@ abstract class AppConstant {
   static const String getAttendanceRecordsKeyCash = 'home_getAttendanceRecords_cache';
 
   static const int getAttendanceRecordsKeyCode = 9162;
+
+  static const String changePasswordKeyCash = 'profile_changePassword_cache';
+
+  static const int changePasswordKeyCode = 2495;
 }
 

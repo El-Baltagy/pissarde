@@ -36,6 +36,11 @@ class ListOptionsWidget extends StatelessWidget {
       // ),
 
       (
+        icon: Icons.lock_outline,
+        title: 'change_password'.tr(),
+        onTap: () => context.router.push(ChangePasswordRoute(args: ChangePasswordRouteArgs())),
+      ),
+      (
         icon: Icons.privacy_tip_outlined,
         title: 'privacy_policy'.tr(),
         onTap: () => context.router.push(PrivacyPolicyRoute(args: PrivacyPolicyRouteArgs())),

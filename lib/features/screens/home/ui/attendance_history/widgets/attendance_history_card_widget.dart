@@ -13,9 +13,30 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
 
   final DataItem item;
 
+  /// Resolves status badge background and foreground colors from status value.
+  ({Color bg, Color fg}) _statusColors() {
+    switch (item.status.value) {
+      case 'present':
+      case 'on_time':
+        return (bg: AppColors.statusPresentBg, fg: AppColors.statusPresentText);
+      case 'late':
+        return (bg: AppColors.statusLateBg, fg: AppColors.statusLateText);
+      case 'absent':
+        return (bg: AppColors.statusAbsentBg, fg: AppColors.statusAbsentText);
+      case 'on_leave':
+      case 'leave':
+        return (bg: AppColors.statusLeaveBg, fg: AppColors.statusLeaveText);
+      default:
+        return (
+          bg: AppColors.roleSwitchBg,
+          fg: AppColors.contractorGreyText,
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isLate = (item.late_minutes??0) > 0;
+    final statusPalette = _statusColors();
 
     return Container(
       padding: const EdgeInsets.all(AppPadding.p16),
@@ -52,17 +73,13 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
                   vertical: AppPadding.p4,
                 ),
                 decoration: BoxDecoration(
-                  color: isLate
-                      ? AppColors.tagReviewBg
-                      : AppColors.tagApprovedBg,
+                  color: statusPalette.bg,
                   borderRadius: BorderRadius.circular(AppSizes.r20),
                 ),
                 child: Text(
                   item.status.label,
                   style: AppTextStyles.font11Bold.copyWith(
-                    color: isLate
-                        ? AppColors.tagReviewText
-                        : AppColors.tagApprovedText,
+                    color: statusPalette.fg,
                   ),
                 ),
               ),
@@ -119,13 +136,13 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
               children: [
                 if ((item.late_minutes??0 )> 0)
                   _buildMetricChip(
-                    '${'late'.tr()}: ${item.late_minutes} m',
-                    AppColors.tagReviewBg,
-                    AppColors.tagReviewText,
+                    '${'late'.tr()}: ${item.late_minutes} ${'minutes'.tr()}',
+                    AppColors.statusLateBg,
+                    AppColors.statusLateText,
                   ),
                 if ((item.early_departure_minutes??0) > 0)
                   _buildMetricChip(
-                    '${'early_departure'.tr()}: ${item.early_departure_minutes} m',
+                    '${'early_departure'.tr()}: ${item.early_departure_minutes} ${'minutes'.tr()}',
                     AppColors.tagReviewBg,
                     AppColors.tagReviewText,
                   ),

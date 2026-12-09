@@ -83,31 +83,33 @@ class _ProfilePageState extends ProfilePageBaseState {
           elevation: 0,
           centerTitle: true,
         ),
-        body: SingleChildScrollView(
-          child: Semantics(
-            label: 'User Profile and Account Settings',
-            child: Padding(
-              padding: const EdgeInsets.all(
-                AppPadding.p16,
-              ).copyWith(bottom: 80),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppSizes.s16,
-                children: [
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: Semantics(
+              label: 'User Profile and Account Settings',
+              child: Padding(
+                padding: const EdgeInsets.all(
+                  AppPadding.p16,
+                ).copyWith(bottom: 80),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSizes.s16,
+                  children: [
 
-                  ProfileCardWidget(  ),
-                  LanguageSelectorWidget(),
-                  ListOptionsWidget(
-                    profileCubit: profileCubit
-                  ),
-                  LogoutButtonWidget(),
-                  if(Platform.isIOS)
-                  Semantics(
-                    label: 'delete_account'.tr(),
-                    button: true,
-                    child: const DeleteAccountButtonWidget(),
-                  ),
-                ],
+                    ProfileCardWidget(  ),
+                    LanguageSelectorWidget(),
+                    ListOptionsWidget(
+                      profileCubit: profileCubit
+                    ),
+                    LogoutButtonWidget(),
+                    if(Platform.isIOS)
+                    Semantics(
+                      label: 'delete_account'.tr(),
+                      button: true,
+                      child: const DeleteAccountButtonWidget(),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

@@ -70,6 +70,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSizes.s12,
               children: [
+                // if(false)
                 BlocSelector<HomeCubit, HomeState, ({CheckInTodayStatusRes? status, bool isLoading})>(
                   selector: _selectTodayStatus,
                   builder: (context, today) => _buildStatusHeader(

@@ -47,7 +47,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
   @override
   Widget build(BuildContext context) {
     return BlocListener<HomeCubit, HomeState>(
-      listenWhen: _listenWhen,
+      // listenWhen: _listenWhen,
       listener: _cubitListener,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: AppPadding.p16),
@@ -76,7 +76,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
               ),
               _buildToggleButton(
                 context: context,
-                isCheckedIn: today.status?.active_attendance==null,
+                isCheckedIn: today.status?.active_attendance!=null,
                 isLoading: today.isLoading || _isLocating,
               )
             ],
@@ -319,6 +319,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
       fallbackSuccessKey: 'check_out_successfully',
       onReset: homeCubit.resetCheckOutState,
     );
+
   }
 
   void _handleActionResult({
@@ -334,6 +335,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
       );
       onReset();
       context.read<LoginCubit>().getProfileFunc(Reload());
+
     } else if (actionState is ErrorState) {
       context.showToast(actionState.failure.message, isSuccess: false);
       onReset();

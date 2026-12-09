@@ -16,12 +16,12 @@ _$CheckInTodayStatusResImpl _$$CheckInTodayStatusResImplFromJson(
           ? null
           : Activeattendance.fromJson(
               json['active_attendance'] as Map<String, dynamic>),
-      shift: json['shift'] == null
-          ? null
-          : Shift.fromJson(json['shift'] as Map<String, dynamic>),
       branch: json['branch'] == null
           ? null
           : Branch.fromJson(json['branch'] as Map<String, dynamic>),
+      shift: json['shift'] == null
+          ? null
+          : Shift.fromJson(json['shift'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$CheckInTodayStatusResImplToJson(
@@ -31,8 +31,8 @@ Map<String, dynamic> _$$CheckInTodayStatusResImplToJson(
       'has_checked_in': instance.has_checked_in,
       'is_open': instance.is_open,
       'active_attendance': instance.active_attendance?.toJson(),
-      'shift': instance.shift?.toJson(),
       'branch': instance.branch?.toJson(),
+      'shift': instance.shift?.toJson(),
     };
 
 _$ActiveattendanceImpl _$$ActiveattendanceImplFromJson(
@@ -61,23 +61,21 @@ Map<String, dynamic> _$$ActiveattendanceImplToJson(
       'check_out_method': instance.check_out_method?.toJson(),
     };
 
-_$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String,
-      employee_code: json['employee_code'] as String,
-    );
-
-Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'employee_code': instance.employee_code,
-    };
-
 _$BranchImpl _$$BranchImplFromJson(Map<String, dynamic> json) => _$BranchImpl(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       code: json['code'] as String,
+      address: json['address'] as String?,
+      latitude: (json['latitude'] as num).toDouble(),
+      longitude: (json['longitude'] as num).toDouble(),
+      geofence_radius_meters: (json['geofence_radius_meters'] as num).toInt(),
+      qr_secret: json['qr_secret'] as String,
+      qr_token: json['qr_token'] as String,
+      qr_generated_at: json['qr_generated_at'] as String,
+      is_active: json['is_active'] as bool,
+      deleted_at: json['deleted_at'],
+      created_at: json['created_at'] as String,
+      updated_at: json['updated_at'] as String,
     );
 
 Map<String, dynamic> _$$BranchImplToJson(_$BranchImpl instance) =>
@@ -85,26 +83,15 @@ Map<String, dynamic> _$$BranchImplToJson(_$BranchImpl instance) =>
       'id': instance.id,
       'name': instance.name,
       'code': instance.code,
-    };
-
-_$ShiftImpl _$$ShiftImplFromJson(Map<String, dynamic> json) => _$ShiftImpl(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String,
-    );
-
-Map<String, dynamic> _$$ShiftImplToJson(_$ShiftImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-    };
-
-_$StatusImpl _$$StatusImplFromJson(Map<String, dynamic> json) => _$StatusImpl(
-      value: json['value'] as String,
-      label: json['label'] as String,
-    );
-
-Map<String, dynamic> _$$StatusImplToJson(_$StatusImpl instance) =>
-    <String, dynamic>{
-      'value': instance.value,
-      'label': instance.label,
+      'address': instance.address,
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
+      'geofence_radius_meters': instance.geofence_radius_meters,
+      'qr_secret': instance.qr_secret,
+      'qr_token': instance.qr_token,
+      'qr_generated_at': instance.qr_generated_at,
+      'is_active': instance.is_active,
+      'deleted_at': instance.deleted_at,
+      'created_at': instance.created_at,
+      'updated_at': instance.updated_at,
     };

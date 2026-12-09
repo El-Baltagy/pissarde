@@ -159,7 +159,7 @@ class AttendanceTodayBodyWidget extends StatelessWidget {
         (label: 'shift_code'.tr(), value: data.shift?.code??''),
         (
           label: 'grace_period'.tr(),
-          value: '${data.shift?.grace_period_minutes} min',
+          value: '${data.shift?.grace_period_minutes} ${'minutes'.tr()}',
         ),
       ],
       footer: schedule?.isEmpty==true

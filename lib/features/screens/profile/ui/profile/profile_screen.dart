@@ -90,7 +90,7 @@ class _ProfilePageState extends ProfilePageBaseState {
               child: Padding(
                 padding: const EdgeInsets.all(
                   AppPadding.p16,
-                ).copyWith(bottom: 80),
+                ).copyWith(bottom: 15),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppSizes.s16,

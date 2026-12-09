@@ -690,3 +690,517 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
   _$$PendingApprovalLeavesItemImplCopyWith<_$PendingApprovalLeavesItemImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
+
+User _$UserFromJson(Map<String, dynamic> json) {
+  return _User.fromJson(json);
+}
+
+/// @nodoc
+mixin _$User {
+  int get id => throw _privateConstructorUsedError;
+  String get employee_code => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get email => throw _privateConstructorUsedError;
+  String get phone => throw _privateConstructorUsedError;
+  dynamic get email_verified_at => throw _privateConstructorUsedError;
+  String get role => throw _privateConstructorUsedError;
+  String get employee_type => throw _privateConstructorUsedError;
+  String get work_type => throw _privateConstructorUsedError;
+  int get branch_id => throw _privateConstructorUsedError;
+  dynamic get supervisor_id => throw _privateConstructorUsedError;
+  int get shift_id => throw _privateConstructorUsedError;
+  dynamic get duty_authorized_branch_ids => throw _privateConstructorUsedError;
+  bool get is_active => throw _privateConstructorUsedError;
+  dynamic get avatar_url => throw _privateConstructorUsedError;
+  String get created_at => throw _privateConstructorUsedError;
+  String get updated_at => throw _privateConstructorUsedError;
+  dynamic get deleted_at => throw _privateConstructorUsedError;
+  Branch? get branch => throw _privateConstructorUsedError;
+  Shift? get shift => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $UserCopyWith<User> get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UserCopyWith<$Res> {
+  factory $UserCopyWith(User value, $Res Function(User) then) =
+      _$UserCopyWithImpl<$Res, User>;
+  @useResult
+  $Res call(
+      {int id,
+      String employee_code,
+      String name,
+      String? email,
+      String phone,
+      dynamic email_verified_at,
+      String role,
+      String employee_type,
+      String work_type,
+      int branch_id,
+      dynamic supervisor_id,
+      int shift_id,
+      dynamic duty_authorized_branch_ids,
+      bool is_active,
+      dynamic avatar_url,
+      String created_at,
+      String updated_at,
+      dynamic deleted_at,
+      Branch? branch,
+      Shift? shift});
+
+  $BranchCopyWith<$Res>? get branch;
+  $ShiftCopyWith<$Res>? get shift;
+}
+
+/// @nodoc
+class _$UserCopyWithImpl<$Res, $Val extends User>
+    implements $UserCopyWith<$Res> {
+  _$UserCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? employee_code = null,
+    Object? name = null,
+    Object? email = freezed,
+    Object? phone = null,
+    Object? email_verified_at = freezed,
+    Object? role = null,
+    Object? employee_type = null,
+    Object? work_type = null,
+    Object? branch_id = null,
+    Object? supervisor_id = freezed,
+    Object? shift_id = null,
+    Object? duty_authorized_branch_ids = freezed,
+    Object? is_active = null,
+    Object? avatar_url = freezed,
+    Object? created_at = null,
+    Object? updated_at = null,
+    Object? deleted_at = freezed,
+    Object? branch = freezed,
+    Object? shift = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      employee_code: null == employee_code
+          ? _value.employee_code
+          : employee_code // ignore: cast_nullable_to_non_nullable
+              as String,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      phone: null == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String,
+      email_verified_at: freezed == email_verified_at
+          ? _value.email_verified_at
+          : email_verified_at // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      role: null == role
+          ? _value.role
+          : role // ignore: cast_nullable_to_non_nullable
+              as String,
+      employee_type: null == employee_type
+          ? _value.employee_type
+          : employee_type // ignore: cast_nullable_to_non_nullable
+              as String,
+      work_type: null == work_type
+          ? _value.work_type
+          : work_type // ignore: cast_nullable_to_non_nullable
+              as String,
+      branch_id: null == branch_id
+          ? _value.branch_id
+          : branch_id // ignore: cast_nullable_to_non_nullable
+              as int,
+      supervisor_id: freezed == supervisor_id
+          ? _value.supervisor_id
+          : supervisor_id // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      shift_id: null == shift_id
+          ? _value.shift_id
+          : shift_id // ignore: cast_nullable_to_non_nullable
+              as int,
+      duty_authorized_branch_ids: freezed == duty_authorized_branch_ids
+          ? _value.duty_authorized_branch_ids
+          : duty_authorized_branch_ids // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      is_active: null == is_active
+          ? _value.is_active
+          : is_active // ignore: cast_nullable_to_non_nullable
+              as bool,
+      avatar_url: freezed == avatar_url
+          ? _value.avatar_url
+          : avatar_url // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      created_at: null == created_at
+          ? _value.created_at
+          : created_at // ignore: cast_nullable_to_non_nullable
+              as String,
+      updated_at: null == updated_at
+          ? _value.updated_at
+          : updated_at // ignore: cast_nullable_to_non_nullable
+              as String,
+      deleted_at: freezed == deleted_at
+          ? _value.deleted_at
+          : deleted_at // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      branch: freezed == branch
+          ? _value.branch
+          : branch // ignore: cast_nullable_to_non_nullable
+              as Branch?,
+      shift: freezed == shift
+          ? _value.shift
+          : shift // ignore: cast_nullable_to_non_nullable
+              as Shift?,
+    ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $BranchCopyWith<$Res>? get branch {
+    if (_value.branch == null) {
+      return null;
+    }
+
+    return $BranchCopyWith<$Res>(_value.branch!, (value) {
+      return _then(_value.copyWith(branch: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $ShiftCopyWith<$Res>? get shift {
+    if (_value.shift == null) {
+      return null;
+    }
+
+    return $ShiftCopyWith<$Res>(_value.shift!, (value) {
+      return _then(_value.copyWith(shift: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
+  factory _$$UserImplCopyWith(
+          _$UserImpl value, $Res Function(_$UserImpl) then) =
+      __$$UserImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {int id,
+      String employee_code,
+      String name,
+      String? email,
+      String phone,
+      dynamic email_verified_at,
+      String role,
+      String employee_type,
+      String work_type,
+      int branch_id,
+      dynamic supervisor_id,
+      int shift_id,
+      dynamic duty_authorized_branch_ids,
+      bool is_active,
+      dynamic avatar_url,
+      String created_at,
+      String updated_at,
+      dynamic deleted_at,
+      Branch? branch,
+      Shift? shift});
+
+  @override
+  $BranchCopyWith<$Res>? get branch;
+  @override
+  $ShiftCopyWith<$Res>? get shift;
+}
+
+/// @nodoc
+class __$$UserImplCopyWithImpl<$Res>
+    extends _$UserCopyWithImpl<$Res, _$UserImpl>
+    implements _$$UserImplCopyWith<$Res> {
+  __$$UserImplCopyWithImpl(_$UserImpl _value, $Res Function(_$UserImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? employee_code = null,
+    Object? name = null,
+    Object? email = freezed,
+    Object? phone = null,
+    Object? email_verified_at = freezed,
+    Object? role = null,
+    Object? employee_type = null,
+    Object? work_type = null,
+    Object? branch_id = null,
+    Object? supervisor_id = freezed,
+    Object? shift_id = null,
+    Object? duty_authorized_branch_ids = freezed,
+    Object? is_active = null,
+    Object? avatar_url = freezed,
+    Object? created_at = null,
+    Object? updated_at = null,
+    Object? deleted_at = freezed,
+    Object? branch = freezed,
+    Object? shift = freezed,
+  }) {
+    return _then(_$UserImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      employee_code: null == employee_code
+          ? _value.employee_code
+          : employee_code // ignore: cast_nullable_to_non_nullable
+              as String,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      phone: null == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String,
+      email_verified_at: freezed == email_verified_at
+          ? _value.email_verified_at
+          : email_verified_at // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      role: null == role
+          ? _value.role
+          : role // ignore: cast_nullable_to_non_nullable
+              as String,
+      employee_type: null == employee_type
+          ? _value.employee_type
+          : employee_type // ignore: cast_nullable_to_non_nullable
+              as String,
+      work_type: null == work_type
+          ? _value.work_type
+          : work_type // ignore: cast_nullable_to_non_nullable
+              as String,
+      branch_id: null == branch_id
+          ? _value.branch_id
+          : branch_id // ignore: cast_nullable_to_non_nullable
+              as int,
+      supervisor_id: freezed == supervisor_id
+          ? _value.supervisor_id
+          : supervisor_id // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      shift_id: null == shift_id
+          ? _value.shift_id
+          : shift_id // ignore: cast_nullable_to_non_nullable
+              as int,
+      duty_authorized_branch_ids: freezed == duty_authorized_branch_ids
+          ? _value.duty_authorized_branch_ids
+          : duty_authorized_branch_ids // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      is_active: null == is_active
+          ? _value.is_active
+          : is_active // ignore: cast_nullable_to_non_nullable
+              as bool,
+      avatar_url: freezed == avatar_url
+          ? _value.avatar_url
+          : avatar_url // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      created_at: null == created_at
+          ? _value.created_at
+          : created_at // ignore: cast_nullable_to_non_nullable
+              as String,
+      updated_at: null == updated_at
+          ? _value.updated_at
+          : updated_at // ignore: cast_nullable_to_non_nullable
+              as String,
+      deleted_at: freezed == deleted_at
+          ? _value.deleted_at
+          : deleted_at // ignore: cast_nullable_to_non_nullable
+              as dynamic,
+      branch: freezed == branch
+          ? _value.branch
+          : branch // ignore: cast_nullable_to_non_nullable
+              as Branch?,
+      shift: freezed == shift
+          ? _value.shift
+          : shift // ignore: cast_nullable_to_non_nullable
+              as Shift?,
+    ));
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$UserImpl extends _User {
+  const _$UserImpl(
+      {required this.id,
+      required this.employee_code,
+      required this.name,
+      required this.email,
+      required this.phone,
+      required this.email_verified_at,
+      required this.role,
+      required this.employee_type,
+      required this.work_type,
+      required this.branch_id,
+      required this.supervisor_id,
+      required this.shift_id,
+      required this.duty_authorized_branch_ids,
+      required this.is_active,
+      required this.avatar_url,
+      required this.created_at,
+      required this.updated_at,
+      required this.deleted_at,
+      required this.branch,
+      required this.shift})
+      : super._();
+
+  factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UserImplFromJson(json);
+
+  @override
+  final int id;
+  @override
+  final String employee_code;
+  @override
+  final String name;
+  @override
+  final String? email;
+  @override
+  final String phone;
+  @override
+  final dynamic email_verified_at;
+  @override
+  final String role;
+  @override
+  final String employee_type;
+  @override
+  final String work_type;
+  @override
+  final int branch_id;
+  @override
+  final dynamic supervisor_id;
+  @override
+  final int shift_id;
+  @override
+  final dynamic duty_authorized_branch_ids;
+  @override
+  final bool is_active;
+  @override
+  final dynamic avatar_url;
+  @override
+  final String created_at;
+  @override
+  final String updated_at;
+  @override
+  final dynamic deleted_at;
+  @override
+  final Branch? branch;
+  @override
+  final Shift? shift;
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UserImplCopyWith<_$UserImpl> get copyWith =>
+      __$$UserImplCopyWithImpl<_$UserImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$UserImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _User extends User {
+  const factory _User(
+      {required final int id,
+      required final String employee_code,
+      required final String name,
+      required final String? email,
+      required final String phone,
+      required final dynamic email_verified_at,
+      required final String role,
+      required final String employee_type,
+      required final String work_type,
+      required final int branch_id,
+      required final dynamic supervisor_id,
+      required final int shift_id,
+      required final dynamic duty_authorized_branch_ids,
+      required final bool is_active,
+      required final dynamic avatar_url,
+      required final String created_at,
+      required final String updated_at,
+      required final dynamic deleted_at,
+      required final Branch? branch,
+      required final Shift? shift}) = _$UserImpl;
+  const _User._() : super._();
+
+  factory _User.fromJson(Map<String, dynamic> json) = _$UserImpl.fromJson;
+
+  @override
+  int get id;
+  @override
+  String get employee_code;
+  @override
+  String get name;
+  @override
+  String? get email;
+  @override
+  String get phone;
+  @override
+  dynamic get email_verified_at;
+  @override
+  String get role;
+  @override
+  String get employee_type;
+  @override
+  String get work_type;
+  @override
+  int get branch_id;
+  @override
+  dynamic get supervisor_id;
+  @override
+  int get shift_id;
+  @override
+  dynamic get duty_authorized_branch_ids;
+  @override
+  bool get is_active;
+  @override
+  dynamic get avatar_url;
+  @override
+  String get created_at;
+  @override
+  String get updated_at;
+  @override
+  dynamic get deleted_at;
+  @override
+  Branch? get branch;
+  @override
+  Shift? get shift;
+  @override
+  @JsonKey(ignore: true)
+  _$$UserImplCopyWith<_$UserImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

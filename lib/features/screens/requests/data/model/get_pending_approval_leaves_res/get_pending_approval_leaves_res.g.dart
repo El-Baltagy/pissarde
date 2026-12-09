@@ -73,3 +73,54 @@ Map<String, dynamic> _$$PendingApprovalLeavesItemImplToJson(
       'user': instance.user.toJson(),
       'leave_type': instance.leave_type.toJson(),
     };
+
+_$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
+      id: (json['id'] as num).toInt(),
+      employee_code: json['employee_code'] as String,
+      name: json['name'] as String,
+      email: json['email'] as String?,
+      phone: json['phone'] as String,
+      email_verified_at: json['email_verified_at'],
+      role: json['role'] as String,
+      employee_type: json['employee_type'] as String,
+      work_type: json['work_type'] as String,
+      branch_id: (json['branch_id'] as num).toInt(),
+      supervisor_id: json['supervisor_id'],
+      shift_id: (json['shift_id'] as num).toInt(),
+      duty_authorized_branch_ids: json['duty_authorized_branch_ids'],
+      is_active: json['is_active'] as bool,
+      avatar_url: json['avatar_url'],
+      created_at: json['created_at'] as String,
+      updated_at: json['updated_at'] as String,
+      deleted_at: json['deleted_at'],
+      branch: json['branch'] == null
+          ? null
+          : Branch.fromJson(json['branch'] as Map<String, dynamic>),
+      shift: json['shift'] == null
+          ? null
+          : Shift.fromJson(json['shift'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'employee_code': instance.employee_code,
+      'name': instance.name,
+      'email': instance.email,
+      'phone': instance.phone,
+      'email_verified_at': instance.email_verified_at,
+      'role': instance.role,
+      'employee_type': instance.employee_type,
+      'work_type': instance.work_type,
+      'branch_id': instance.branch_id,
+      'supervisor_id': instance.supervisor_id,
+      'shift_id': instance.shift_id,
+      'duty_authorized_branch_ids': instance.duty_authorized_branch_ids,
+      'is_active': instance.is_active,
+      'avatar_url': instance.avatar_url,
+      'created_at': instance.created_at,
+      'updated_at': instance.updated_at,
+      'deleted_at': instance.deleted_at,
+      'branch': instance.branch?.toJson(),
+      'shift': instance.shift?.toJson(),
+    };

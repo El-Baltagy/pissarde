@@ -66,52 +66,54 @@ class _HomePageState extends HomePageBaseState {
           leading:SizedBox.shrink(),
           toolbarHeight: 5,
         ),
-        body: SingleChildScrollView(
-          padding: .only(bottom: 100),
-          child: Column(
-            spacing:16 ,
-            children: [
-              SizedBox.shrink(),
-              if( StorageHelper.isAdminOrHrOrSupervisor)
-                 Semantics(
-                  label: 'Branch Status Overview',
-                  child:   BranchStatusCardWidget(homeCubit: homeCubit ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: .only(bottom: 15),
+            child: Column(
+              spacing:16 ,
+              children: [
+                SizedBox.shrink(),
+                if( StorageHelper.isAdminOrHrOrSupervisor)
+                   Semantics(
+                    label: 'Branch Status Overview',
+                    child:   BranchStatusCardWidget(homeCubit: homeCubit ),
+                  ),
+
+                Semantics(
+                  label: 'Toggle Options View Mode',
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: isGridOptionsNotifier,
+                    builder: (context, isGrid, _) {
+                      return OptionsViewToggleDividerWidget(
+                        isGrid: isGrid,
+                        onToggle: () =>
+                            isGridOptionsNotifier.value = !isGrid,
+                      );
+                    },
+                  ),
                 ),
 
-              Semantics(
-                label: 'Toggle Options View Mode',
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: isGridOptionsNotifier,
-                  builder: (context, isGrid, _) {
-                    return OptionsViewToggleDividerWidget(
-                      isGrid: isGrid,
-                      onToggle: () =>
-                          isGridOptionsNotifier.value = !isGrid,
-                    );
-                  },
+                if(!StorageHelper.isAdmin)
+                Semantics(
+                  label: 'Check Out Action Section',
+                  child: const AttendanceActionSectionWidget(),
                 ),
-              ),
 
-              if(!StorageHelper.isAdmin)
-              Semantics(
-                label: 'Check Out Action Section',
-                child: const AttendanceActionSectionWidget(),
-              ),
-
-              Semantics(
-                label: 'Attendance Options List',
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: isGridOptionsNotifier,
-                  builder: (context, isGrid, _) {
-                    return ListOptionsAttendance(
-                      homeCubit: homeCubit,
-                      isGrid: isGrid,
-                    );
-                  },
+                Semantics(
+                  label: 'Attendance Options List',
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: isGridOptionsNotifier,
+                    builder: (context, isGrid, _) {
+                      return ListOptionsAttendance(
+                        homeCubit: homeCubit,
+                        isGrid: isGrid,
+                      );
+                    },
+                  ),
                 ),
-              ),
 
-             ],
+               ],
+            ),
           ),
         ),
       ),

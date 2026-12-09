@@ -9,8 +9,11 @@ import 'package:newf/core/extension/context.dart';
 import 'package:newf/core/shared/widgets/entrance_fader.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
+import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/shifts/controller/shifts_cubit.dart';
-import 'package:newf/features/screens/shifts/ui/shifts/widgets/shifts_list_widget.dart';
+import 'package:newf/features/screens/shifts/data/model/shifts/get_all_shifts_res/get_all_shifts_res.dart';
+import 'package:newf/features/screens/shifts/ui/shifts/widgets/shift_card_widget.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../../../../core/constants/app_locator.dart';
 part 'shifts_base_state.dart';
@@ -68,13 +71,80 @@ class _ShiftsPageState extends ShiftsPageBaseState {
             child: BlocSelector<ShiftsCubit, ShiftsState, BaseEmit?>(
               selector: (state) =>
                   state is ShiftsLoaded ? state.getListShiftsState : null,
-              builder: (context, emit) => EntranceFader(
-                dx: context.isLTR?-20:20,
-                child: ShiftsListWidget(
-                  emit: emit,
-                  shiftsCubit: shiftsCubit,
-                ),
-              ),
+              builder: (context, emit) {
+                final items = emit is Success<GetAllShiftsRes>
+                    ? emit.data?.data ?? []
+                    : null;
+
+                return EntranceFader(
+                  dx: context.isLTR ? -20 : 20,
+                  child: SmartRefresher(
+                    controller: refreshController,
+                    onRefresh: () async =>
+                        await _loadData(Reload()).whenComplete(() {
+                      refreshController.refreshCompleted();
+                    }),
+                    child: (emit == null || emit is Loading)
+                        ? const CustomScrollView(
+                            slivers: [
+                              SliverFillRemaining(
+                                hasScrollBody: false,
+                                child: Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              ),
+                            ],
+                          )
+                        : (emit is ErrorState)
+                            ? CustomScrollView(
+                                slivers: [
+                                  SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: Center(
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.all(AppPadding.p16),
+                                        child: Text(
+                                          emit.failure.message,
+                                          style: AppTextStyles.font14Regular
+                                              .copyWith(
+                                            color: AppColors.primaryActionRed,
+                                          ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : (items == null || items.isEmpty)
+                                ? CustomScrollView(
+                                    slivers: [
+                                      SliverFillRemaining(
+                                        hasScrollBody: false,
+                                        child: Center(
+                                          child: Text(
+                                            'no_shifts'.tr(),
+                                            style: AppTextStyles.font14Regular,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                : ListView.separated(
+                                    padding:
+                                        const EdgeInsets.all(AppPadding.p16),
+                                    itemCount: items.length,
+                                    separatorBuilder: (_, __) =>
+                                        const SizedBox(height: AppSizes.s12),
+                                    itemBuilder: (_, i) => ShiftCardWidget(
+                                      shift: items[i],
+                                      shiftsCubit: shiftsCubit,
+                                    ),
+                                  ),
+                  ),
+                );
+              },
             ),
           ),
         ),

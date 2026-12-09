@@ -2,17 +2,23 @@ part of 'branches_screen.dart';
 
 abstract class BranchesPageBaseState extends State<BranchesPage> {
   late final BranchesCubit branchesCubit;
+  final RefreshController refreshController = RefreshController();
 
   @override
   void initState() {
     branchesCubit = BranchesCubit.get(context: context);
     super.initState();
 
-    branchesCubit.getListBranchesFunc(Init());
+    _loadData();
+  }
+
+  Future<void> _loadData([BaseRequestBackType? requestType]) async {
+    await branchesCubit.getListBranchesFunc(requestType ?? Init());
   }
 
   @override
   void dispose() {
+    refreshController.dispose();
     super.dispose();
   }
 

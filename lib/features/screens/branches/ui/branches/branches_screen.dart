@@ -8,9 +8,12 @@ import 'package:newf/core/base/base_state.dart';
 import 'package:newf/core/shared/widgets/entrance_fader.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
+import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/branches/controller/branches_cubit.dart';
-import 'package:newf/features/screens/branches/ui/branches/widgets/branches_list_widget.dart';
+import 'package:newf/features/screens/branches/data/model/branches/get_branches_list/branches_list.dart';
+import 'package:newf/features/screens/branches/ui/branches/widgets/branch_card_widget.dart';
 import 'package:newf/core/extension/context.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../../../../core/constants/app_locator.dart';
 import '../../../shifts/controller/shifts_cubit.dart';
@@ -70,13 +73,80 @@ class _BranchesPageState extends BranchesPageBaseState {
             child: BlocSelector<BranchesCubit, BranchesState, BaseEmit?>(
               selector: (state) =>
                   state is BranchesLoaded ? state.getListBranchesState : null,
-              builder: (context, emit) => EntranceFader(
-                dx: context.isLTR?-30:30,
-                child: BranchesListWidget(
-                  emit: emit,
-                  branchesCubit: branchesCubit,
-                ),
-              ),
+              builder: (context, emit) {
+                final items = emit is Success<BranchesList>
+                    ? emit.data?.data ?? []
+                    : null;
+
+                return EntranceFader(
+                  dx: context.isLTR ? -30 : 30,
+                  child: SmartRefresher(
+                    controller: refreshController,
+                    onRefresh: () async =>
+                        await _loadData(Reload()).whenComplete(() {
+                      refreshController.refreshCompleted();
+                    }),
+                    child: (emit == null || emit is Loading)
+                        ? const CustomScrollView(
+                            slivers: [
+                              SliverFillRemaining(
+                                hasScrollBody: false,
+                                child: Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              ),
+                            ],
+                          )
+                        : (emit is ErrorState)
+                            ? CustomScrollView(
+                                slivers: [
+                                  SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: Center(
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.all(AppPadding.p16),
+                                        child: Text(
+                                          emit.failure.message,
+                                          style: AppTextStyles.font14Regular
+                                              .copyWith(
+                                            color: AppColors.primaryActionRed,
+                                          ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : (items == null || items.isEmpty)
+                                ? CustomScrollView(
+                                    slivers: [
+                                      SliverFillRemaining(
+                                        hasScrollBody: false,
+                                        child: Center(
+                                          child: Text(
+                                            'no_branches'.tr(),
+                                            style: AppTextStyles.font14Regular,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                : ListView.separated(
+                                    padding:
+                                        const EdgeInsets.all(AppPadding.p16),
+                                    itemCount: items.length,
+                                    separatorBuilder: (_, __) =>
+                                        const SizedBox(height: AppSizes.s12),
+                                    itemBuilder: (_, i) => BranchCardWidget(
+                                      branch: items[i],
+                                      branchesCubit: branchesCubit,
+                                    ),
+                                  ),
+                  ),
+                );
+              },
             ),
           ),
         ),

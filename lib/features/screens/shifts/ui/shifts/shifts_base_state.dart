@@ -2,16 +2,22 @@ part of 'shifts_screen.dart';
 
 abstract class ShiftsPageBaseState extends State<ShiftsPage> {
   late final ShiftsCubit shiftsCubit;
+  final RefreshController refreshController = RefreshController();
 
   @override
   void initState() {
     shiftsCubit = ShiftsCubit.get(context: context);
     super.initState();
-    shiftsCubit.getListShiftsFunc(Init()) ;
+    _loadData();
+  }
+
+  Future<void> _loadData([BaseRequestBackType? requestType]) async {
+    await shiftsCubit.getListShiftsFunc(requestType ?? Init());
   }
 
   @override
   void dispose() {
+    refreshController.dispose();
     super.dispose();
   }
 

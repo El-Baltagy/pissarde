@@ -5,6 +5,7 @@ abstract class AttendanceHistoryPageBaseState
   static final DateTime _firstMonth = DateTime(2026, 11);
 
   late DateTime selectedMonth;
+  final RefreshController refreshController = RefreshController();
 
   DateTime get _currentMonth {
     final now = DateTime.now();
@@ -44,6 +45,7 @@ abstract class AttendanceHistoryPageBaseState
     setState(() {
       selectedMonth = DateTime(selectedMonth.year, selectedMonth.month - 1);
     });
+    refreshController.resetNoData();
     _loadHistory(Reload());
   }
 
@@ -52,6 +54,13 @@ abstract class AttendanceHistoryPageBaseState
     setState(() {
       selectedMonth = DateTime(selectedMonth.year, selectedMonth.month + 1);
     });
+    refreshController.resetNoData();
     _loadHistory(Reload());
+  }
+
+  @override
+  void dispose() {
+    refreshController.dispose();
+    super.dispose();
   }
 }

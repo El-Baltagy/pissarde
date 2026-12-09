@@ -7,8 +7,11 @@ import 'package:newf/core/base/base_state.dart';
 import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
+import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/profile/controller/profile_cubit.dart';
-import 'package:newf/features/screens/profile/ui/official_holidays/widgets/holidays_list_widget.dart';
+import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
+import 'package:newf/features/screens/profile/ui/official_holidays/widgets/holiday_card_widget.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../../../../core/app/route.dart';
 import 'package:newf/core/extension/context.dart';
@@ -53,7 +56,70 @@ class _OfficialHolidaysPageState extends OfficialHolidaysPageBaseState {
         child: BlocSelector<ProfileCubit, ProfileState, BaseEmit?>(
           selector: (state) =>
               state is ProfileLoaded ? state.getListHolidaysState : null,
-          builder: (context, emit) => HolidaysListWidget(emit: emit),
+          builder: (context, emit) {
+            final items = emit is Success<GetAvilableHolidaysRes>
+                ? emit.data?.holidays ?? []
+                : null;
+
+            return SmartRefresher(
+              controller: refreshController,
+              onRefresh: () async =>
+                  await _loadData(Reload()).whenComplete(() {
+                refreshController.refreshCompleted();
+              }),
+              child: (emit == null || emit is Loading)
+                  ? const CustomScrollView(
+                      slivers: [
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: Center(child: CircularProgressIndicator()),
+                        ),
+                      ],
+                    )
+                  : (emit is ErrorState)
+                      ? CustomScrollView(
+                          slivers: [
+                            SliverFillRemaining(
+                              hasScrollBody: false,
+                              child: Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(AppPadding.p16),
+                                  child: Text(
+                                    emit.failure.message,
+                                    style: AppTextStyles.font14Regular.copyWith(
+                                      color: AppColors.primaryActionRed,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      : (items == null || items.isEmpty)
+                          ? CustomScrollView(
+                              slivers: [
+                                SliverFillRemaining(
+                                  hasScrollBody: false,
+                                  child: Center(
+                                    child: Text(
+                                      'no_holidays_found'.tr(),
+                                      style: AppTextStyles.font14Regular,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : ListView.separated(
+                              padding: const EdgeInsets.all(AppPadding.p16),
+                              itemCount: items.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: AppSizes.s12),
+                              itemBuilder: (_, i) =>
+                                  HolidayCardWidget(holiday: items[i]),
+                            ),
+            );
+          },
         ),
       ),
     );

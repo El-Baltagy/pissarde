@@ -13,7 +13,7 @@ abstract class AddEditEmloyeePageBaseState extends State<AddEditEmloyeePage> {
 
   final formKey = GlobalKey<FormState>();
   late List<(GlobalKey<FormFieldState<dynamic>>, FocusNode?)> listFileds =
-      List.generate(9, (index) => (.new(), .new()));
+      List.generate(8, (index) => (.new(), .new()));
 
   final TextEditingController controllerName = .new();
   final TextEditingController controllerEmail = .new();

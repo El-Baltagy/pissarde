@@ -10,6 +10,7 @@ import 'package:newf/features/screens/employees/data/model/list_employees_param.
 
 import '../../../../../core/shared/methods/no_parameter.dart';
 import '../../../../../core/shared/methods/print.dart';
+import '../../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 import '../model/get_supervisors_list/get_supervisors_list.dart';
 
 /// Abstract contract for the employees data layer.
@@ -24,7 +25,7 @@ abstract class BaseEmployeesRepo extends BaseRepo {
     CancelToken? cancelToken,
   });
 
-  Future<Either<Failure, CreateEmployeeRes>> deleteEmployeeApi(
+  Future<Either<Failure, DeleteShiftRes>> deleteEmployeeApi(
     DeleteEmployeeReqParam? parameter, {
     CancelToken? cancelToken,
   });

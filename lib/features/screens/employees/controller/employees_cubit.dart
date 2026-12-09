@@ -16,6 +16,7 @@ import '../../../../core/base/base_service.dart';
 import '../../../../core/constants/app_constant.dart';
 import '../../../../core/shared/methods/no_parameter.dart';
 import '../../../../core/shared/methods/print.dart';
+import '../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 import '../data/model/get_supervisors_list/get_supervisors_list.dart';
 
 part 'employees_state.dart';
@@ -111,7 +112,7 @@ class EmployeesCubit extends BaseCubit<EmployeesState> {
   }) async {
     await CancelManager.runCancelableFun(deleteEmployeeKeyCode, (token) async {
       await _service.deleteEmployeeServ(
-        RequestCallbackObserver<CreateEmployeeRes, DeleteEmployeeReqParam>(
+        RequestCallbackObserver<DeleteShiftRes, DeleteEmployeeReqParam>(
           baseRequestBackType: baseRequestBackType,
           parameter: parameter,
           cancelToken: token,

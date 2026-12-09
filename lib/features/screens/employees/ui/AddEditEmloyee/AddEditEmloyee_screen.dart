@@ -115,7 +115,7 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                           'email'.tr(),
                           EmailInputData(
                             isLabel: false,
-                            field: listFileds[1],
+                            // field: listFileds[1],
                             labelText: 'email'.tr(),
                             controller: controllerEmail,
                           ),
@@ -124,7 +124,7 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                           TitleWithInputField(
                              'password'.tr(),
                             PasswordInputData(
-                              field: !_isEditMode?listFileds[2]:null,
+                              field: !_isEditMode?listFileds[1]:null,
                               labelText: 'password'.tr(),
                               controller: controllerPassword,
                             ),
@@ -133,34 +133,34 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                           'phone'.tr(),
                           PhoneInputData(
                             isLabel: false,
-                            field: listFileds[3],
+                            field: listFileds[2],
                             controller: controllerPhone,
                           ),
                         ),
 
                         RoleSelector(
                           selectedNotifier: selectedRoleNotifier,
-                          field: listFileds[4],
+                          field: listFileds[3],
                           preselectValue: widget.args.employeeItem?.role.value,
                         ),
 
                         TypeSelector(
                           selectedNotifier: selectedEmployeeTypeNotifier,
-                          field: listFileds[5],
+                          field: listFileds[4],
                           preselectValue:
                               widget.args.employeeItem?.employee_type.value,
                         ),
 
                         WorkTypeSelector(
                           selectedNotifier: selectedWorkTypeNotifier,
-                          field: listFileds[6],
+                          field: listFileds[5],
                           preselectValue:
                               widget.args.employeeItem?.work_type.value,
                         ),
 
                         ShiftSelectorWidget(
                           selectedNotifier: selectedShiftNotifier,
-                          field: listFileds[7],
+                          field: listFileds[6],
                           preselectId: widget.args.employeeItem?.shift?.id
                               .toString(),
                         ),
@@ -191,7 +191,7 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
       children: [
         BranchSelector(
           selectedNotifier: selectedBranchNotifier,
-          field: listFileds[8],
+          field: listFileds[7],
           preselectId: widget.args.employeeItem?.branch?.id.toString(),
         ),
         ValueListenableBuilder(

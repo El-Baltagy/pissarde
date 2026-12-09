@@ -16,6 +16,7 @@ import '../../../../../core/api_helper/response_handler.dart';
 import '../../../../../core/shared/methods/no_parameter.dart';
 import '../../../../../core/shared/methods/print.dart';
 import '../../../login/data/model/shift_reusable_transformer.dart';
+import '../../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 import '../model/get_supervisors_list/get_supervisors_list.dart';
 
 class EmployeesRemoteRepo implements BaseEmployeesRepo {
@@ -55,7 +56,7 @@ class EmployeesRemoteRepo implements BaseEmployeesRepo {
   }
 
   @override
-  Future<Either<Failure, CreateEmployeeRes>> deleteEmployeeApi(
+  Future<Either<Failure, DeleteShiftRes>> deleteEmployeeApi(
     DeleteEmployeeReqParam? parameter, {
     CancelToken? cancelToken,
   }) async {
@@ -65,7 +66,7 @@ class EmployeesRemoteRepo implements BaseEmployeesRepo {
         cancelToken: cancelToken,
         caller: callerTag(),
       ),
-      asObject: CreateEmployeeRes.fromJson,
+      asObject: DeleteShiftRes.fromJson,
     );
   }
 

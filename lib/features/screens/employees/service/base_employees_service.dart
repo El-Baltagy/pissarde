@@ -8,6 +8,7 @@ import 'package:newf/features/screens/employees/data/model/list_employees_param.
 
 import '../../../../core/shared/methods/no_parameter.dart';
 import '../../../../core/shared/methods/print.dart';
+import '../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 import '../data/model/get_supervisors_list/get_supervisors_list.dart';
 
 abstract class BaseEmployeesService extends BaseService {
@@ -20,7 +21,7 @@ abstract class BaseEmployeesService extends BaseService {
   );
 
   Future<void> deleteEmployeeServ(
-    RequestCallbackObserver<CreateEmployeeRes, DeleteEmployeeReqParam> requestInfo,
+    RequestCallbackObserver<DeleteShiftRes, DeleteEmployeeReqParam> requestInfo,
   );
 
   /// Abstract contract — implemented by [EmployeesRemoteService].

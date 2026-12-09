@@ -13,6 +13,7 @@ import '../../../../core/base/base_service.dart';
 import '../../../../core/base/base_cubit.dart';
 import '../../../../core/shared/methods/no_parameter.dart';
 import '../../../../core/shared/methods/print.dart';
+import '../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 import '../data/model/get_supervisors_list/get_supervisors_list.dart';
 
 class EmployeesRemoteService implements BaseEmployeesService {
@@ -70,7 +71,7 @@ class EmployeesRemoteService implements BaseEmployeesService {
 
   @override
   Future<void> deleteEmployeeServ(
-    RequestCallbackObserver<CreateEmployeeRes, DeleteEmployeeReqParam> requestInfo,
+    RequestCallbackObserver<DeleteShiftRes, DeleteEmployeeReqParam> requestInfo,
   ) {
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.deleteEmployeeApi(

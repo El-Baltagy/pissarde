@@ -40,11 +40,12 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
                     color: context.theme.primaryColor,
                   ),
                   Text(
-                    item.date ?? '--',
+                    item.date  ,
                     style: AppTextStyles.font14Bold,
                   ),
                 ],
               ),
+
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppPadding.p10,
@@ -70,18 +71,26 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
           const Divider(height: AppSizes.s1, color: AppColors.cardBorder),
           Row(
             children: [
+              if([
+                item.check_in_at,
+                item.check_in_method?.label,
+              ].every((element) => element != null))
               Expanded(
                 child: _buildTimeBox(
                   label: 'check_in'.tr(),
-                  value: DateTimeHelper.formatDateTimeFromString(item.check_in_at ,DateFormat(DateTimeHelper.formatTimeOnly))  ,
-                  subLabel: item.check_in_method.label,
+                  value: DateTimeHelper.formatDateTimeFromString(item.check_in_at! ,DateFormat(DateTimeHelper.formatTimeOnly))  ,
+                  subLabel: item.check_in_method!.label,
                 ),
               ),
+              if([
+                item.check_out_at,
+                item.check_out_method?.label,
+              ].every((element) => element != null))
               Expanded(
                 child: _buildTimeBox(
                   label: 'check_out'.tr(),
-                  value: DateTimeHelper.formatDateTimeFromString(item.check_out_at ,DateFormat(DateTimeHelper.formatTimeOnly)),
-                  subLabel: item.check_out_method.label,
+                  value: DateTimeHelper.formatDateTimeFromString(item.check_out_at! ,DateFormat(DateTimeHelper.formatTimeOnly)),
+                  subLabel: item.check_out_method!.label,
                 ),
               ),
             ],

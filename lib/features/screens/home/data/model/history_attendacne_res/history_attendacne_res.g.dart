@@ -29,12 +29,16 @@ _$DataItemImpl _$$DataItemImplFromJson(Map<String, dynamic> json) =>
       branch: Branch.fromJson(json['branch'] as Map<String, dynamic>),
       shift: Shift.fromJson(json['shift'] as Map<String, dynamic>),
       date: json['date'] as String,
-      check_in_at: json['check_in_at'] as String,
-      check_out_at: json['check_out_at'] as String,
-      check_in_method: Checkinmethod.fromJson(
-          json['check_in_method'] as Map<String, dynamic>),
-      check_out_method: Checkoutmethod.fromJson(
-          json['check_out_method'] as Map<String, dynamic>),
+      check_in_at: json['check_in_at'] as String?,
+      check_out_at: json['check_out_at'] as String?,
+      check_in_method: json['check_in_method'] == null
+          ? null
+          : Checkinmethod.fromJson(
+              json['check_in_method'] as Map<String, dynamic>),
+      check_out_method: json['check_out_method'] == null
+          ? null
+          : Checkoutmethod.fromJson(
+              json['check_out_method'] as Map<String, dynamic>),
       status: Status.fromJson(json['status'] as Map<String, dynamic>),
       late_minutes: (json['late_minutes'] as num?)?.toInt(),
       early_departure_minutes:
@@ -56,8 +60,8 @@ Map<String, dynamic> _$$DataItemImplToJson(_$DataItemImpl instance) =>
       'date': instance.date,
       'check_in_at': instance.check_in_at,
       'check_out_at': instance.check_out_at,
-      'check_in_method': instance.check_in_method.toJson(),
-      'check_out_method': instance.check_out_method.toJson(),
+      'check_in_method': instance.check_in_method?.toJson(),
+      'check_out_method': instance.check_out_method?.toJson(),
       'status': instance.status.toJson(),
       'late_minutes': instance.late_minutes,
       'early_departure_minutes': instance.early_departure_minutes,
@@ -98,18 +102,12 @@ Map<String, dynamic> _$$BranchImplToJson(_$BranchImpl instance) =>
 _$ShiftImpl _$$ShiftImplFromJson(Map<String, dynamic> json) => _$ShiftImpl(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
-      start_time: json['start_time'] as String,
-      end_time: json['end_time'] as String,
-      is_overnight: json['is_overnight'] as bool,
     );
 
 Map<String, dynamic> _$$ShiftImplToJson(_$ShiftImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'start_time': instance.start_time,
-      'end_time': instance.end_time,
-      'is_overnight': instance.is_overnight,
     };
 
 _$CheckinmethodImpl _$$CheckinmethodImplFromJson(Map<String, dynamic> json) =>

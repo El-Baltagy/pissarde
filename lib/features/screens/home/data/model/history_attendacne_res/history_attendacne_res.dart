@@ -34,10 +34,10 @@ class DataItem with _$DataItem, EquatableMixin {
     required Branch branch,
     required Shift shift,
     required String date,
-    required String check_in_at,
-    required String check_out_at,
-    required Checkinmethod check_in_method,
-    required Checkoutmethod check_out_method,
+    required String? check_in_at,
+    required String? check_out_at,
+    required Checkinmethod? check_in_method,
+    required Checkoutmethod? check_out_method,
     required Status status,
     required int? late_minutes,
     required int? early_departure_minutes,
@@ -124,9 +124,6 @@ class Shift with _$Shift, EquatableMixin {
   const factory Shift({
     required int id,
     required String name,
-    required String start_time,
-    required String end_time,
-    required bool is_overnight,
   }) = _Shift;
 
   factory Shift.fromJson(Map<String, dynamic> json) => _$ShiftFromJson(json);
@@ -135,9 +132,6 @@ class Shift with _$Shift, EquatableMixin {
   List<Object?> get props => [
     id,
     name,
-    start_time,
-    end_time,
-    is_overnight,
   ];
 
 }

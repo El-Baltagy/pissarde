@@ -188,10 +188,10 @@ mixin _$DataItem {
   Branch get branch => throw _privateConstructorUsedError;
   Shift get shift => throw _privateConstructorUsedError;
   String get date => throw _privateConstructorUsedError;
-  String get check_in_at => throw _privateConstructorUsedError;
-  String get check_out_at => throw _privateConstructorUsedError;
-  Checkinmethod get check_in_method => throw _privateConstructorUsedError;
-  Checkoutmethod get check_out_method => throw _privateConstructorUsedError;
+  String? get check_in_at => throw _privateConstructorUsedError;
+  String? get check_out_at => throw _privateConstructorUsedError;
+  Checkinmethod? get check_in_method => throw _privateConstructorUsedError;
+  Checkoutmethod? get check_out_method => throw _privateConstructorUsedError;
   Status get status => throw _privateConstructorUsedError;
   int? get late_minutes => throw _privateConstructorUsedError;
   int? get early_departure_minutes => throw _privateConstructorUsedError;
@@ -219,10 +219,10 @@ abstract class $DataItemCopyWith<$Res> {
       Branch branch,
       Shift shift,
       String date,
-      String check_in_at,
-      String check_out_at,
-      Checkinmethod check_in_method,
-      Checkoutmethod check_out_method,
+      String? check_in_at,
+      String? check_out_at,
+      Checkinmethod? check_in_method,
+      Checkoutmethod? check_out_method,
       Status status,
       int? late_minutes,
       int? early_departure_minutes,
@@ -236,8 +236,8 @@ abstract class $DataItemCopyWith<$Res> {
   $UserCopyWith<$Res> get user;
   $BranchCopyWith<$Res> get branch;
   $ShiftCopyWith<$Res> get shift;
-  $CheckinmethodCopyWith<$Res> get check_in_method;
-  $CheckoutmethodCopyWith<$Res> get check_out_method;
+  $CheckinmethodCopyWith<$Res>? get check_in_method;
+  $CheckoutmethodCopyWith<$Res>? get check_out_method;
   $StatusCopyWith<$Res> get status;
 }
 
@@ -259,10 +259,10 @@ class _$DataItemCopyWithImpl<$Res, $Val extends DataItem>
     Object? branch = null,
     Object? shift = null,
     Object? date = null,
-    Object? check_in_at = null,
-    Object? check_out_at = null,
-    Object? check_in_method = null,
-    Object? check_out_method = null,
+    Object? check_in_at = freezed,
+    Object? check_out_at = freezed,
+    Object? check_in_method = freezed,
+    Object? check_out_method = freezed,
     Object? status = null,
     Object? late_minutes = freezed,
     Object? early_departure_minutes = freezed,
@@ -294,22 +294,22 @@ class _$DataItemCopyWithImpl<$Res, $Val extends DataItem>
           ? _value.date
           : date // ignore: cast_nullable_to_non_nullable
               as String,
-      check_in_at: null == check_in_at
+      check_in_at: freezed == check_in_at
           ? _value.check_in_at
           : check_in_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      check_out_at: null == check_out_at
+              as String?,
+      check_out_at: freezed == check_out_at
           ? _value.check_out_at
           : check_out_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      check_in_method: null == check_in_method
+              as String?,
+      check_in_method: freezed == check_in_method
           ? _value.check_in_method
           : check_in_method // ignore: cast_nullable_to_non_nullable
-              as Checkinmethod,
-      check_out_method: null == check_out_method
+              as Checkinmethod?,
+      check_out_method: freezed == check_out_method
           ? _value.check_out_method
           : check_out_method // ignore: cast_nullable_to_non_nullable
-              as Checkoutmethod,
+              as Checkoutmethod?,
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
@@ -375,16 +375,24 @@ class _$DataItemCopyWithImpl<$Res, $Val extends DataItem>
 
   @override
   @pragma('vm:prefer-inline')
-  $CheckinmethodCopyWith<$Res> get check_in_method {
-    return $CheckinmethodCopyWith<$Res>(_value.check_in_method, (value) {
+  $CheckinmethodCopyWith<$Res>? get check_in_method {
+    if (_value.check_in_method == null) {
+      return null;
+    }
+
+    return $CheckinmethodCopyWith<$Res>(_value.check_in_method!, (value) {
       return _then(_value.copyWith(check_in_method: value) as $Val);
     });
   }
 
   @override
   @pragma('vm:prefer-inline')
-  $CheckoutmethodCopyWith<$Res> get check_out_method {
-    return $CheckoutmethodCopyWith<$Res>(_value.check_out_method, (value) {
+  $CheckoutmethodCopyWith<$Res>? get check_out_method {
+    if (_value.check_out_method == null) {
+      return null;
+    }
+
+    return $CheckoutmethodCopyWith<$Res>(_value.check_out_method!, (value) {
       return _then(_value.copyWith(check_out_method: value) as $Val);
     });
   }
@@ -412,10 +420,10 @@ abstract class _$$DataItemImplCopyWith<$Res>
       Branch branch,
       Shift shift,
       String date,
-      String check_in_at,
-      String check_out_at,
-      Checkinmethod check_in_method,
-      Checkoutmethod check_out_method,
+      String? check_in_at,
+      String? check_out_at,
+      Checkinmethod? check_in_method,
+      Checkoutmethod? check_out_method,
       Status status,
       int? late_minutes,
       int? early_departure_minutes,
@@ -433,9 +441,9 @@ abstract class _$$DataItemImplCopyWith<$Res>
   @override
   $ShiftCopyWith<$Res> get shift;
   @override
-  $CheckinmethodCopyWith<$Res> get check_in_method;
+  $CheckinmethodCopyWith<$Res>? get check_in_method;
   @override
-  $CheckoutmethodCopyWith<$Res> get check_out_method;
+  $CheckoutmethodCopyWith<$Res>? get check_out_method;
   @override
   $StatusCopyWith<$Res> get status;
 }
@@ -456,10 +464,10 @@ class __$$DataItemImplCopyWithImpl<$Res>
     Object? branch = null,
     Object? shift = null,
     Object? date = null,
-    Object? check_in_at = null,
-    Object? check_out_at = null,
-    Object? check_in_method = null,
-    Object? check_out_method = null,
+    Object? check_in_at = freezed,
+    Object? check_out_at = freezed,
+    Object? check_in_method = freezed,
+    Object? check_out_method = freezed,
     Object? status = null,
     Object? late_minutes = freezed,
     Object? early_departure_minutes = freezed,
@@ -491,22 +499,22 @@ class __$$DataItemImplCopyWithImpl<$Res>
           ? _value.date
           : date // ignore: cast_nullable_to_non_nullable
               as String,
-      check_in_at: null == check_in_at
+      check_in_at: freezed == check_in_at
           ? _value.check_in_at
           : check_in_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      check_out_at: null == check_out_at
+              as String?,
+      check_out_at: freezed == check_out_at
           ? _value.check_out_at
           : check_out_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      check_in_method: null == check_in_method
+              as String?,
+      check_in_method: freezed == check_in_method
           ? _value.check_in_method
           : check_in_method // ignore: cast_nullable_to_non_nullable
-              as Checkinmethod,
-      check_out_method: null == check_out_method
+              as Checkinmethod?,
+      check_out_method: freezed == check_out_method
           ? _value.check_out_method
           : check_out_method // ignore: cast_nullable_to_non_nullable
-              as Checkoutmethod,
+              as Checkoutmethod?,
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
@@ -586,13 +594,13 @@ class _$DataItemImpl extends _DataItem {
   @override
   final String date;
   @override
-  final String check_in_at;
+  final String? check_in_at;
   @override
-  final String check_out_at;
+  final String? check_out_at;
   @override
-  final Checkinmethod check_in_method;
+  final Checkinmethod? check_in_method;
   @override
-  final Checkoutmethod check_out_method;
+  final Checkoutmethod? check_out_method;
   @override
   final Status status;
   @override
@@ -633,10 +641,10 @@ abstract class _DataItem extends DataItem {
       required final Branch branch,
       required final Shift shift,
       required final String date,
-      required final String check_in_at,
-      required final String check_out_at,
-      required final Checkinmethod check_in_method,
-      required final Checkoutmethod check_out_method,
+      required final String? check_in_at,
+      required final String? check_out_at,
+      required final Checkinmethod? check_in_method,
+      required final Checkoutmethod? check_out_method,
       required final Status status,
       required final int? late_minutes,
       required final int? early_departure_minutes,
@@ -662,13 +670,13 @@ abstract class _DataItem extends DataItem {
   @override
   String get date;
   @override
-  String get check_in_at;
+  String? get check_in_at;
   @override
-  String get check_out_at;
+  String? get check_out_at;
   @override
-  Checkinmethod get check_in_method;
+  Checkinmethod? get check_in_method;
   @override
-  Checkoutmethod get check_out_method;
+  Checkoutmethod? get check_out_method;
   @override
   Status get status;
   @override
@@ -1003,9 +1011,6 @@ Shift _$ShiftFromJson(Map<String, dynamic> json) {
 mixin _$Shift {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  String get start_time => throw _privateConstructorUsedError;
-  String get end_time => throw _privateConstructorUsedError;
-  bool get is_overnight => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1017,12 +1022,7 @@ abstract class $ShiftCopyWith<$Res> {
   factory $ShiftCopyWith(Shift value, $Res Function(Shift) then) =
       _$ShiftCopyWithImpl<$Res, Shift>;
   @useResult
-  $Res call(
-      {int id,
-      String name,
-      String start_time,
-      String end_time,
-      bool is_overnight});
+  $Res call({int id, String name});
 }
 
 /// @nodoc
@@ -1040,9 +1040,6 @@ class _$ShiftCopyWithImpl<$Res, $Val extends Shift>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? start_time = null,
-    Object? end_time = null,
-    Object? is_overnight = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -1053,18 +1050,6 @@ class _$ShiftCopyWithImpl<$Res, $Val extends Shift>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      start_time: null == start_time
-          ? _value.start_time
-          : start_time // ignore: cast_nullable_to_non_nullable
-              as String,
-      end_time: null == end_time
-          ? _value.end_time
-          : end_time // ignore: cast_nullable_to_non_nullable
-              as String,
-      is_overnight: null == is_overnight
-          ? _value.is_overnight
-          : is_overnight // ignore: cast_nullable_to_non_nullable
-              as bool,
     ) as $Val);
   }
 }
@@ -1076,12 +1061,7 @@ abstract class _$$ShiftImplCopyWith<$Res> implements $ShiftCopyWith<$Res> {
       __$$ShiftImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      String name,
-      String start_time,
-      String end_time,
-      bool is_overnight});
+  $Res call({int id, String name});
 }
 
 /// @nodoc
@@ -1097,9 +1077,6 @@ class __$$ShiftImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? start_time = null,
-    Object? end_time = null,
-    Object? is_overnight = null,
   }) {
     return _then(_$ShiftImpl(
       id: null == id
@@ -1110,18 +1087,6 @@ class __$$ShiftImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      start_time: null == start_time
-          ? _value.start_time
-          : start_time // ignore: cast_nullable_to_non_nullable
-              as String,
-      end_time: null == end_time
-          ? _value.end_time
-          : end_time // ignore: cast_nullable_to_non_nullable
-              as String,
-      is_overnight: null == is_overnight
-          ? _value.is_overnight
-          : is_overnight // ignore: cast_nullable_to_non_nullable
-              as bool,
     ));
   }
 }
@@ -1130,13 +1095,7 @@ class __$$ShiftImplCopyWithImpl<$Res>
 
 @JsonSerializable(explicitToJson: true)
 class _$ShiftImpl extends _Shift {
-  const _$ShiftImpl(
-      {required this.id,
-      required this.name,
-      required this.start_time,
-      required this.end_time,
-      required this.is_overnight})
-      : super._();
+  const _$ShiftImpl({required this.id, required this.name}) : super._();
 
   factory _$ShiftImpl.fromJson(Map<String, dynamic> json) =>
       _$$ShiftImplFromJson(json);
@@ -1145,12 +1104,6 @@ class _$ShiftImpl extends _Shift {
   final int id;
   @override
   final String name;
-  @override
-  final String start_time;
-  @override
-  final String end_time;
-  @override
-  final bool is_overnight;
 
   @JsonKey(ignore: true)
   @override
@@ -1167,12 +1120,8 @@ class _$ShiftImpl extends _Shift {
 }
 
 abstract class _Shift extends Shift {
-  const factory _Shift(
-      {required final int id,
-      required final String name,
-      required final String start_time,
-      required final String end_time,
-      required final bool is_overnight}) = _$ShiftImpl;
+  const factory _Shift({required final int id, required final String name}) =
+      _$ShiftImpl;
   const _Shift._() : super._();
 
   factory _Shift.fromJson(Map<String, dynamic> json) = _$ShiftImpl.fromJson;
@@ -1181,12 +1130,6 @@ abstract class _Shift extends Shift {
   int get id;
   @override
   String get name;
-  @override
-  String get start_time;
-  @override
-  String get end_time;
-  @override
-  bool get is_overnight;
   @override
   @JsonKey(ignore: true)
   _$$ShiftImplCopyWith<_$ShiftImpl> get copyWith =>

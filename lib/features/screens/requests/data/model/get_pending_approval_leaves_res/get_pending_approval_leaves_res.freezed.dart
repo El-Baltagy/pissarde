@@ -204,18 +204,10 @@ mixin _$PendingApprovalLeavesItem {
   int get leave_type_id => throw _privateConstructorUsedError;
   String get start_date => throw _privateConstructorUsedError;
   String get end_date => throw _privateConstructorUsedError;
+  String? get emergency_phone => throw _privateConstructorUsedError;
   int get total_days => throw _privateConstructorUsedError;
   String get reason => throw _privateConstructorUsedError;
-  String? get emergency_phone => throw _privateConstructorUsedError;
-  dynamic get attachment_path => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
-  String get target_reviewer_role => throw _privateConstructorUsedError;
-  dynamic get target_reviewer_id => throw _privateConstructorUsedError;
-  dynamic get reviewed_by_id => throw _privateConstructorUsedError;
-  dynamic get reviewed_at => throw _privateConstructorUsedError;
-  dynamic get review_notes => throw _privateConstructorUsedError;
-  String get created_at => throw _privateConstructorUsedError;
-  String get updated_at => throw _privateConstructorUsedError;
   User get user => throw _privateConstructorUsedError;
   LeaveTypeItem get leave_type => throw _privateConstructorUsedError;
 
@@ -237,18 +229,10 @@ abstract class $PendingApprovalLeavesItemCopyWith<$Res> {
       int leave_type_id,
       String start_date,
       String end_date,
+      String? emergency_phone,
       int total_days,
       String reason,
-      String? emergency_phone,
-      dynamic attachment_path,
       String status,
-      String target_reviewer_role,
-      dynamic target_reviewer_id,
-      dynamic reviewed_by_id,
-      dynamic reviewed_at,
-      dynamic review_notes,
-      String created_at,
-      String updated_at,
       User user,
       LeaveTypeItem leave_type});
 
@@ -275,18 +259,10 @@ class _$PendingApprovalLeavesItemCopyWithImpl<$Res,
     Object? leave_type_id = null,
     Object? start_date = null,
     Object? end_date = null,
+    Object? emergency_phone = freezed,
     Object? total_days = null,
     Object? reason = null,
-    Object? emergency_phone = freezed,
-    Object? attachment_path = freezed,
     Object? status = null,
-    Object? target_reviewer_role = null,
-    Object? target_reviewer_id = freezed,
-    Object? reviewed_by_id = freezed,
-    Object? reviewed_at = freezed,
-    Object? review_notes = freezed,
-    Object? created_at = null,
-    Object? updated_at = null,
     Object? user = null,
     Object? leave_type = null,
   }) {
@@ -311,6 +287,10 @@ class _$PendingApprovalLeavesItemCopyWithImpl<$Res,
           ? _value.end_date
           : end_date // ignore: cast_nullable_to_non_nullable
               as String,
+      emergency_phone: freezed == emergency_phone
+          ? _value.emergency_phone
+          : emergency_phone // ignore: cast_nullable_to_non_nullable
+              as String?,
       total_days: null == total_days
           ? _value.total_days
           : total_days // ignore: cast_nullable_to_non_nullable
@@ -319,45 +299,9 @@ class _$PendingApprovalLeavesItemCopyWithImpl<$Res,
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
               as String,
-      emergency_phone: freezed == emergency_phone
-          ? _value.emergency_phone
-          : emergency_phone // ignore: cast_nullable_to_non_nullable
-              as String?,
-      attachment_path: freezed == attachment_path
-          ? _value.attachment_path
-          : attachment_path // ignore: cast_nullable_to_non_nullable
-              as dynamic,
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
-              as String,
-      target_reviewer_role: null == target_reviewer_role
-          ? _value.target_reviewer_role
-          : target_reviewer_role // ignore: cast_nullable_to_non_nullable
-              as String,
-      target_reviewer_id: freezed == target_reviewer_id
-          ? _value.target_reviewer_id
-          : target_reviewer_id // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      reviewed_by_id: freezed == reviewed_by_id
-          ? _value.reviewed_by_id
-          : reviewed_by_id // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      reviewed_at: freezed == reviewed_at
-          ? _value.reviewed_at
-          : reviewed_at // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      review_notes: freezed == review_notes
-          ? _value.review_notes
-          : review_notes // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      created_at: null == created_at
-          ? _value.created_at
-          : created_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      updated_at: null == updated_at
-          ? _value.updated_at
-          : updated_at // ignore: cast_nullable_to_non_nullable
               as String,
       user: null == user
           ? _value.user
@@ -402,18 +346,10 @@ abstract class _$$PendingApprovalLeavesItemImplCopyWith<$Res>
       int leave_type_id,
       String start_date,
       String end_date,
+      String? emergency_phone,
       int total_days,
       String reason,
-      String? emergency_phone,
-      dynamic attachment_path,
       String status,
-      String target_reviewer_role,
-      dynamic target_reviewer_id,
-      dynamic reviewed_by_id,
-      dynamic reviewed_at,
-      dynamic review_notes,
-      String created_at,
-      String updated_at,
       User user,
       LeaveTypeItem leave_type});
 
@@ -441,18 +377,10 @@ class __$$PendingApprovalLeavesItemImplCopyWithImpl<$Res>
     Object? leave_type_id = null,
     Object? start_date = null,
     Object? end_date = null,
+    Object? emergency_phone = freezed,
     Object? total_days = null,
     Object? reason = null,
-    Object? emergency_phone = freezed,
-    Object? attachment_path = freezed,
     Object? status = null,
-    Object? target_reviewer_role = null,
-    Object? target_reviewer_id = freezed,
-    Object? reviewed_by_id = freezed,
-    Object? reviewed_at = freezed,
-    Object? review_notes = freezed,
-    Object? created_at = null,
-    Object? updated_at = null,
     Object? user = null,
     Object? leave_type = null,
   }) {
@@ -477,6 +405,10 @@ class __$$PendingApprovalLeavesItemImplCopyWithImpl<$Res>
           ? _value.end_date
           : end_date // ignore: cast_nullable_to_non_nullable
               as String,
+      emergency_phone: freezed == emergency_phone
+          ? _value.emergency_phone
+          : emergency_phone // ignore: cast_nullable_to_non_nullable
+              as String?,
       total_days: null == total_days
           ? _value.total_days
           : total_days // ignore: cast_nullable_to_non_nullable
@@ -485,45 +417,9 @@ class __$$PendingApprovalLeavesItemImplCopyWithImpl<$Res>
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
               as String,
-      emergency_phone: freezed == emergency_phone
-          ? _value.emergency_phone
-          : emergency_phone // ignore: cast_nullable_to_non_nullable
-              as String?,
-      attachment_path: freezed == attachment_path
-          ? _value.attachment_path
-          : attachment_path // ignore: cast_nullable_to_non_nullable
-              as dynamic,
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
-              as String,
-      target_reviewer_role: null == target_reviewer_role
-          ? _value.target_reviewer_role
-          : target_reviewer_role // ignore: cast_nullable_to_non_nullable
-              as String,
-      target_reviewer_id: freezed == target_reviewer_id
-          ? _value.target_reviewer_id
-          : target_reviewer_id // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      reviewed_by_id: freezed == reviewed_by_id
-          ? _value.reviewed_by_id
-          : reviewed_by_id // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      reviewed_at: freezed == reviewed_at
-          ? _value.reviewed_at
-          : reviewed_at // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      review_notes: freezed == review_notes
-          ? _value.review_notes
-          : review_notes // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      created_at: null == created_at
-          ? _value.created_at
-          : created_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      updated_at: null == updated_at
-          ? _value.updated_at
-          : updated_at // ignore: cast_nullable_to_non_nullable
               as String,
       user: null == user
           ? _value.user
@@ -547,18 +443,10 @@ class _$PendingApprovalLeavesItemImpl extends _PendingApprovalLeavesItem {
       required this.leave_type_id,
       required this.start_date,
       required this.end_date,
+      required this.emergency_phone,
       required this.total_days,
       required this.reason,
-      required this.emergency_phone,
-      required this.attachment_path,
       required this.status,
-      required this.target_reviewer_role,
-      required this.target_reviewer_id,
-      required this.reviewed_by_id,
-      required this.reviewed_at,
-      required this.review_notes,
-      required this.created_at,
-      required this.updated_at,
       required this.user,
       required this.leave_type})
       : super._();
@@ -577,29 +465,13 @@ class _$PendingApprovalLeavesItemImpl extends _PendingApprovalLeavesItem {
   @override
   final String end_date;
   @override
+  final String? emergency_phone;
+  @override
   final int total_days;
   @override
   final String reason;
   @override
-  final String? emergency_phone;
-  @override
-  final dynamic attachment_path;
-  @override
   final String status;
-  @override
-  final String target_reviewer_role;
-  @override
-  final dynamic target_reviewer_id;
-  @override
-  final dynamic reviewed_by_id;
-  @override
-  final dynamic reviewed_at;
-  @override
-  final dynamic review_notes;
-  @override
-  final String created_at;
-  @override
-  final String updated_at;
   @override
   final User user;
   @override
@@ -627,18 +499,10 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
           required final int leave_type_id,
           required final String start_date,
           required final String end_date,
+          required final String? emergency_phone,
           required final int total_days,
           required final String reason,
-          required final String? emergency_phone,
-          required final dynamic attachment_path,
           required final String status,
-          required final String target_reviewer_role,
-          required final dynamic target_reviewer_id,
-          required final dynamic reviewed_by_id,
-          required final dynamic reviewed_at,
-          required final dynamic review_notes,
-          required final String created_at,
-          required final String updated_at,
           required final User user,
           required final LeaveTypeItem leave_type}) =
       _$PendingApprovalLeavesItemImpl;
@@ -658,29 +522,13 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
   @override
   String get end_date;
   @override
+  String? get emergency_phone;
+  @override
   int get total_days;
   @override
   String get reason;
   @override
-  String? get emergency_phone;
-  @override
-  dynamic get attachment_path;
-  @override
   String get status;
-  @override
-  String get target_reviewer_role;
-  @override
-  dynamic get target_reviewer_id;
-  @override
-  dynamic get reviewed_by_id;
-  @override
-  dynamic get reviewed_at;
-  @override
-  dynamic get review_notes;
-  @override
-  String get created_at;
-  @override
-  String get updated_at;
   @override
   User get user;
   @override
@@ -702,21 +550,6 @@ mixin _$User {
   String get name => throw _privateConstructorUsedError;
   String? get email => throw _privateConstructorUsedError;
   String get phone => throw _privateConstructorUsedError;
-  dynamic get email_verified_at => throw _privateConstructorUsedError;
-  String get role => throw _privateConstructorUsedError;
-  String get employee_type => throw _privateConstructorUsedError;
-  String get work_type => throw _privateConstructorUsedError;
-  int get branch_id => throw _privateConstructorUsedError;
-  dynamic get supervisor_id => throw _privateConstructorUsedError;
-  int get shift_id => throw _privateConstructorUsedError;
-  dynamic get duty_authorized_branch_ids => throw _privateConstructorUsedError;
-  bool get is_active => throw _privateConstructorUsedError;
-  dynamic get avatar_url => throw _privateConstructorUsedError;
-  String get created_at => throw _privateConstructorUsedError;
-  String get updated_at => throw _privateConstructorUsedError;
-  dynamic get deleted_at => throw _privateConstructorUsedError;
-  Branch? get branch => throw _privateConstructorUsedError;
-  Shift? get shift => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -729,29 +562,7 @@ abstract class $UserCopyWith<$Res> {
       _$UserCopyWithImpl<$Res, User>;
   @useResult
   $Res call(
-      {int id,
-      String employee_code,
-      String name,
-      String? email,
-      String phone,
-      dynamic email_verified_at,
-      String role,
-      String employee_type,
-      String work_type,
-      int branch_id,
-      dynamic supervisor_id,
-      int shift_id,
-      dynamic duty_authorized_branch_ids,
-      bool is_active,
-      dynamic avatar_url,
-      String created_at,
-      String updated_at,
-      dynamic deleted_at,
-      Branch? branch,
-      Shift? shift});
-
-  $BranchCopyWith<$Res>? get branch;
-  $ShiftCopyWith<$Res>? get shift;
+      {int id, String employee_code, String name, String? email, String phone});
 }
 
 /// @nodoc
@@ -772,21 +583,6 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
     Object? name = null,
     Object? email = freezed,
     Object? phone = null,
-    Object? email_verified_at = freezed,
-    Object? role = null,
-    Object? employee_type = null,
-    Object? work_type = null,
-    Object? branch_id = null,
-    Object? supervisor_id = freezed,
-    Object? shift_id = null,
-    Object? duty_authorized_branch_ids = freezed,
-    Object? is_active = null,
-    Object? avatar_url = freezed,
-    Object? created_at = null,
-    Object? updated_at = null,
-    Object? deleted_at = freezed,
-    Object? branch = freezed,
-    Object? shift = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -809,91 +605,7 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
               as String,
-      email_verified_at: freezed == email_verified_at
-          ? _value.email_verified_at
-          : email_verified_at // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      role: null == role
-          ? _value.role
-          : role // ignore: cast_nullable_to_non_nullable
-              as String,
-      employee_type: null == employee_type
-          ? _value.employee_type
-          : employee_type // ignore: cast_nullable_to_non_nullable
-              as String,
-      work_type: null == work_type
-          ? _value.work_type
-          : work_type // ignore: cast_nullable_to_non_nullable
-              as String,
-      branch_id: null == branch_id
-          ? _value.branch_id
-          : branch_id // ignore: cast_nullable_to_non_nullable
-              as int,
-      supervisor_id: freezed == supervisor_id
-          ? _value.supervisor_id
-          : supervisor_id // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      shift_id: null == shift_id
-          ? _value.shift_id
-          : shift_id // ignore: cast_nullable_to_non_nullable
-              as int,
-      duty_authorized_branch_ids: freezed == duty_authorized_branch_ids
-          ? _value.duty_authorized_branch_ids
-          : duty_authorized_branch_ids // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      is_active: null == is_active
-          ? _value.is_active
-          : is_active // ignore: cast_nullable_to_non_nullable
-              as bool,
-      avatar_url: freezed == avatar_url
-          ? _value.avatar_url
-          : avatar_url // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      created_at: null == created_at
-          ? _value.created_at
-          : created_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      updated_at: null == updated_at
-          ? _value.updated_at
-          : updated_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      deleted_at: freezed == deleted_at
-          ? _value.deleted_at
-          : deleted_at // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      branch: freezed == branch
-          ? _value.branch
-          : branch // ignore: cast_nullable_to_non_nullable
-              as Branch?,
-      shift: freezed == shift
-          ? _value.shift
-          : shift // ignore: cast_nullable_to_non_nullable
-              as Shift?,
     ) as $Val);
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $BranchCopyWith<$Res>? get branch {
-    if (_value.branch == null) {
-      return null;
-    }
-
-    return $BranchCopyWith<$Res>(_value.branch!, (value) {
-      return _then(_value.copyWith(branch: value) as $Val);
-    });
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $ShiftCopyWith<$Res>? get shift {
-    if (_value.shift == null) {
-      return null;
-    }
-
-    return $ShiftCopyWith<$Res>(_value.shift!, (value) {
-      return _then(_value.copyWith(shift: value) as $Val);
-    });
   }
 }
 
@@ -905,31 +617,7 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {int id,
-      String employee_code,
-      String name,
-      String? email,
-      String phone,
-      dynamic email_verified_at,
-      String role,
-      String employee_type,
-      String work_type,
-      int branch_id,
-      dynamic supervisor_id,
-      int shift_id,
-      dynamic duty_authorized_branch_ids,
-      bool is_active,
-      dynamic avatar_url,
-      String created_at,
-      String updated_at,
-      dynamic deleted_at,
-      Branch? branch,
-      Shift? shift});
-
-  @override
-  $BranchCopyWith<$Res>? get branch;
-  @override
-  $ShiftCopyWith<$Res>? get shift;
+      {int id, String employee_code, String name, String? email, String phone});
 }
 
 /// @nodoc
@@ -947,21 +635,6 @@ class __$$UserImplCopyWithImpl<$Res>
     Object? name = null,
     Object? email = freezed,
     Object? phone = null,
-    Object? email_verified_at = freezed,
-    Object? role = null,
-    Object? employee_type = null,
-    Object? work_type = null,
-    Object? branch_id = null,
-    Object? supervisor_id = freezed,
-    Object? shift_id = null,
-    Object? duty_authorized_branch_ids = freezed,
-    Object? is_active = null,
-    Object? avatar_url = freezed,
-    Object? created_at = null,
-    Object? updated_at = null,
-    Object? deleted_at = freezed,
-    Object? branch = freezed,
-    Object? shift = freezed,
   }) {
     return _then(_$UserImpl(
       id: null == id
@@ -984,66 +657,6 @@ class __$$UserImplCopyWithImpl<$Res>
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
               as String,
-      email_verified_at: freezed == email_verified_at
-          ? _value.email_verified_at
-          : email_verified_at // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      role: null == role
-          ? _value.role
-          : role // ignore: cast_nullable_to_non_nullable
-              as String,
-      employee_type: null == employee_type
-          ? _value.employee_type
-          : employee_type // ignore: cast_nullable_to_non_nullable
-              as String,
-      work_type: null == work_type
-          ? _value.work_type
-          : work_type // ignore: cast_nullable_to_non_nullable
-              as String,
-      branch_id: null == branch_id
-          ? _value.branch_id
-          : branch_id // ignore: cast_nullable_to_non_nullable
-              as int,
-      supervisor_id: freezed == supervisor_id
-          ? _value.supervisor_id
-          : supervisor_id // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      shift_id: null == shift_id
-          ? _value.shift_id
-          : shift_id // ignore: cast_nullable_to_non_nullable
-              as int,
-      duty_authorized_branch_ids: freezed == duty_authorized_branch_ids
-          ? _value.duty_authorized_branch_ids
-          : duty_authorized_branch_ids // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      is_active: null == is_active
-          ? _value.is_active
-          : is_active // ignore: cast_nullable_to_non_nullable
-              as bool,
-      avatar_url: freezed == avatar_url
-          ? _value.avatar_url
-          : avatar_url // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      created_at: null == created_at
-          ? _value.created_at
-          : created_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      updated_at: null == updated_at
-          ? _value.updated_at
-          : updated_at // ignore: cast_nullable_to_non_nullable
-              as String,
-      deleted_at: freezed == deleted_at
-          ? _value.deleted_at
-          : deleted_at // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      branch: freezed == branch
-          ? _value.branch
-          : branch // ignore: cast_nullable_to_non_nullable
-              as Branch?,
-      shift: freezed == shift
-          ? _value.shift
-          : shift // ignore: cast_nullable_to_non_nullable
-              as Shift?,
     ));
   }
 }
@@ -1057,22 +670,7 @@ class _$UserImpl extends _User {
       required this.employee_code,
       required this.name,
       required this.email,
-      required this.phone,
-      required this.email_verified_at,
-      required this.role,
-      required this.employee_type,
-      required this.work_type,
-      required this.branch_id,
-      required this.supervisor_id,
-      required this.shift_id,
-      required this.duty_authorized_branch_ids,
-      required this.is_active,
-      required this.avatar_url,
-      required this.created_at,
-      required this.updated_at,
-      required this.deleted_at,
-      required this.branch,
-      required this.shift})
+      required this.phone})
       : super._();
 
   factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
@@ -1088,36 +686,6 @@ class _$UserImpl extends _User {
   final String? email;
   @override
   final String phone;
-  @override
-  final dynamic email_verified_at;
-  @override
-  final String role;
-  @override
-  final String employee_type;
-  @override
-  final String work_type;
-  @override
-  final int branch_id;
-  @override
-  final dynamic supervisor_id;
-  @override
-  final int shift_id;
-  @override
-  final dynamic duty_authorized_branch_ids;
-  @override
-  final bool is_active;
-  @override
-  final dynamic avatar_url;
-  @override
-  final String created_at;
-  @override
-  final String updated_at;
-  @override
-  final dynamic deleted_at;
-  @override
-  final Branch? branch;
-  @override
-  final Shift? shift;
 
   @JsonKey(ignore: true)
   @override
@@ -1139,22 +707,7 @@ abstract class _User extends User {
       required final String employee_code,
       required final String name,
       required final String? email,
-      required final String phone,
-      required final dynamic email_verified_at,
-      required final String role,
-      required final String employee_type,
-      required final String work_type,
-      required final int branch_id,
-      required final dynamic supervisor_id,
-      required final int shift_id,
-      required final dynamic duty_authorized_branch_ids,
-      required final bool is_active,
-      required final dynamic avatar_url,
-      required final String created_at,
-      required final String updated_at,
-      required final dynamic deleted_at,
-      required final Branch? branch,
-      required final Shift? shift}) = _$UserImpl;
+      required final String phone}) = _$UserImpl;
   const _User._() : super._();
 
   factory _User.fromJson(Map<String, dynamic> json) = _$UserImpl.fromJson;
@@ -1169,36 +722,6 @@ abstract class _User extends User {
   String? get email;
   @override
   String get phone;
-  @override
-  dynamic get email_verified_at;
-  @override
-  String get role;
-  @override
-  String get employee_type;
-  @override
-  String get work_type;
-  @override
-  int get branch_id;
-  @override
-  dynamic get supervisor_id;
-  @override
-  int get shift_id;
-  @override
-  dynamic get duty_authorized_branch_ids;
-  @override
-  bool get is_active;
-  @override
-  dynamic get avatar_url;
-  @override
-  String get created_at;
-  @override
-  String get updated_at;
-  @override
-  dynamic get deleted_at;
-  @override
-  Branch? get branch;
-  @override
-  Shift? get shift;
   @override
   @JsonKey(ignore: true)
   _$$UserImplCopyWith<_$UserImpl> get copyWith =>

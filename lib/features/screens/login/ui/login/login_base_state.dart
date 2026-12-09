@@ -31,6 +31,10 @@ abstract class LoginPageBaseState extends State<LoginPage> {
         'EMAIL_TEST',
         fallback: '',
       );
+      phoneController.text = mock.getEnvOr(
+        'PHONE_TEST',
+        fallback: '',
+      );
       passwordController.text = mock.getEnvOr(
         'PASSWORD_TEST',
         fallback: '',

@@ -7,6 +7,8 @@ abstract class AttendanceRecordsPageBaseState
 
   DateTime endDate = DateTime.now();
   late DateTime startDate = endDate.subtract(const Duration(days: 7));
+  int? selectedBranchId;
+  String? selectedType;
 
   String get _formattedStartDate =>
       DateFormat('yyyy-MM-dd', 'en').format(startDate);
@@ -17,18 +19,37 @@ abstract class AttendanceRecordsPageBaseState
   void initState() {
     super.initState();
     homeCubit = HomeCubit.get(context: context);
+    context.read<BranchesCubit>().getListBranchesFunc(Init());
     _loadData(Reload());
   }
 
-  /// Fetches attendance records for the active date range.
+  /// Fetches attendance records for the active date range and filters.
   Future<void> _loadData([BaseRequestBackType? requestType]) async {
     await homeCubit.getAttendanceRecordsFunc(
       requestType ?? Init(),
       parameter: AttendanceRecordsParam(
         startDate: _formattedStartDate,
         endDate: _formattedEndDate,
+        branchId: selectedBranchId,
+        type: selectedType,
       ),
     );
+  }
+
+  /// Updates the selected branch filter and reloads attendance records.
+  Future<void> onBranchChanged(int? branchId) async {
+    if (selectedBranchId == branchId) return;
+    setState(() => selectedBranchId = branchId);
+    refreshController.resetNoData();
+    await _loadData(Reload());
+  }
+
+  /// Updates the selected attendance type filter and reloads attendance records.
+  Future<void> onTypeChanged(String? type) async {
+    if (selectedType == type) return;
+    setState(() => selectedType = type);
+    refreshController.resetNoData();
+    await _loadData(Reload());
   }
 
   /// Opens a date range picker and reloads records when the range changes.

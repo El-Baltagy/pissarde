@@ -29,7 +29,7 @@ gps_you_distance,You (18 m),أنت (18 م),Siz (18 m)
 gps_accuracy,GPS accuracy: 4 metres,دقة GPS: 4 أمتار,GPS doğruluğu: 4 metre
 gps_allowed_range,Allowed range: 150 metres,النطاق المسموح: 150 متراً,İzin verilen mesafe: 150 metre
 gps_current_distance,Current distance: 18 metres,المسافة الحالية: 18 متراً,Mevcut mesafe: 18 metre
-current_status_attendance_time,Your current status: Checked in at 08:14 AM,حالتك الحالية: تم تسجيل الحضور الساعة 08:14 ص,Mevcut durumunuz: Mesai girişiniz saat 08:14'te kaydedildi.
+current_status_attendance_time,  Checked in at 08:14 AM,  تم تسجيل الحضور الساعة 08:14 ص,  Mesai girişiniz saat 08:14'te kaydedildi.
 btn_request_correction,Request attendance correction,طلب تصحيح الحضور والانصراف,Mesai kaydı düzeltme talebi oluştur
 btn_request_permission,Request short leave,طلب استئذان,Kısa süreli izin talep et
 weekly_summary_title,Weekly performance summary,ملخص الأداء الأسبوعي,Haftalık performans özeti
@@ -345,7 +345,7 @@ you_r_status_is_checked_out,you'r status is checked out,تم تسجيل الان
 all_branches,all branches,جميع الفروع,tüm şubeler
 branch_status_title,Today's branch status (branch manager),حالة الفرع اليوم (مدير الفرع),Şubenin bugünkü durumu (şube müdürü)
 total_employees,total employees,إجمالي الموظفين,toplam çalışan
-the_password_must_be_at_least_8_characters,the password must be at least 8 characters,يجب أن تتكون كلمة المرور من 8 أحرف على الأقل,şifre en az 8 karakter olmalıdır
+the_password_must_be_at_least_8_characters,P.W must be at least 8 characters, كلمة المرور من 8 أحرف على الأقل,şifre en az 8 karakter olmalıdır
 warehouse,warehouse,مستودع,depo
 laboratory,laboratory,معمل,laboratuvar
 driver,driver,سائق,sürücü
@@ -356,7 +356,7 @@ enter_your_password_to_confirm,Enter your password,أدخل كلمة المرو�
 account_deleted_successfully,Account deleted successfully,تم حذف الحساب بنجاح,Hesap başarıyla silindi
 btn_check_in_gps,Check in (GPS),تسجيل الحضور (GPS),Mesai girişini kaydet (GPS)
 btn_check_out_gps,Check out (GPS),تسجيل الانصراف (GPS),Mesai çıkışını kaydet (GPS)
-current_status_not_checked_in,Your current status: Not checked in,حالتك الحالية: لم يتم تسجيل الحضور,Mevcut durumunuz: Mesai girişiniz kaydedilmedi.
+current_status_not_checked_in, Not checked in, لم يتم تسجيل الحضور, Mesai girişiniz kaydedilmedi.
 status_checked_in,Checked in,تم تسجيل الحضور,Mesai girişi kaydedildi
 status_checked_out,Checked out,تم تسجيل الانصراف,Mesai çıkışı kaydedildi
 status_not_checked_in,Not checked in,لم يتم تسجيل الحضور,Mesai girişi kaydedilmedi
@@ -411,4 +411,4 @@ password_changed_successfully,password changed successfully,تم تغيير كل
 enter_current_password,enter current password,أدخل كلمة المرور الحالية,mevcut şifreyi girin
 enter_new_password,enter new password,أدخل كلمة المرور الجديدة,yeni şifreyi girin
 enter_confirm_password,enter confirm password,أدخل تأكيد كلمة المرور,şifreyi girin onaylayın
-you_r_status_is_not_checked_in,you'r status is not checked in,حالتك الحالية: لم يتم تسجيل الحضور,Mevcut durumunuz: Mesai girişiniz kaydedilmedi
+you_r_status_is_not_checked_in, Not checked in,  لم يتم تسجيل الحضور,  Mesai girişiniz kaydedilmedi

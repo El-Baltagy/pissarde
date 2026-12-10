@@ -41,15 +41,17 @@ class _AttendanceTodayPageState extends AttendanceTodayPageBaseState {
         ),
         body: Semantics(
           label: 'Attendance Today Screen',
-          child: BlocSelector<HomeCubit, HomeState, BaseEmit?>(
-            selector: (state) =>
-                state is HomeLoaded ? state.attendanceTodayState : null,
-            builder: (context, emit) {
-              return AttendanceTodayBodyWidget(
-                emit: emit,
-                onRefresh: onRefresh,
-              );
-            },
+          child: SafeArea(
+            child: BlocSelector<HomeCubit, HomeState, BaseEmit?>(
+              selector: (state) =>
+                  state is HomeLoaded ? state.attendanceTodayState : null,
+              builder: (context, emit) {
+                return AttendanceTodayBodyWidget(
+                  emit: emit,
+                  onRefresh: onRefresh,
+                );
+              },
+            ),
           ),
         ),
       ),

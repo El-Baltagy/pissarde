@@ -32,6 +32,16 @@ class AttendanceActionSectionWidget extends StatefulWidget {
 class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionWidget> {
   bool _isLocating = false;
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<HomeCubit>().attendanceTodayFunc(Init());
+      }
+    });
+  }
+
 
   bool _listenWhen(HomeState previous, HomeState current) {
     if (current is! HomeLoaded) return false;
@@ -76,7 +86,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
               ),
               _buildToggleButton(
                 context: context,
-                isCheckedIn: today.status?.active_attendance!=null,
+                status: today.status,
                 isLoading: today.isLoading || _isLocating,
               )
             ],
@@ -244,37 +254,37 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
       /// 1. Gate: permission + GPS must be ready before anything else
 
 
-      // final bool ready = await _ensureLocationReady();
-      // if (!mounted || !ready) return;
-      //
-      // // 2. Fetch GPS coordinates (service is on + permission granted)
-      // final pos = await PositionHelper.instance.getLatLng();
-      // if (!mounted) return;
-      //
-      // if (pos == null) {
-      //   context.showToast('location_unavailable'.tr(), isSuccess: false);
-      //   return;
-      // }
-      //
-      // setState(() => _isLocating = false);
-      //
-      // // 3. Open QR scanner
-      // final scannedToken = await Navigator.of(context).push<String>(
-      //   MaterialPageRoute(builder: (_) => const QrCameraScannerPage()),
-      // );
-      //
-      // if (!mounted || scannedToken == null || scannedToken.trim().isEmpty) return;
-      //
-      // if (!validateQrToken(context, scannedToken)) return;
+      final bool ready = await _ensureLocationReady();
+      if (!mounted || !ready) return;
+
+      // 2. Fetch GPS coordinates (service is on + permission granted)
+      final pos = await PositionHelper.instance.getLatLng();
+      if (!mounted) return;
+
+      if (pos == null) {
+        context.showToast('location_unavailable'.tr(), isSuccess: false);
+        return;
+      }
+
+      setState(() => _isLocating = false);
+
+      // 3. Open QR scanner
+      final scannedToken = await Navigator.of(context).push<String>(
+        MaterialPageRoute(builder: (_) => const QrCameraScannerPage()),
+      );
+
+      if (!mounted || scannedToken == null || scannedToken.trim().isEmpty) return;
+
+      if (!validateQrToken(context, scannedToken)) return;
 
       // 4. Submit
 
-      // final String latitude = pos.latitude.toString();
-      // final String longitude = pos.longitude.toString();
-      // final String qrToken = scannedToken.trim();
-      final String latitude =  '41.0510950999999977284460328519344329833984375';
-      final String longitude ='28.837759500000000656427801004610955715179443359375';
-      final String qrToken = 'QR_SALEH-TEST_9DZmLCo4wZXc7EoZuThJlnOvY4Nh0L18';
+      final String latitude = pos.latitude.toString();
+      final String longitude = pos.longitude.toString();
+      final String qrToken = scannedToken.trim();
+      // final String latitude =  '41.0510950999999977284460328519344329833984375';
+      // final String longitude ='28.837759500000000656427801004610955715179443359375';
+      // final String qrToken = 'QR_SALEH-TEST_9DZmLCo4wZXc7EoZuThJlnOvY4Nh0L18';
 
       final cubit = context.read<HomeCubit>();
       if (isCheckedIn) {
@@ -335,6 +345,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
       );
       onReset();
       context.read<LoginCubit>().getProfileFunc(Reload());
+      context.read<HomeCubit>().attendanceTodayFunc(Reload());
 
     } else if (actionState is ErrorState) {
       context.showToast(actionState.failure.message, isSuccess: false);
@@ -372,7 +383,11 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
               height: AppSizes.s8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: status?.active_attendance!=null ? AppColors.onlineGreen : AppColors.notificationRed,
+                color: status?.active_attendance==null?
+                AppColors.onlineGreen:
+                [status?.active_attendance?.check_in_method,status?.active_attendance?.check_out_method]
+                    .every((e) => e!=null)? AppColors.notificationRed :
+                AppColors.onlineGreen,
               ),
             ),
             Text(
@@ -382,7 +397,12 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
         .every((e) => e!=null)?'you_r_status_is_checked_out'.tr():
     'you_r_status_is_checked_in'.tr(),
               style: AppTextStyles.font12Medium.copyWith(
-                color: status?.active_attendance!=null ? AppColors.statusPresentText : AppColors.lightTextSecondary,
+
+                color:  status?.active_attendance==null?
+                AppColors.onlineGreen:
+                [status?.active_attendance?.check_in_method,status?.active_attendance?.check_out_method]
+                    .every((e) => e!=null)? AppColors.notificationRed :
+                AppColors.onlineGreen,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -405,15 +425,21 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
 
   Widget _buildToggleButton({
     required BuildContext context,
-    required bool isCheckedIn,
+    required CheckInTodayStatusRes? status,
     required bool isLoading,
   }) {
-    final Color buttonColor = isCheckedIn ? AppColors.primaryActionRed : AppColors.onlineGreen;
+    bool isCheckOut=[status?.active_attendance?.check_in_method,status?.active_attendance?.check_out_method]
+        .every((e) => e!=null);
+    final Color buttonColor =  status?.active_attendance==null?
+    AppColors.onlineGreen:
+
+    isCheckOut? AppColors.onlineGreen  :
+    AppColors.notificationRed ;
     final String buttonLabel = 'check_in_out'.tr() ;
-     final IconData buttonIcon = isCheckedIn ? Icons.logout_rounded : Icons.login_rounded;
+     final IconData buttonIcon = isCheckOut ? Icons.login_rounded  : Icons.logout_rounded;
 
     return ElevatedButton(
-      onPressed: isLoading ? null : () => _handleToggleAction(isCheckedIn: isCheckedIn),
+      onPressed: isLoading ? null : () => _handleToggleAction(isCheckedIn: status?.active_attendance!=null),
        style: ElevatedButton.styleFrom(
         backgroundColor: buttonColor,
         foregroundColor: AppColors.roleSwitchSelectedBg,

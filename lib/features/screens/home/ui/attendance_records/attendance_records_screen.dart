@@ -11,12 +11,14 @@ import 'package:newf/core/shared/widgets/app_bar.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
+import 'package:newf/features/screens/branches/controller/branches_cubit.dart';
 import 'package:newf/features/screens/home/controller/home_cubit.dart';
 import 'package:newf/features/screens/home/data/model/attendance_records_param.dart';
 import 'package:newf/features/screens/home/data/model/current_attendance_pagination.dart';
 import 'package:newf/features/screens/home/data/model/get_currenttendance_users/get_currenttendance_users.dart';
 import 'package:newf/features/screens/home/ui/attendance_records/widgets/attendance_record_card_widget.dart';
 import 'package:newf/features/screens/home/ui/attendance_records/widgets/attendance_records_date_filter_widget.dart';
+import 'package:newf/features/screens/home/ui/attendance_records/widgets/attendance_records_filters_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 part 'attendance_records_base_state.dart';
@@ -29,7 +31,13 @@ class AttendanceRecordsPage extends StatefulWidget implements AutoRouteWrapper {
 
   @override
   Widget wrappedRoute(BuildContext context) {
-    return BlocProvider.value(value: args.homeCubit, child: this);
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: args.homeCubit),
+        BlocProvider<BranchesCubit>(create: (context) => AppLocator()()()),
+      ],
+      child: this,
+    );
   }
 
   @override
@@ -52,6 +60,12 @@ class _AttendanceRecordsPageState extends AttendanceRecordsPageBaseState {
                 startDate: startDate,
                 endDate: endDate,
                 onPickDateRange: onPickDateRange,
+              ),
+              AttendanceRecordsFiltersWidget(
+                selectedBranchId: selectedBranchId,
+                selectedType: selectedType,
+                onBranchChanged: onBranchChanged,
+                onTypeChanged: onTypeChanged,
               ),
               Expanded(
                 child: BlocSelector<HomeCubit, HomeState, BaseEmit?>(
@@ -88,6 +102,8 @@ class _AttendanceRecordsPageState extends AttendanceRecordsPageBaseState {
                             page: pagination.current_page,
                             startDate: _formattedStartDate,
                             endDate: _formattedEndDate,
+                            branchId: selectedBranchId,
+                            type: selectedType,
                           ),
                         );
                         refreshController.loadComplete();

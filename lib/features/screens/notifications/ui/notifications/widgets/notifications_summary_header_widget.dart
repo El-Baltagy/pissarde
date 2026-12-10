@@ -75,7 +75,7 @@ class NotificationsSummaryHeaderWidget extends StatelessWidget {
                 Container(
                   width: AppSizes.s6,
                   height: AppSizes.s6,
-                  decoration: const BoxDecoration(
+                  decoration:   BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.onlineGreen,
                   ),

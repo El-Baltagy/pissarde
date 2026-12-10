@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../shared/methods/hex_color.dart';
+
 abstract class AppColors {
 
    static const Color transparent = Colors.transparent;
@@ -55,8 +57,11 @@ abstract class AppColors {
    static const Color headerBackground = brandPrimary;
    static const Color headerBadgeBg = Color(0xFFA07480);
    static const Color headerTimeDateBg = Color(0xFF7B545E);
+
    static const Color notificationRed = Color(0xFFEF4444);
-   static const Color onlineGreen = Color(0xFF10B981);
+   // static const Color onlineGreen = Color(0xFF10B981);
+   static   Color onlineGreen = HexColor("#8e646f");
+
    static const Color roleSwitchBg = Color(0xFFF5EFF1);
    static const Color roleSwitchSelectedBg = Color(0xFFFFFFFF);
    static const Color roleSwitchSelectedText = brandPrimary;

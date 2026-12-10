@@ -49,7 +49,7 @@ class GpsVerificationCardWidget extends StatelessWidget {
             color: AppColors.gpsTagBg,
             borderRadius: BorderRadius.circular(AppSizes.r12),
           ),
-          child: const Icon(Icons.location_on_rounded, color: AppColors.onlineGreen, size: AppSizes.s20),
+          child:   Icon(Icons.location_on_rounded, color: AppColors.onlineGreen, size: AppSizes.s20),
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +91,7 @@ class GpsVerificationCardWidget extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(AppPadding.p4),
-                  decoration: const BoxDecoration(color: AppColors.onlineGreen, shape: BoxShape.circle),
+                  decoration:   BoxDecoration(color: AppColors.onlineGreen, shape: BoxShape.circle),
                   child: const Icon(Icons.person, color: AppColors.roleSwitchSelectedBg, size: AppSizes.s14),
                 ),
                 Container(
@@ -137,7 +137,7 @@ class GpsVerificationCardWidget extends StatelessWidget {
           spacing: AppSizes.s6,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.verified_user_outlined, color: AppColors.onlineGreen, size: AppSizes.s16),
+              Icon(Icons.verified_user_outlined, color: AppColors.onlineGreen, size: AppSizes.s16),
             Text('gps_allowed_range'.tr(), style: AppTextStyles.font12Medium),
           ],
         ),

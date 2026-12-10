@@ -9,6 +9,7 @@ import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/splash/ui/widgets/loading_dots.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 @RoutePage()
 class SplashPage extends StatefulWidget {
@@ -23,10 +24,12 @@ class _SplashPageState extends State<SplashPage>
   late AnimationController _controller;
   late Animation<double> _fadeAnim, _scaleAnim;
   Timer? _navigationTimer;
+  String _versionText = '';
 
   @override
   void initState() {
     super.initState();
+    _loadAppVersion();
 
     _controller = AnimationController(
       vsync: this,
@@ -43,14 +46,18 @@ class _SplashPageState extends State<SplashPage>
     // Navigate based on onboarding and auth status
     _navigationTimer = Timer(const Duration(seconds: 4), () {
       if (mounted) {
-        if (!StorageHelper.hasViewedOnboarding) {
-          context.replace(OnBoardingRoute(args: OnBoardingRouteArgs.noArgs()));
-        } else if (StorageHelper.isLogined) {
-          context.replace(MainNavigationRoute(args: MainNavigationRouteArgs.noArgs()));
-        } else {
-          context.replace(const LoginRoute());
-        }
+        context.replace(MainNavigationRoute(args: MainNavigationRouteArgs.noArgs()));
       }
+    });
+  }
+
+  /// Loads the app version and build number from the native platform.
+  Future<void> _loadAppVersion() async {
+    final info = await PackageInfo.fromPlatform();
+    if (!mounted) return;
+    // final build = info.buildNumber.isNotEmpty ? '+${info.buildNumber}' : '';
+    setState(() {
+      _versionText = 'V ${info.version}';
     });
   }
 
@@ -140,7 +147,7 @@ class _SplashPageState extends State<SplashPage>
             child: FadeTransition(
               opacity: _fadeAnim,
               child: Text(
-                'v1.0.0',
+                _versionText,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.font12Regular.copyWith(
                   color: AppColors.contractorGreyText,
@@ -149,7 +156,7 @@ class _SplashPageState extends State<SplashPage>
               ),
             ),
           ),
-        ],
+        ]
       ),
     );
   }

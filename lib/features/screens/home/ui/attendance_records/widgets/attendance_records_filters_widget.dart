@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/core/base/base_state.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -26,9 +27,10 @@ class AttendanceRecordsFiltersWidget extends StatelessWidget {
   static final List<({String? value, String labelKey})> _typeOptions = [
     (value: null, labelKey: 'all'),
     (value: 'present', labelKey: 'status_present'),
+    (value: 'early_leave', labelKey: 'early_leave'),
     (value: 'late', labelKey: 'status_late'),
     (value: 'absent', labelKey: 'status_absent'),
-    (value: 'on_leave', labelKey: 'status_leave'),
+
   ];
 
   String _selectedTypeLabel() {
@@ -83,6 +85,7 @@ class AttendanceRecordsFiltersWidget extends StatelessWidget {
               },
             ),
           ),
+
           Expanded(
             child: _FilterCard(
               icon: Icons.filter_list_rounded,
@@ -253,13 +256,15 @@ class _FilterCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  Text(
-                    value,
-                    style: AppTextStyles.font12Medium.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
+                  TickerText(
+                    child: Text(
+                      value,
+                      style: AppTextStyles.font12Medium.copyWith(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),

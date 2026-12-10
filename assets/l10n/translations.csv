@@ -412,3 +412,6 @@ enter_current_password,enter current password,أدخل كلمة المرور ا�
 enter_new_password,enter new password,أدخل كلمة المرور الجديدة,yeni şifreyi girin
 enter_confirm_password,enter confirm password,أدخل تأكيد كلمة المرور,şifreyi girin onaylayın
 you_r_status_is_not_checked_in, Not checked in,  لم يتم تسجيل الحضور,  Mesai girişiniz kaydedilmedi
+select_date_range,select date range,حدد النطاق الزمني,tarih aralığını seç
+no_attendance_records,no attendance records,لا توجد سجلات للحضور,katılım kaydı yok
+early_leave,Early leave,إنصراف مبكر ,erken izin

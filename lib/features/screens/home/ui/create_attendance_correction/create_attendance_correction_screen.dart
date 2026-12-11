@@ -7,6 +7,7 @@ import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
 import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/extension/context.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -51,10 +52,12 @@ class _CreateAttendanceCorrectionPageState
           elevation: 0,
           centerTitle: true,
           iconTheme: const IconThemeData(color: AppColors.roleSwitchSelectedBg),
-          title: Text(
-            'create_attendance_correction'.tr(),
-            style: AppTextStyles.font18Bold
-                .copyWith(color: AppColors.roleSwitchSelectedBg),
+          title: TickerText(
+            child: Text(
+              'create_attendance_correction'.tr(),
+              style: AppTextStyles.font18Bold
+                  .copyWith(color: AppColors.roleSwitchSelectedBg),
+            ),
           ),
         ),
         body: Semantics(

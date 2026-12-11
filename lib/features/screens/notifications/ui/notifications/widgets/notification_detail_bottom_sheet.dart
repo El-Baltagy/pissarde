@@ -32,7 +32,6 @@ class NotificationDetailBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final meta = item.data.data is Map ? item.data.data as Map : null;
     final String? status = meta?['status']?.toString();
-    // final dynamic leaveId = meta?['leave_id'];
 
     return Container(
       decoration: const BoxDecoration(
@@ -143,7 +142,11 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                 Expanded(
                   child: buildClosedButton(() => Navigator.of(context).pop(),'close'.tr()),
                 ),
-                if(StorageHelper.isAdminOrHrOrSupervisor)
+                if(StorageHelper.isAdminOrHrOrSupervisor&&[
+                  'leave_request',
+                  'attendance_missing_at_shift_start',
+                  'attendance_correction',
+                ].contains(item.data.data.type))
                 Expanded(
                   child: buildClosedButton((){
                     Navigator.of(context).pop();

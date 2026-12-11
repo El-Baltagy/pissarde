@@ -145,51 +145,68 @@ bool disableSelection=StorageHelper.isSupervisor;
       children: [
         /// RTL-first: icon + title (right)
         Expanded(
-          child: Row(
-            spacing: AppSizes.s10,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(AppPadding.p8),
-                decoration: BoxDecoration(
-                  color: AppColors.roleSwitchBg,
-                  borderRadius: BorderRadius.circular(AppSizes.r12),
-                ),
-                child: Icon(
-                  Icons.groups_rounded,
-                  color: context.theme.primaryColor,
-                  size: AppSizes.s20,
-                ),
+          child: GestureDetector(
+            onTap: () => context.push(
+              AttendanceRecordsRoute(
+                  args: AttendanceRecordsRouteArgs(widget.homeCubit)
               ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'branch_status_title'.tr(),
-                      style: AppTextStyles.font14Bold,
-                    ),
-                    Skeletonizer(
-                      enabled: isLoading,
-                      child: Text(
-                        '${'total_employees'.tr()}: $totalEmployees ',
-                        style: AppTextStyles.font11Regular,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+            ),
+            child: Row(
+              spacing: AppSizes.s10,
+              // crossAxisAlignment:  .start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(AppPadding.p8),
+                  decoration: BoxDecoration(
+                    color: AppColors.roleSwitchBg,
+                    borderRadius: BorderRadius.circular(AppSizes.r12),
+                  ),
+                  child: Icon(
+                    Icons.groups_rounded,
+                    color: context.theme.primaryColor,
+                    size: AppSizes.s20,
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment:  .start,
+                    children: [
+                      Text(
+                        'branch_status_title'.tr(),
+                        style: AppTextStyles.font14Bold,
                       ),
-                    ),
-                  ],
+                      3.verticalSpace,
+                      Skeletonizer(
+                        enabled: isLoading,
+                        child: Row(
+                          children: [
+                            TickerText(
+                              child: Text(
+                                 '${'total_employees'.tr()}: $totalEmployees ',
+                                style: AppTextStyles.font11Regular,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            Spacer(),
+                            // if(false)
+                            /// Branch dropdown selector (left)
+                              _buildBranchDropdown(
+                                context,
+                                disableSelection,
+                                _selectedBranchIdNotifier,
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
 
-        /// Branch dropdown selector (left)
-        _buildBranchDropdown(
-          context,
-          disableSelection,
-          _selectedBranchIdNotifier,
-        ),
       ],
     );
   }
@@ -258,15 +275,17 @@ bool disableSelection=StorageHelper.isSupervisor;
                   spacing: AppSizes.s4,
                   children: [
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: AppSizes.s100),
-                      child: Text(
-                        selectedLabel,
-                        style: AppTextStyles.font11Regular.copyWith(
-                          color: context.theme.primaryColor,
-                          fontWeight: FontWeight.w600,
+                      constraints: const BoxConstraints(maxWidth: AppSizes.s70),
+                      child: TickerText(
+                        child: Text(
+                          selectedLabel,
+                          style: AppTextStyles.font11Regular.copyWith(
+                            color: context.theme.primaryColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     if (!disableSelection)

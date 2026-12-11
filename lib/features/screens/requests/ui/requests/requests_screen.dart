@@ -51,7 +51,7 @@ class _RequestsPageState extends RequestsPageBaseState {
         appBar: CustomAppBar(
           title: 'nav_requests'.tr(),
           actions: [
-            if (StorageHelper.isAdminOrHr)
+            if (StorageHelper.isAdminOrHrOrSupervisor)
               IconButton(
                 icon: const Icon(
                   Icons.pending_actions_outlined,

@@ -564,7 +564,7 @@ Data _$DataFromJson(Map<String, dynamic> json) {
 mixin _$Data {
   String get title => throw _privateConstructorUsedError;
   String get body => throw _privateConstructorUsedError;
-  dynamic get data => throw _privateConstructorUsedError;
+  DataNotification get data => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -576,7 +576,9 @@ abstract class $DataCopyWith<$Res> {
   factory $DataCopyWith(Data value, $Res Function(Data) then) =
       _$DataCopyWithImpl<$Res, Data>;
   @useResult
-  $Res call({String title, String body, dynamic data});
+  $Res call({String title, String body, DataNotification data});
+
+  $DataNotificationCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -594,7 +596,7 @@ class _$DataCopyWithImpl<$Res, $Val extends Data>
   $Res call({
     Object? title = null,
     Object? body = null,
-    Object? data = freezed,
+    Object? data = null,
   }) {
     return _then(_value.copyWith(
       title: null == title
@@ -605,11 +607,19 @@ class _$DataCopyWithImpl<$Res, $Val extends Data>
           ? _value.body
           : body // ignore: cast_nullable_to_non_nullable
               as String,
-      data: freezed == data
+      data: null == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as dynamic,
+              as DataNotification,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $DataNotificationCopyWith<$Res> get data {
+    return $DataNotificationCopyWith<$Res>(_value.data, (value) {
+      return _then(_value.copyWith(data: value) as $Val);
+    });
   }
 }
 
@@ -620,7 +630,10 @@ abstract class _$$DataImplCopyWith<$Res> implements $DataCopyWith<$Res> {
       __$$DataImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String title, String body, dynamic data});
+  $Res call({String title, String body, DataNotification data});
+
+  @override
+  $DataNotificationCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -635,7 +648,7 @@ class __$$DataImplCopyWithImpl<$Res>
   $Res call({
     Object? title = null,
     Object? body = null,
-    Object? data = freezed,
+    Object? data = null,
   }) {
     return _then(_$DataImpl(
       title: null == title
@@ -646,10 +659,10 @@ class __$$DataImplCopyWithImpl<$Res>
           ? _value.body
           : body // ignore: cast_nullable_to_non_nullable
               as String,
-      data: freezed == data
+      data: null == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as dynamic,
+              as DataNotification,
     ));
   }
 }
@@ -670,7 +683,7 @@ class _$DataImpl extends _Data {
   @override
   final String body;
   @override
-  final dynamic data;
+  final DataNotification data;
 
   @JsonKey(ignore: true)
   @override
@@ -690,7 +703,7 @@ abstract class _Data extends Data {
   const factory _Data(
       {required final String title,
       required final String body,
-      required final dynamic data}) = _$DataImpl;
+      required final DataNotification data}) = _$DataImpl;
   const _Data._() : super._();
 
   factory _Data.fromJson(Map<String, dynamic> json) = _$DataImpl.fromJson;
@@ -700,9 +713,231 @@ abstract class _Data extends Data {
   @override
   String get body;
   @override
-  dynamic get data;
+  DataNotification get data;
   @override
   @JsonKey(ignore: true)
   _$$DataImplCopyWith<_$DataImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+DataNotification _$DataNotificationFromJson(Map<String, dynamic> json) {
+  return _DataNotification.fromJson(json);
+}
+
+/// @nodoc
+mixin _$DataNotification {
+  String get type => throw _privateConstructorUsedError;
+  int? get branch_id => throw _privateConstructorUsedError;
+  String? get branch_name => throw _privateConstructorUsedError;
+  int? get shift_id => throw _privateConstructorUsedError;
+  String? get shift_name => throw _privateConstructorUsedError;
+  String? get date => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $DataNotificationCopyWith<DataNotification> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $DataNotificationCopyWith<$Res> {
+  factory $DataNotificationCopyWith(
+          DataNotification value, $Res Function(DataNotification) then) =
+      _$DataNotificationCopyWithImpl<$Res, DataNotification>;
+  @useResult
+  $Res call(
+      {String type,
+      int? branch_id,
+      String? branch_name,
+      int? shift_id,
+      String? shift_name,
+      String? date});
+}
+
+/// @nodoc
+class _$DataNotificationCopyWithImpl<$Res, $Val extends DataNotification>
+    implements $DataNotificationCopyWith<$Res> {
+  _$DataNotificationCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? branch_id = freezed,
+    Object? branch_name = freezed,
+    Object? shift_id = freezed,
+    Object? shift_name = freezed,
+    Object? date = freezed,
+  }) {
+    return _then(_value.copyWith(
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
+      branch_id: freezed == branch_id
+          ? _value.branch_id
+          : branch_id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      branch_name: freezed == branch_name
+          ? _value.branch_name
+          : branch_name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shift_id: freezed == shift_id
+          ? _value.shift_id
+          : shift_id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      shift_name: freezed == shift_name
+          ? _value.shift_name
+          : shift_name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      date: freezed == date
+          ? _value.date
+          : date // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$DataNotificationImplCopyWith<$Res>
+    implements $DataNotificationCopyWith<$Res> {
+  factory _$$DataNotificationImplCopyWith(_$DataNotificationImpl value,
+          $Res Function(_$DataNotificationImpl) then) =
+      __$$DataNotificationImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String type,
+      int? branch_id,
+      String? branch_name,
+      int? shift_id,
+      String? shift_name,
+      String? date});
+}
+
+/// @nodoc
+class __$$DataNotificationImplCopyWithImpl<$Res>
+    extends _$DataNotificationCopyWithImpl<$Res, _$DataNotificationImpl>
+    implements _$$DataNotificationImplCopyWith<$Res> {
+  __$$DataNotificationImplCopyWithImpl(_$DataNotificationImpl _value,
+      $Res Function(_$DataNotificationImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? branch_id = freezed,
+    Object? branch_name = freezed,
+    Object? shift_id = freezed,
+    Object? shift_name = freezed,
+    Object? date = freezed,
+  }) {
+    return _then(_$DataNotificationImpl(
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
+      branch_id: freezed == branch_id
+          ? _value.branch_id
+          : branch_id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      branch_name: freezed == branch_name
+          ? _value.branch_name
+          : branch_name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shift_id: freezed == shift_id
+          ? _value.shift_id
+          : shift_id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      shift_name: freezed == shift_name
+          ? _value.shift_name
+          : shift_name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      date: freezed == date
+          ? _value.date
+          : date // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$DataNotificationImpl extends _DataNotification {
+  const _$DataNotificationImpl(
+      {required this.type,
+      required this.branch_id,
+      required this.branch_name,
+      required this.shift_id,
+      required this.shift_name,
+      required this.date})
+      : super._();
+
+  factory _$DataNotificationImpl.fromJson(Map<String, dynamic> json) =>
+      _$$DataNotificationImplFromJson(json);
+
+  @override
+  final String type;
+  @override
+  final int? branch_id;
+  @override
+  final String? branch_name;
+  @override
+  final int? shift_id;
+  @override
+  final String? shift_name;
+  @override
+  final String? date;
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DataNotificationImplCopyWith<_$DataNotificationImpl> get copyWith =>
+      __$$DataNotificationImplCopyWithImpl<_$DataNotificationImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$DataNotificationImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _DataNotification extends DataNotification {
+  const factory _DataNotification(
+      {required final String type,
+      required final int? branch_id,
+      required final String? branch_name,
+      required final int? shift_id,
+      required final String? shift_name,
+      required final String? date}) = _$DataNotificationImpl;
+  const _DataNotification._() : super._();
+
+  factory _DataNotification.fromJson(Map<String, dynamic> json) =
+      _$DataNotificationImpl.fromJson;
+
+  @override
+  String get type;
+  @override
+  int? get branch_id;
+  @override
+  String? get branch_name;
+  @override
+  int? get shift_id;
+  @override
+  String? get shift_name;
+  @override
+  String? get date;
+  @override
+  @JsonKey(ignore: true)
+  _$$DataNotificationImplCopyWith<_$DataNotificationImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

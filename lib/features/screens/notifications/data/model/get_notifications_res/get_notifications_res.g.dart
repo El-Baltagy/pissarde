@@ -60,12 +60,34 @@ Map<String, dynamic> _$$NotificationItemImplToJson(
 _$DataImpl _$$DataImplFromJson(Map<String, dynamic> json) => _$DataImpl(
       title: json['title'] as String,
       body: json['body'] as String,
-      data: json['data'],
+      data: DataNotification.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$DataImplToJson(_$DataImpl instance) =>
     <String, dynamic>{
       'title': instance.title,
       'body': instance.body,
-      'data': instance.data,
+      'data': instance.data.toJson(),
+    };
+
+_$DataNotificationImpl _$$DataNotificationImplFromJson(
+        Map<String, dynamic> json) =>
+    _$DataNotificationImpl(
+      type: json['type'] as String,
+      branch_id: (json['branch_id'] as num?)?.toInt(),
+      branch_name: json['branch_name'] as String?,
+      shift_id: (json['shift_id'] as num?)?.toInt(),
+      shift_name: json['shift_name'] as String?,
+      date: json['date'] as String?,
+    );
+
+Map<String, dynamic> _$$DataNotificationImplToJson(
+        _$DataNotificationImpl instance) =>
+    <String, dynamic>{
+      'type': instance.type,
+      'branch_id': instance.branch_id,
+      'branch_name': instance.branch_name,
+      'shift_id': instance.shift_id,
+      'shift_name': instance.shift_name,
+      'date': instance.date,
     };

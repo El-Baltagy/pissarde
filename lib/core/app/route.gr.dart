@@ -742,8 +742,7 @@ class AttendanceCorrectionsRoute extends PageRouteInfo<AttendanceCorrectionsRout
   PageInfo<AttendanceCorrectionsRouteArgs>(name);
 }
 class AttendanceCorrectionsRouteArgs {
-  const AttendanceCorrectionsRouteArgs(this.homeCubit );
-  final HomeCubit homeCubit;
+  const AttendanceCorrectionsRouteArgs(  );
 }
 
 /// generated route for

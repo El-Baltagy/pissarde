@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/shared/methods/date_helper.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:newf/core/app/route.dart';
@@ -30,7 +31,10 @@ class AttendanceCorrectionsPage extends StatefulWidget
 
   @override
   Widget wrappedRoute(BuildContext context) {
-    return BlocProvider.value(value: args.homeCubit, child: this);
+    return BlocProvider<HomeCubit>(create: (context ) =>AppLocator()()() ,
+    child: this,
+    );
+
   }
 
   @override

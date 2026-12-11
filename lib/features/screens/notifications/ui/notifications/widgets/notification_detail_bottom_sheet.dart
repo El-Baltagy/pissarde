@@ -144,13 +144,16 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                 ),
                 if(StorageHelper.isAdminOrHrOrSupervisor&&[
                   'leave_request',
-                  'attendance_missing_at_shift_start',
                   'attendance_correction',
                 ].contains(item.data.data.type))
                 Expanded(
                   child: buildClosedButton((){
                     Navigator.of(context).pop();
-                    context.push(PendingApprovalsRoute(args: PendingApprovalsRouteArgs()) );
+                    context.push(
+                        item.data.data.type=='leave_request'?
+                        PendingApprovalsRoute(args: .new()):
+                        AttendanceCorrectionsRoute(args: .new( ))
+                    );
                   },'take_action'.tr(),true),
                 ),
               ],

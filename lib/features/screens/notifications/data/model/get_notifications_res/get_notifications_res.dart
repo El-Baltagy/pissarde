@@ -77,7 +77,7 @@ class Data with _$Data, EquatableMixin {
   const factory Data({
     required String title,
     required String body,
-    required dynamic data,
+    required DataNotification data,
   }) = _Data;
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
@@ -91,3 +91,29 @@ class Data with _$Data, EquatableMixin {
 
 }
 
+@freezed
+class DataNotification with _$DataNotification, EquatableMixin {
+  const DataNotification._();
+  @JsonSerializable(explicitToJson: true)
+  const factory DataNotification({
+    required String type,
+    required int? branch_id,
+    required String? branch_name,
+    required int? shift_id,
+    required String? shift_name,
+    required String? date,
+  }) = _DataNotification;
+
+  factory DataNotification.fromJson(Map<String, dynamic> json) => _$DataNotificationFromJson(json);
+
+  @override
+  List<Object?> get props => [
+    type,
+    branch_id,
+    branch_name,
+    shift_id,
+    shift_name,
+    date,
+  ];
+
+}

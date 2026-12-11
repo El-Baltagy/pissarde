@@ -67,7 +67,7 @@ class ListOptionsAttendance extends StatelessWidget {
           title: 'list_attendance_corrections'.tr(),
           onTap: () => context.router.push(
             AttendanceCorrectionsRoute(
-              args: AttendanceCorrectionsRouteArgs(homeCubit),
+              args: AttendanceCorrectionsRouteArgs( ),
             ),
           ),
         ),

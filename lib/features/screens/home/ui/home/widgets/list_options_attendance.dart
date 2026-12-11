@@ -40,17 +40,18 @@ class ListOptionsAttendance extends StatelessWidget {
             ),
           ),
         ),
+        (
+        icon: Icons.history_outlined,
+        title: 'attendance_history'.tr(),
+        onTap: () => context.router.push(
+          AttendanceHistoryRoute(args: AttendanceHistoryRouteArgs(homeCubit)),
+        ),
+        ),
       ],
 
 
       if (StorageHelper.isAdminOrHr) ...[
-        (
-          icon: Icons.history_outlined,
-          title: 'attendance_history'.tr(),
-          onTap: () => context.router.push(
-            AttendanceHistoryRoute(args: AttendanceHistoryRouteArgs(homeCubit)),
-          ),
-        ),
+
         (
           icon: Icons.qr_code_2_outlined,
           title: 'rotate_branch_qr'.tr(),

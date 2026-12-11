@@ -54,111 +54,113 @@ class _AttendanceRecordsPageState extends AttendanceRecordsPageBaseState {
         appBar: CustomAppBar(title: 'attendance_records'.tr()),
         body: Semantics(
           label: 'Attendance Records Screen',
-          child: Column(
-            children: [
-              AttendanceRecordsDateFilterWidget(
-                startDate: startDate,
-                endDate: endDate,
-                onPickDateRange: onPickDateRange,
-              ),
-              AttendanceRecordsFiltersWidget(
-                selectedBranchId: selectedBranchId,
-                selectedType: selectedType,
-                onBranchChanged: onBranchChanged,
-                onTypeChanged: onTypeChanged,
-              ),
-              Expanded(
-                child: BlocSelector<HomeCubit, HomeState, BaseEmit?>(
-                  selector: (state) => state is HomeLoaded
-                      ? state.getAttendanceRecordsState
-                      : null,
-                  builder: (context, emit) {
-                    GetCurrenttendanceUsers? data;
-                    if (emit is Success<GetCurrenttendanceUsers>) {
-                      data = emit.data;
-                    } else if (emit is Loading<GetCurrenttendanceUsers>) {
-                      data = emit.item;
-                    }
-                    final pagination = data?.pagination;
-                    final items = data?.data ?? [];
-                    final isInitialLoading =
-                        data == null && emit is! ErrorState;
-
-                    return SmartRefresher(
-                      controller: refreshController,
-                      onRefresh: () async =>
-                          await _loadData(Reload()).whenComplete(() {
-                            refreshController.loadComplete();
-                            refreshController.refreshCompleted();
-                          }),
-                      onLoading: () async {
-                        if (pagination == null) {
-                          refreshController.loadComplete();
-                          return;
-                        }
-                        await homeCubit.getAttendanceRecordsFunc(
-                          pagination.toGetPaginationInfo(data),
-                          parameter: AttendanceRecordsParam(
-                            page: pagination.current_page,
-                            startDate: _formattedStartDate,
-                            endDate: _formattedEndDate,
-                            branchId: selectedBranchId,
-                            type: selectedType,
-                          ),
-                        );
-                        refreshController.loadComplete();
-                      },
-                      enablePullUp:
-                          pagination != null &&
-                          pagination.current_page < pagination.last_page,
-                      footer: CustomFooter(
-                        height: 50,
-                        builder: (BuildContext context, LoadStatus? mode) {
-                          if (mode == LoadStatus.loading) {
-                            return const Center(
-                              child: CircularProgressIndicator(),
-                            );
-                          }
-                          return const SizedBox.shrink();
-                        },
-                      ),
-                      child: isInitialLoading
-                          ? const Center(child: CircularProgressIndicator())
-                          : (emit is ErrorState && data == null)
-                          ? Center(
-                              child: Padding(
-                                padding: const EdgeInsets.all(AppPadding.p16),
-                                child: Text(
-                                  emit.failure.message,
-                                  style: AppTextStyles.font14Regular.copyWith(
-                                    color: AppColors.primaryActionRed,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            )
-                          : items.isEmpty
-                          ? Center(
-                              child: Text(
-                                'no_attendance_records'.tr(),
-                                style: AppTextStyles.font14Regular.copyWith(
-                                  color: AppColors.contractorGreyText,
-                                ),
-                              ),
-                            )
-                          : ListView.separated(
-                              padding: const EdgeInsets.all(AppPadding.p16),
-                              itemCount: items.length,
-                              separatorBuilder: (_, __) =>
-                                  const SizedBox(height: AppSizes.s12),
-                              itemBuilder: (_, i) =>
-                                  AttendanceRecordCardWidget(item: items[i]),
-                            ),
-                    );
-                  },
+          child: SafeArea(
+            child: Column(
+              children: [
+                AttendanceRecordsDateFilterWidget(
+                  startDate: startDate,
+                  endDate: endDate,
+                  onPickDateRange: onPickDateRange,
                 ),
-              ),
-            ],
+                AttendanceRecordsFiltersWidget(
+                  selectedBranchId: selectedBranchId,
+                  selectedType: selectedType,
+                  onBranchChanged: onBranchChanged,
+                  onTypeChanged: onTypeChanged,
+                ),
+                Expanded(
+                  child: BlocSelector<HomeCubit, HomeState, BaseEmit?>(
+                    selector: (state) => state is HomeLoaded
+                        ? state.getAttendanceRecordsState
+                        : null,
+                    builder: (context, emit) {
+                      GetCurrenttendanceUsers? data;
+                      if (emit is Success<GetCurrenttendanceUsers>) {
+                        data = emit.data;
+                      } else if (emit is Loading<GetCurrenttendanceUsers>) {
+                        data = emit.item;
+                      }
+                      final pagination = data?.pagination;
+                      final items = data?.data ?? [];
+                      final isInitialLoading =
+                          data == null && emit is! ErrorState;
+
+                      return SmartRefresher(
+                        controller: refreshController,
+                        onRefresh: () async =>
+                            await _loadData(Reload()).whenComplete(() {
+                              refreshController.loadComplete();
+                              refreshController.refreshCompleted();
+                            }),
+                        onLoading: () async {
+                          if (pagination == null) {
+                            refreshController.loadComplete();
+                            return;
+                          }
+                          await homeCubit.getAttendanceRecordsFunc(
+                            pagination.toGetPaginationInfo(data),
+                            parameter: AttendanceRecordsParam(
+                              page: pagination.current_page,
+                              startDate: _formattedStartDate,
+                              endDate: _formattedEndDate,
+                              branchId: selectedBranchId,
+                              type: selectedType,
+                            ),
+                          );
+                          refreshController.loadComplete();
+                        },
+                        enablePullUp:
+                            pagination != null &&
+                            pagination.current_page < pagination.last_page,
+                        footer: CustomFooter(
+                          height: 50,
+                          builder: (BuildContext context, LoadStatus? mode) {
+                            if (mode == LoadStatus.loading) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            }
+                            return const SizedBox.shrink();
+                          },
+                        ),
+                        child: isInitialLoading
+                            ? const Center(child: CircularProgressIndicator())
+                            : (emit is ErrorState && data == null)
+                            ? Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(AppPadding.p16),
+                                  child: Text(
+                                    emit.failure.message,
+                                    style: AppTextStyles.font14Regular.copyWith(
+                                      color: AppColors.primaryActionRed,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              )
+                            : items.isEmpty
+                            ? Center(
+                                child: Text(
+                                  'no_attendance_records'.tr(),
+                                  style: AppTextStyles.font14Regular.copyWith(
+                                    color: AppColors.contractorGreyText,
+                                  ),
+                                ),
+                              )
+                            : ListView.separated(
+                                padding: const EdgeInsets.all(AppPadding.p16),
+                                itemCount: items.length,
+                                separatorBuilder: (_, __) =>
+                                    const SizedBox(height: AppSizes.s12),
+                                itemBuilder: (_, i) =>
+                                    AttendanceRecordCardWidget(item: items[i]),
+                              ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

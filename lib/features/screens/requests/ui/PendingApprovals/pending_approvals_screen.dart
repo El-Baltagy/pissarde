@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
@@ -48,10 +49,20 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
         child: Scaffold(
           backgroundColor: AppColors.lightSurface,
           appBar: CustomAppBar(title: 'pending_approvals'.tr()),
-          body: BlocSelector<RequestsCubit, RequestsState, BaseEmit?>(
-            selector: (state) =>
-                state is RequestsLoaded ? state.getPendingApprovalLeavesState : null,
-            builder: (context, emit) => _buildBody(context, emit),
+          body: SafeArea(
+            child: BlocSelector<RequestsCubit, RequestsState, BaseEmit?>(
+              selector: (state) =>
+                  state is RequestsLoaded ? state.getPendingApprovalLeavesState : null,
+              builder: (context, emit) => SmartRefresher(
+                controller: refreshController,
+                onRefresh: () async => await _loadData(Reload()).whenComplete(() {
+                  refreshController.loadComplete();
+                  refreshController.refreshCompleted();
+                }),
+                enablePullUp: false,
+                child: _buildBody(context, emit),
+              ),
+            ),
           ),
         ),
       ),
@@ -60,20 +71,17 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
 
   Widget _buildBody(BuildContext context, BaseEmit? emit) {
     if (emit == null || emit is Loading) {
-      return const Center(child: CircularProgressIndicator());
+      return _scrollableMessage(const CircularProgressIndicator());
     }
     if (emit is ErrorState) {
       final err = emit;
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppPadding.p16),
-          child: Text(
-            err.failure.message,
-            style: AppTextStyles.font14Regular.copyWith(
-              color: AppColors.primaryActionRed,
-            ),
-            textAlign: TextAlign.center,
+      return _scrollableMessage(
+        Text(
+          err.failure.message,
+          style: AppTextStyles.font14Regular.copyWith(
+            color: AppColors.primaryActionRed,
           ),
+          textAlign: TextAlign.center,
         ),
       );
     }
@@ -82,8 +90,8 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
       if (data is GetPendingApprovalLeavesRes) {
         final list = data.data;
         if (list.isEmpty) {
-          return Center(
-            child: Column(
+          return _scrollableMessage(
+            Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(
@@ -114,7 +122,23 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
         );
       }
     }
-    return const SizedBox.shrink();
+    return _scrollableMessage(const SizedBox.shrink());
+  }
+
+  /// Wraps non-list states in a scrollable container so pull-to-refresh stays active.
+  Widget _scrollableMessage(Widget child) {
+    return LayoutBuilder(
+      builder: (_, constraints) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Padding(
+            padding: const EdgeInsets.all(AppPadding.p16),
+            child: Center(child: child),
+          ),
+        ),
+      ),
+    );
   }
 
   void _showReviewDialog(

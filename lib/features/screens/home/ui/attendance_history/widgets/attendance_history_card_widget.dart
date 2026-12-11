@@ -112,42 +112,34 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
               ),
             ],
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                '${item.branch.name} • ${item.shift.name}',
-                style: AppTextStyles.font12Regular.copyWith(
-                  color: AppColors.lightTextSecondary,
-                ),
-              ),
-              Text(
-                '${'worked_time'.tr()}: ${item.worked_time}',
-                style: AppTextStyles.font12SemiBold.copyWith(
-                  color: context.theme.primaryColor,
-                ),
-              ),
-            ],
-          ),
-          if ((item.late_minutes??0) > 0 || (item.early_departure_minutes??0) > 0)
-            Wrap(
-              spacing: AppSizes.s8,
-              runSpacing: AppSizes.s6,
-              children: [
-                if ((item.late_minutes??0 )> 0)
-                  _buildMetricChip(
-                    '${'late'.tr()}: ${item.late_minutes} ${'minutes'.tr()}',
-                    AppColors.statusLateBg,
-                    AppColors.statusLateText,
-                  ),
-                if ((item.early_departure_minutes??0) > 0)
-                  _buildMetricChip(
-                    '${'early_departure'.tr()}: ${item.early_departure_minutes} ${'minutes'.tr()}',
-                    AppColors.tagReviewBg,
-                    AppColors.tagReviewText,
-                  ),
-              ],
+          ...[
+            item.branch.name,
+            item.shift.name,
+          ].map((e) =>Text(
+           e,
+            style: AppTextStyles.font12Regular.copyWith(
+              color: AppColors.lightTextSecondary,
             ),
+          ) )  ,
+          Text(
+            '${'worked_time'.tr()}: ${item.worked_time}',
+            style: AppTextStyles.font12SemiBold.copyWith(
+              color: context.theme.primaryColor,
+            ),
+          ),
+          if ((item.late_minutes??0 )> 0)
+            _buildMetricChip(
+              '${'late'.tr()}: ${item.late_minutes} ${'minutes'.tr()}',
+              AppColors.statusLateBg,
+              AppColors.statusLateText,
+            ),
+
+            if ((item.early_departure_minutes??0) > 0)
+              _buildMetricChip(
+                '${'early_departure'.tr()}: ${item.early_departure_minutes} ${'minutes'.tr()}',
+                AppColors.tagReviewBg,
+                AppColors.tagReviewText,
+              ),
         ],
       ),
     );

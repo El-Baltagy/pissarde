@@ -290,24 +290,28 @@ bool disableSelection=StorageHelper.isSupervisor;
       (
         count: '${summary?.present_on_time ?? 0}',
         labelKey: 'status_present',
+        typeValue: 'present',
         bgColor: AppColors.statusPresentBg,
         textColor: AppColors.statusPresentText,
       ),
       (
         count: '${summary?.late ?? 0}',
         labelKey: 'status_late',
+        typeValue: 'late',
         bgColor: AppColors.statusLateBg,
         textColor: AppColors.statusLateText,
       ),
       (
         count: '${summary?.absent ?? 0}',
         labelKey: 'status_absent',
+        typeValue: 'absent',
         bgColor: AppColors.statusAbsentBg,
         textColor: AppColors.statusAbsentText,
       ),
       (
         count: '${summary?.early_leave ?? 0}',
         labelKey: 'early_leave',
+        typeValue: 'early_leave',
         bgColor: AppColors.statusLeaveBg,
         textColor: AppColors.statusLeaveText,
       ),
@@ -322,6 +326,14 @@ bool disableSelection=StorageHelper.isSupervisor;
               labelKey: m.labelKey,
               bgColor: m.bgColor,
               textColor: m.textColor,
+              onTap: () => context.push(
+                AttendanceRecordsRoute(
+                  args: AttendanceRecordsRouteArgs(
+                    widget.homeCubit,
+                    initialType: m.typeValue,
+                  ),
+                ),
+              ),
             ),
           )
           .toList(),
@@ -333,29 +345,33 @@ bool disableSelection=StorageHelper.isSupervisor;
     required String labelKey,
     required Color bgColor,
     required Color textColor,
+    required VoidCallback onTap,
   }) {
     return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: AppPadding.p12),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(AppSizes.r12),
-        ),
-        child: Column(
-          spacing: AppSizes.s4,
-          children: [
-            Text(
-              count,
-              style: AppTextStyles.font18Bold.copyWith(color: textColor),
-            ),
-            TickerText(
-              child: Text(
-                ' ${labelKey.tr()} ',
-                style: AppTextStyles.font12Medium.copyWith(color: textColor),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppSizes.r12),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: AppPadding.p12),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(AppSizes.r12),
+          ),
+          child: Column(
+            spacing: AppSizes.s4,
+            children: [
+              Text(
+                count,
+                style: AppTextStyles.font18Bold.copyWith(color: textColor),
               ),
-            ),  
-
-          ],
+              TickerText(
+                child: Text(
+                  ' ${labelKey.tr()} ',
+                  style: AppTextStyles.font12Medium.copyWith(color: textColor),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

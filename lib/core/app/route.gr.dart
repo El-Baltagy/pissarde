@@ -875,8 +875,9 @@ class AttendanceRecordsRoute extends PageRouteInfo<AttendanceRecordsRouteArgs> {
 }
 
 class AttendanceRecordsRouteArgs {
-  const AttendanceRecordsRouteArgs(this.homeCubit);
+  const AttendanceRecordsRouteArgs(this.homeCubit, {this.initialType});
   final HomeCubit homeCubit;
+  final String? initialType;
 }
 
 /// generated route for

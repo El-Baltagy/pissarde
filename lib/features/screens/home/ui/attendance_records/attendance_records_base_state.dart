@@ -19,6 +19,7 @@ abstract class AttendanceRecordsPageBaseState
   void initState() {
     super.initState();
     homeCubit = HomeCubit.get(context: context);
+    selectedType = widget.args.initialType;
     context.read<BranchesCubit>().getListBranchesFunc(Init());
     _loadData(Reload());
   }

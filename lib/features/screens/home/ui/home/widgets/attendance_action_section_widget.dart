@@ -412,7 +412,7 @@ class _AttendanceActionSectionWidgetState extends State<AttendanceActionSectionW
             status.shift?.name.isNotEmpty == true &&
             status.branch?.name.isNotEmpty == true)
           Text(
-            '${status.shift!.name} • ${status.branch!.name}',
+            '${status.branch!.name} \n ${status.shift !.name}',
             style: AppTextStyles.font11Regular.copyWith(color: AppColors.contractorGreyText),
             textAlign: TextAlign.center,
           ),

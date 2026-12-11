@@ -87,6 +87,7 @@ class _AttendanceRecordsPageState extends AttendanceRecordsPageBaseState {
 
                       return SmartRefresher(
                         controller: refreshController,
+                        header: const MaterialClassicHeader(),
                         onRefresh: () async =>
                             await _loadData(Reload()).whenComplete(() {
                               refreshController.loadComplete();
@@ -124,28 +125,72 @@ class _AttendanceRecordsPageState extends AttendanceRecordsPageBaseState {
                           },
                         ),
                         child: isInitialLoading
-                            ? const Center(child: CircularProgressIndicator())
-                            : (emit is ErrorState && data == null)
-                            ? Center(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(AppPadding.p16),
-                                  child: Text(
-                                    emit.failure.message,
-                                    style: AppTextStyles.font14Regular.copyWith(
-                                      color: AppColors.primaryActionRed,
+                            ? const CustomScrollView(
+                                slivers: [
+                                  SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: Center(
+                                      child: CircularProgressIndicator(),
                                     ),
-                                    textAlign: TextAlign.center,
                                   ),
-                                ),
+                                ],
+                              )
+                            : (emit is ErrorState && data == null)
+                            ? CustomScrollView(
+                                slivers: [
+                                  SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: Center(
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(
+                                          AppPadding.p16,
+                                        ),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          spacing: AppSizes.s12,
+                                          children: [
+                                            Text(
+                                              emit.failure.message,
+                                              style: AppTextStyles.font14Regular
+                                                  .copyWith(
+                                                color:
+                                                    AppColors.primaryActionRed,
+                                              ),
+                                              textAlign: TextAlign.center,
+                                            ),
+                                            ElevatedButton.icon(
+                                              onPressed: () =>
+                                                  _loadData(Reload()),
+                                              icon: const Icon(
+                                                Icons.refresh_rounded,
+                                                size: AppSizes.s18,
+                                              ),
+                                              label: Text('retry'.tr()),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               )
                             : items.isEmpty
-                            ? Center(
-                                child: Text(
-                                  'no_attendance_records'.tr(),
-                                  style: AppTextStyles.font14Regular.copyWith(
-                                    color: AppColors.contractorGreyText,
+                            ? CustomScrollView(
+                                slivers: [
+                                  SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: Center(
+                                      child: Text(
+                                        'no_attendance_records'.tr(),
+                                        style: AppTextStyles.font14Regular
+                                            .copyWith(
+                                          color: AppColors.contractorGreyText,
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                ],
                               )
                             : ListView.separated(
                                 padding: const EdgeInsets.all(AppPadding.p16),

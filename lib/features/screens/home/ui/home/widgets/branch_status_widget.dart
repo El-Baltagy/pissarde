@@ -217,9 +217,6 @@ bool disableSelection=StorageHelper.isSupervisor;
           valueListenable: notifierId,
           builder: (context, value, child) {
             final selectedLabel =
-            // disableSelection
-            //     ? (StorageHelper.userData?.branch?.name ?? 'all_branches'.tr())
-            //     :
             list
                         .where((e) => e.$1 == value)
                         .map((e) => e.$2)
@@ -309,8 +306,8 @@ bool disableSelection=StorageHelper.isSupervisor;
         textColor: AppColors.statusAbsentText,
       ),
       (
-        count: '${summary?.on_leave ?? 0}',
-        labelKey: 'status_leave',
+        count: '${summary?.early_leave ?? 0}',
+        labelKey: 'early_leave',
         bgColor: AppColors.statusLeaveBg,
         textColor: AppColors.statusLeaveText,
       ),
@@ -353,7 +350,7 @@ bool disableSelection=StorageHelper.isSupervisor;
             ),
             TickerText(
               child: Text(
-                labelKey.tr(),
+                ' ${labelKey.tr()} ',
                 style: AppTextStyles.font12Medium.copyWith(color: textColor),
               ),
             ),  

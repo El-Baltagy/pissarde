@@ -33,6 +33,26 @@ abstract class HomePageBaseState extends State<HomePage> {
 
   }
 
+  /// Reloads home screen data when the user triggers pull-to-refresh.
+  Future<void> onRefresh() async {
+    final futures = <Future<void>>[
+      if (!StorageHelper.isAdmin) homeCubit.attendanceTodayFunc(Reload()),
+      if (StorageHelper.isAdminOrHrOrSupervisor) ...[
+        homeCubit.attendanceSummaryFunc(
+          Reload(),
+          parameter: GetDailySummaryAttendanceParam(
+            branch_id: StorageHelper.isSupervisor
+                ? StorageHelper.userData?.branch?.id.toString()
+                : null,
+          ),
+        ),
+        if (!StorageHelper.isSupervisor && mounted)
+          context.read<BranchesCubit>().getListBranchesFunc(Reload()),
+      ],
+    ];
+    await Future.wait(futures);
+  }
+
   @override
   void dispose() {
     isGridOptionsNotifier.dispose();

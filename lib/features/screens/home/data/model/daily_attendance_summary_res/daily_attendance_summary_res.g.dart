@@ -16,7 +16,7 @@ _$DailyAttendanceSummaryResImpl _$$DailyAttendanceSummaryResImplFromJson(
       present_on_time: (json['present_on_time'] as num).toInt(),
       late: (json['late'] as num).toInt(),
       absent: (json['absent'] as num).toInt(),
-      on_leave: (json['on_leave'] as num).toInt(),
+      early_leave: (json['early_leave'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$DailyAttendanceSummaryResImplToJson(
@@ -29,5 +29,5 @@ Map<String, dynamic> _$$DailyAttendanceSummaryResImplToJson(
       'present_on_time': instance.present_on_time,
       'late': instance.late,
       'absent': instance.absent,
-      'on_leave': instance.on_leave,
+      'early_leave': instance.early_leave,
     };

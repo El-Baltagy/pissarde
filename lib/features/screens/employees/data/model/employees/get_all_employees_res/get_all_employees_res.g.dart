@@ -127,7 +127,7 @@ _$SupervisorImpl _$$SupervisorImplFromJson(Map<String, dynamic> json) =>
     _$SupervisorImpl(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
-      email: json['email'] as String,
+      email: json['email'] as String?,
     );
 
 Map<String, dynamic> _$$SupervisorImplToJson(_$SupervisorImpl instance) =>

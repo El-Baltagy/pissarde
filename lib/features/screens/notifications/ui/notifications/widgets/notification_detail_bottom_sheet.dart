@@ -143,7 +143,7 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                 Expanded(
                   child: buildClosedButton(() => Navigator.of(context).pop(),'close'.tr()),
                 ),
-                if(StorageHelper.isAdminOrHr)
+                if(StorageHelper.isAdminOrHrOrSupervisor)
                 Expanded(
                   child: buildClosedButton((){
                     Navigator.of(context).pop();

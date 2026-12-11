@@ -28,7 +28,7 @@ mixin _$DailyAttendanceSummaryRes {
   int get present_on_time => throw _privateConstructorUsedError;
   int get late => throw _privateConstructorUsedError;
   int get absent => throw _privateConstructorUsedError;
-  int get on_leave => throw _privateConstructorUsedError;
+  int? get early_leave => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -50,7 +50,7 @@ abstract class $DailyAttendanceSummaryResCopyWith<$Res> {
       int present_on_time,
       int late,
       int absent,
-      int on_leave});
+      int? early_leave});
 }
 
 /// @nodoc
@@ -74,7 +74,7 @@ class _$DailyAttendanceSummaryResCopyWithImpl<$Res,
     Object? present_on_time = null,
     Object? late = null,
     Object? absent = null,
-    Object? on_leave = null,
+    Object? early_leave = freezed,
   }) {
     return _then(_value.copyWith(
       date: null == date
@@ -105,10 +105,10 @@ class _$DailyAttendanceSummaryResCopyWithImpl<$Res,
           ? _value.absent
           : absent // ignore: cast_nullable_to_non_nullable
               as int,
-      on_leave: null == on_leave
-          ? _value.on_leave
-          : on_leave // ignore: cast_nullable_to_non_nullable
-              as int,
+      early_leave: freezed == early_leave
+          ? _value.early_leave
+          : early_leave // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 }
@@ -130,7 +130,7 @@ abstract class _$$DailyAttendanceSummaryResImplCopyWith<$Res>
       int present_on_time,
       int late,
       int absent,
-      int on_leave});
+      int? early_leave});
 }
 
 /// @nodoc
@@ -153,7 +153,7 @@ class __$$DailyAttendanceSummaryResImplCopyWithImpl<$Res>
     Object? present_on_time = null,
     Object? late = null,
     Object? absent = null,
-    Object? on_leave = null,
+    Object? early_leave = freezed,
   }) {
     return _then(_$DailyAttendanceSummaryResImpl(
       date: null == date
@@ -184,10 +184,10 @@ class __$$DailyAttendanceSummaryResImplCopyWithImpl<$Res>
           ? _value.absent
           : absent // ignore: cast_nullable_to_non_nullable
               as int,
-      on_leave: null == on_leave
-          ? _value.on_leave
-          : on_leave // ignore: cast_nullable_to_non_nullable
-              as int,
+      early_leave: freezed == early_leave
+          ? _value.early_leave
+          : early_leave // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -204,7 +204,7 @@ class _$DailyAttendanceSummaryResImpl extends _DailyAttendanceSummaryRes {
       required this.present_on_time,
       required this.late,
       required this.absent,
-      required this.on_leave})
+      required this.early_leave})
       : super._();
 
   factory _$DailyAttendanceSummaryResImpl.fromJson(Map<String, dynamic> json) =>
@@ -225,7 +225,7 @@ class _$DailyAttendanceSummaryResImpl extends _DailyAttendanceSummaryRes {
   @override
   final int absent;
   @override
-  final int on_leave;
+  final int? early_leave;
 
   @JsonKey(ignore: true)
   @override
@@ -251,7 +251,7 @@ abstract class _DailyAttendanceSummaryRes extends DailyAttendanceSummaryRes {
       required final int present_on_time,
       required final int late,
       required final int absent,
-      required final int on_leave}) = _$DailyAttendanceSummaryResImpl;
+      required final int? early_leave}) = _$DailyAttendanceSummaryResImpl;
   const _DailyAttendanceSummaryRes._() : super._();
 
   factory _DailyAttendanceSummaryRes.fromJson(Map<String, dynamic> json) =
@@ -272,7 +272,7 @@ abstract class _DailyAttendanceSummaryRes extends DailyAttendanceSummaryRes {
   @override
   int get absent;
   @override
-  int get on_leave;
+  int? get early_leave;
   @override
   @JsonKey(ignore: true)
   _$$DailyAttendanceSummaryResImplCopyWith<_$DailyAttendanceSummaryResImpl>

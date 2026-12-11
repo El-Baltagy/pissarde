@@ -14,10 +14,11 @@ class DailyAttendanceSummaryRes with _$DailyAttendanceSummaryRes, EquatableMixin
     required String? branch_id,
     required String? branch_name,
     required int total_employees,
+
     required int present_on_time,
     required int late,
     required int absent,
-    required int on_leave,
+    required int? early_leave,
   }) = _DailyAttendanceSummaryRes;
 
   factory DailyAttendanceSummaryRes.fromJson(Map<String, dynamic> json) => _$DailyAttendanceSummaryResFromJson(json);
@@ -31,7 +32,7 @@ class DailyAttendanceSummaryRes with _$DailyAttendanceSummaryRes, EquatableMixin
     present_on_time,
     late,
     absent,
-    on_leave,
+    early_leave,
   ];
 
 }

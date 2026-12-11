@@ -67,9 +67,12 @@ class _HomePageState extends HomePageBaseState {
           toolbarHeight: 5,
         ),
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: .only(bottom: 15),
-            child: Column(
+          child: RefreshIndicator(
+            onRefresh: onRefresh,
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: .only(bottom: 15),
+              child: Column(
               spacing:16 ,
               children: [
                 SizedBox.shrink(),
@@ -113,6 +116,7 @@ class _HomePageState extends HomePageBaseState {
                 ),
 
                ],
+              ),
             ),
           ),
         ),

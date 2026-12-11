@@ -1307,7 +1307,7 @@ Supervisor _$SupervisorFromJson(Map<String, dynamic> json) {
 mixin _$Supervisor {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  String get email => throw _privateConstructorUsedError;
+  String? get email => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1321,7 +1321,7 @@ abstract class $SupervisorCopyWith<$Res> {
           Supervisor value, $Res Function(Supervisor) then) =
       _$SupervisorCopyWithImpl<$Res, Supervisor>;
   @useResult
-  $Res call({int id, String name, String email});
+  $Res call({int id, String name, String? email});
 }
 
 /// @nodoc
@@ -1339,7 +1339,7 @@ class _$SupervisorCopyWithImpl<$Res, $Val extends Supervisor>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? email = null,
+    Object? email = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -1350,10 +1350,10 @@ class _$SupervisorCopyWithImpl<$Res, $Val extends Supervisor>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      email: null == email
+      email: freezed == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -1366,7 +1366,7 @@ abstract class _$$SupervisorImplCopyWith<$Res>
       __$$SupervisorImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, String email});
+  $Res call({int id, String name, String? email});
 }
 
 /// @nodoc
@@ -1382,7 +1382,7 @@ class __$$SupervisorImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? email = null,
+    Object? email = freezed,
   }) {
     return _then(_$SupervisorImpl(
       id: null == id
@@ -1393,10 +1393,10 @@ class __$$SupervisorImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      email: null == email
+      email: freezed == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -1417,7 +1417,7 @@ class _$SupervisorImpl extends _Supervisor {
   @override
   final String name;
   @override
-  final String email;
+  final String? email;
 
   @JsonKey(ignore: true)
   @override
@@ -1437,7 +1437,7 @@ abstract class _Supervisor extends Supervisor {
   const factory _Supervisor(
       {required final int id,
       required final String name,
-      required final String email}) = _$SupervisorImpl;
+      required final String? email}) = _$SupervisorImpl;
   const _Supervisor._() : super._();
 
   factory _Supervisor.fromJson(Map<String, dynamic> json) =
@@ -1448,7 +1448,7 @@ abstract class _Supervisor extends Supervisor {
   @override
   String get name;
   @override
-  String get email;
+  String? get email;
   @override
   @JsonKey(ignore: true)
   _$$SupervisorImplCopyWith<_$SupervisorImpl> get copyWith =>

@@ -164,7 +164,7 @@ class Supervisor with _$Supervisor, EquatableMixin {
   const factory Supervisor({
     required int id,
     required String name,
-    required String email,
+    required String? email,
   }) = _Supervisor;
 
   factory Supervisor.fromJson(Map<String, dynamic> json) => _$SupervisorFromJson(json);

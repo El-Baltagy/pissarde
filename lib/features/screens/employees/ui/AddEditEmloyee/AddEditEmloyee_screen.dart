@@ -28,6 +28,8 @@ import 'package:newf/features/screens/shifts/data/model/shifts/get_all_shifts_re
 import 'package:newf/features/screens/employees/ui/AddEditEmloyee/widgets/BottomSheetSelector.dart';
 import 'package:newf/features/screens/shifts/ui/AddEditShift/widgets/title_with_input.dart';
 
+import '../../../../../core/shared/methods/date_helper.dart';
+import '../../../../../core/shared/widgets/text_inputs/dob_text_input_data.dart';
 import '../../../../../core/shared/widgets/text_inputs/email_text_input_data.dart';
 import '../../../../../core/shared/widgets/text_inputs/password_text_input_data.dart';
 import '../../data/model/get_supervisors_list/get_supervisors_list.dart';
@@ -86,11 +88,11 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                 ? 'update_employee'.tr()
                 : 'new_employee'.tr(),
           ),
-          floatingActionButton: FloatingActionButton(onPressed: () {
-
-            print(selectedBranchNotifier.value.toString() );
-            print(selectedSupervisorNotifier.value.toString() );
-          },),
+          // floatingActionButton: FloatingActionButton(onPressed: () {
+          //
+          //   print(selectedBranchNotifier.value.toString() );
+          //   print(selectedSupervisorNotifier.value.toString() );
+          // },),
           body: ValueListenableBuilder<bool>(
             valueListenable: isLoadingNotifier,
             builder: (context, isLoadingData, _) {
@@ -120,7 +122,6 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                           'email'.tr(),
                           EmailInputData(
                             isLabel: false,
-                            // field: listFileds[1],
                             labelText: 'email'.tr(),
                             controller: controllerEmail,
                           ),
@@ -140,6 +141,15 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                             isLabel: false,
                             field: listFileds[2],
                             controller: controllerPhone,
+                          ),
+                        ),
+
+                        TitleWithInputField(
+                          'hiring_date'.tr(),
+                          DOPInputData(
+                            labelText: 'hiring_date'.tr(),
+                            controller: controllerHireDate,
+                            onTap: () => pickHireDate(context),
                           ),
                         ),
 

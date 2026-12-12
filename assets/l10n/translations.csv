@@ -415,7 +415,10 @@ select_date_range,select date range,حدد النطاق الزمني,tarih aral�
 no_attendance_records,no attendance records,لا توجد سجلات للحضور,katılım kaydı yok
 early_leave,Early leave,إنصراف مبكر ,erken izin
 
-overtime,overtime,متأخر , بعد فوات الوقت,mesai
+overtime,overtime ,وقت اضافي,mesai
 attachment,attachment,مرفق,EK
 required,required,مطلوب,gerekli
 pick_file,pick file,اختيار الملف,dosya seç
+
+load_more_data,load more data,تحميل المزيد من البيانات,daha fazla veri yükle
+hiring_date,hiring date,تاريخ التوظيف,işe alım tarihi

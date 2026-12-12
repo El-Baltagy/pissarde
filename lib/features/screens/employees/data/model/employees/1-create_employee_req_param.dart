@@ -10,6 +10,7 @@ class CreateEmployeeReqParam {
   final String branch_id;
   final String shift_id;
   final String is_active;
+  final String? hire_date;
 
   const CreateEmployeeReqParam({
     required this.name,
@@ -24,6 +25,7 @@ class CreateEmployeeReqParam {
     required this.supervisor_id,
     required this.shift_id,
     required this.is_active,
+    required this.hire_date,
   });
 
   Map<String, dynamic> toJson() => {
@@ -39,5 +41,7 @@ class CreateEmployeeReqParam {
         'supervisor_id': supervisor_id,
         'shift_id': shift_id,
         'is_active': is_active,
+        if (hire_date != null && hire_date!.isNotEmpty)
+          'hire_date': hire_date,
       };
 }

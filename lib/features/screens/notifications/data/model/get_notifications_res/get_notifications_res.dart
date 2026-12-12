@@ -102,6 +102,7 @@ class DataNotification with _$DataNotification, EquatableMixin {
     required int? shift_id,
     required String? shift_name,
     required String? date,
+    required String? status,
   }) = _DataNotification;
 
   factory DataNotification.fromJson(Map<String, dynamic> json) => _$DataNotificationFromJson(json);
@@ -114,6 +115,7 @@ class DataNotification with _$DataNotification, EquatableMixin {
     shift_id,
     shift_name,
     date,
+    status,
   ];
 
 }

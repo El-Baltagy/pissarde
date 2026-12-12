@@ -30,8 +30,7 @@ class NotificationDetailBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final meta = item.data.data is Map ? item.data.data as Map : null;
-    final String? status = meta?['status']?.toString();
+     final String? status =item.data.data.type ;
 
     return Container(
       decoration: const BoxDecoration(
@@ -128,6 +127,7 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                   //   ),
                   _buildInfoRow(
                     context,
+                    // label: status.toString() ,
                     label: 'notification_id'.tr(),
                     value: item.id,
                     icon: Icons.tag_rounded,
@@ -145,7 +145,7 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                 if(StorageHelper.isAdminOrHrOrSupervisor&&[
                   'leave_request',
                   'attendance_correction',
-                ].contains(item.data.data.type))
+                ].contains(item.data.data.type)&& status=='pending')
                 Expanded(
                   child: buildClosedButton((){
                     Navigator.of(context).pop();

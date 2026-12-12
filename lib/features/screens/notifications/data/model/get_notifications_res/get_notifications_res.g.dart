@@ -79,6 +79,7 @@ _$DataNotificationImpl _$$DataNotificationImplFromJson(
       shift_id: (json['shift_id'] as num?)?.toInt(),
       shift_name: json['shift_name'] as String?,
       date: json['date'] as String?,
+      status: json['status'] as String?,
     );
 
 Map<String, dynamic> _$$DataNotificationImplToJson(
@@ -90,4 +91,5 @@ Map<String, dynamic> _$$DataNotificationImplToJson(
       'shift_id': instance.shift_id,
       'shift_name': instance.shift_name,
       'date': instance.date,
+      'status': instance.status,
     };

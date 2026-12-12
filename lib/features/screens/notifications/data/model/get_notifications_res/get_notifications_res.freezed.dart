@@ -732,6 +732,7 @@ mixin _$DataNotification {
   int? get shift_id => throw _privateConstructorUsedError;
   String? get shift_name => throw _privateConstructorUsedError;
   String? get date => throw _privateConstructorUsedError;
+  String? get status => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -751,7 +752,8 @@ abstract class $DataNotificationCopyWith<$Res> {
       String? branch_name,
       int? shift_id,
       String? shift_name,
-      String? date});
+      String? date,
+      String? status});
 }
 
 /// @nodoc
@@ -773,6 +775,7 @@ class _$DataNotificationCopyWithImpl<$Res, $Val extends DataNotification>
     Object? shift_id = freezed,
     Object? shift_name = freezed,
     Object? date = freezed,
+    Object? status = freezed,
   }) {
     return _then(_value.copyWith(
       type: null == type
@@ -799,6 +802,10 @@ class _$DataNotificationCopyWithImpl<$Res, $Val extends DataNotification>
           ? _value.date
           : date // ignore: cast_nullable_to_non_nullable
               as String?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -817,7 +824,8 @@ abstract class _$$DataNotificationImplCopyWith<$Res>
       String? branch_name,
       int? shift_id,
       String? shift_name,
-      String? date});
+      String? date,
+      String? status});
 }
 
 /// @nodoc
@@ -837,6 +845,7 @@ class __$$DataNotificationImplCopyWithImpl<$Res>
     Object? shift_id = freezed,
     Object? shift_name = freezed,
     Object? date = freezed,
+    Object? status = freezed,
   }) {
     return _then(_$DataNotificationImpl(
       type: null == type
@@ -863,6 +872,10 @@ class __$$DataNotificationImplCopyWithImpl<$Res>
           ? _value.date
           : date // ignore: cast_nullable_to_non_nullable
               as String?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -877,7 +890,8 @@ class _$DataNotificationImpl extends _DataNotification {
       required this.branch_name,
       required this.shift_id,
       required this.shift_name,
-      required this.date})
+      required this.date,
+      required this.status})
       : super._();
 
   factory _$DataNotificationImpl.fromJson(Map<String, dynamic> json) =>
@@ -895,6 +909,8 @@ class _$DataNotificationImpl extends _DataNotification {
   final String? shift_name;
   @override
   final String? date;
+  @override
+  final String? status;
 
   @JsonKey(ignore: true)
   @override
@@ -918,7 +934,8 @@ abstract class _DataNotification extends DataNotification {
       required final String? branch_name,
       required final int? shift_id,
       required final String? shift_name,
-      required final String? date}) = _$DataNotificationImpl;
+      required final String? date,
+      required final String? status}) = _$DataNotificationImpl;
   const _DataNotification._() : super._();
 
   factory _DataNotification.fromJson(Map<String, dynamic> json) =
@@ -936,6 +953,8 @@ abstract class _DataNotification extends DataNotification {
   String? get shift_name;
   @override
   String? get date;
+  @override
+  String? get status;
   @override
   @JsonKey(ignore: true)
   _$$DataNotificationImplCopyWith<_$DataNotificationImpl> get copyWith =>

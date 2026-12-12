@@ -20,6 +20,7 @@ abstract class AddEditEmloyeePageBaseState extends State<AddEditEmloyeePage> {
   final TextEditingController controllerPassword = .new();
   final TextEditingController controllerCode = .new();
   final TextEditingController controllerPhone = .new();
+  final TextEditingController controllerHireDate = .new();
 
   final ValueNotifier<bool> isActiveNotifier = .new(true);
   late final ValueNotifier<bool> isLoadingNotifier;
@@ -54,6 +55,12 @@ abstract class AddEditEmloyeePageBaseState extends State<AddEditEmloyeePage> {
       controllerEmail.text = employee.email??'';
       controllerCode.text = employee.employee_code;
       controllerPhone.text = employee.phone??'';
+      if (employee.hire_date?.isNotEmpty == true) {
+        final parsed = DateTime.tryParse(employee.hire_date!);
+        controllerHireDate.text = parsed != null
+            ? DateTimeHelper.convertDateIntoCustomString(parsed) ?? ''
+            : employee.hire_date!;
+      }
       isActiveNotifier.value = employee.is_active;
     }
     Future.wait([
@@ -77,6 +84,7 @@ _listenerBranchChanged(){
     controllerPassword.dispose();
     controllerCode.dispose();
     controllerPhone.dispose();
+    controllerHireDate.dispose();
      isActiveNotifier.dispose();
     isLoadingNotifier.dispose();
      selectedBranchNotifier.dispose();
@@ -133,6 +141,21 @@ _listenerBranchChanged(){
   }
 
 
+  Future<void> pickHireDate(BuildContext context) async {
+    final initialDate =
+        DateTime.tryParse(controllerHireDate.text) ?? DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      firstDate: DateTime(1950),
+      lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+    );
+    if (picked != null) {
+      controllerHireDate.text =
+          DateTimeHelper.convertDateIntoCustomString(picked) ?? '';
+    }
+  }
+
   Future<void> createOrUpdateEmployee(bool isLoading) async {
     if (await formKey.validateAndScroll(context, listRecorder: listFileds)) {
       final param = CreateEmployeeReqParam(
@@ -150,6 +173,7 @@ _listenerBranchChanged(){
         supervisor_id: _selectedSupervisorId(),
         shift_id: _selectedShiftId(),
         is_active: isActiveNotifier.value ? '1' : '0',
+        hire_date: controllerHireDate.text.trim(),
       );
       await employeesCubit.addEditEmployeeFunc(parameter: param);
     }

@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
@@ -219,7 +220,39 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
     );
   }
 
+  static const _imageExtensions = [
+    '.png',
+    '.jpg',
+    '.jpeg',
+    '.gif',
+    '.webp',
+    '.bmp',
+  ];
+
+  bool _isImageUrl(String url) {
+    final path = (Uri.tryParse(url)?.path ?? url).toLowerCase();
+    return _imageExtensions.any(path.endsWith);
+  }
+
+  Future<void> _openAttachmentExternally(
+    BuildContext context,
+    String url,
+  ) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null ||
+        !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      if (context.mounted) {
+        context.showToast('unable_to_preview_file'.tr(), isSuccess: false);
+      }
+    }
+  }
+
   void _showAttachmentPreviewDialog(BuildContext context, String url) {
+    if (!_isImageUrl(url)) {
+      _openAttachmentExternally(context, url);
+      return;
+    }
+
     showDialog<void>(
       context: context,
       builder: (dialogContext) => Dialog(
@@ -244,6 +277,13 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
                     ),
                   ),
                   IconButton(
+                    onPressed: () {
+                      Navigator.of(dialogContext).pop();
+                      _openAttachmentExternally(context, url);
+                    },
+                    icon: const Icon(Icons.open_in_new),
+                  ),
+                  IconButton(
                     onPressed: () => Navigator.of(dialogContext).pop(),
                     icon: const Icon(Icons.close),
                   ),
@@ -266,7 +306,7 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
                       child: Center(child: CircularProgressIndicator()),
                     );
                   },
-                  errorBuilder: (context, error, stackTrace) {
+                  errorBuilder: (errorContext, error, stackTrace) {
                     return Padding(
                       padding: const EdgeInsets.all(AppPadding.p24),
                       child: Column(
@@ -282,6 +322,15 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
                             'unable_to_preview_file'.tr(),
                             style: AppTextStyles.font14Regular,
                             textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: AppSizes.s12),
+                          OutlinedButton.icon(
+                            onPressed: () {
+                              Navigator.of(dialogContext).pop();
+                              _openAttachmentExternally(context, url);
+                            },
+                            icon: const Icon(Icons.open_in_new, size: AppSizes.s16),
+                            label: Text('open_in_browser'.tr()),
                           ),
                         ],
                       ),

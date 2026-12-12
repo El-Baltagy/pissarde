@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/extension/context.dart';
+import 'package:newf/core/shared/methods/date_helper.dart';
 import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
@@ -142,6 +143,25 @@ class EmployeeCardWidget extends StatelessWidget {
                   ),
               ],
             ),
+            if (employee.hire_date?.isNotEmpty == true)
+              Row(
+                spacing: AppSizes.s4,
+                children: [
+                  const Icon(
+                    Icons.calendar_today_outlined,
+                    size: AppSizes.s14,
+                    color: AppColors.contractorGreyText,
+                  ),
+                  Expanded(
+                    child: TickerText(
+                      child: Text(
+                        '${'hiring_date'.tr()}: ${_formatHireDate(employee.hire_date!)}',
+                        style: AppTextStyles.font12Regular,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             // ── Action buttons ───────────────────────────────────────────
             if(employee.role.value!='admin')
             Row(
@@ -255,5 +275,11 @@ class EmployeeCardWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _formatHireDate(String rawDate) {
+    final parsed = DateTime.tryParse(rawDate);
+    if (parsed == null) return rawDate;
+    return DateFormat(DateTimeHelper.formatDateOnly).format(parsed);
   }
 }

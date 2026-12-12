@@ -30,7 +30,7 @@ class NotificationDetailBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     final String? status =item.data.data.type ;
+     final String? status =item.data.data.status ;
 
     return Container(
       decoration: const BoxDecoration(

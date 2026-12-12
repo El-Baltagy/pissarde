@@ -196,6 +196,7 @@
   "leave_type": "İzin türü",
   "leave_type_required": "İzin türü zorunludur.",
   "list_attendance_corrections": "Mesai kaydı düzeltme talepleri",
+  "load_more_data": "Daha fazla veri yükle",
   "location_permission_denied_please_grant_location_access_from_app_settings": "Konum erişimi reddedildi. Lütfen uygulama ayarlarından konum erişimine izin verin.",
   "location_permission_required": "Konum erişim izni gereklidir.",
   "location_picked_successfully": "Konum başarıyla seçildi.",

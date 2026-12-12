@@ -90,7 +90,7 @@ class HolidayCardWidget extends StatelessWidget {
               spacing: AppSizes.s8,
               runSpacing: AppSizes.s6,
               children: [
-                _tagChip(  context,holiday.type),
+                // _tagChip(  context,holiday.type),
                 if (holiday.is_company_wide==true)
                   _tagChip(  context,'company_wide'.tr()),
                 if ( holiday.is_company_wide==false && holiday.branch_name.isNotEmpty)

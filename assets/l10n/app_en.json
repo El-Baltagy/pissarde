@@ -196,6 +196,7 @@
   "leave_type": "Leave type",
   "leave_type_required": "Leave type is required.",
   "list_attendance_corrections": "Attendance correction requests",
+  "load_more_data": "Load more data",
   "location_permission_denied_please_grant_location_access_from_app_settings": "Location access denied. Please allow location access in the app settings.",
   "location_permission_required": "Location permission is required.",
   "location_picked_successfully": "Location selected successfully.",

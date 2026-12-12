@@ -196,6 +196,7 @@
   "leave_type": "نوع الإجازة",
   "leave_type_required": "نوع الإجازة مطلوب",
   "list_attendance_corrections": "طلبات تصحيح الحضور والانصراف",
+  "load_more_data": "تحميل المزيد من البيانات",
   "location_permission_denied_please_grant_location_access_from_app_settings": "تم رفض إذن الوصول إلى الموقع. يرجى السماح بالوصول من إعدادات التطبيق",
   "location_permission_required": "إذن الوصول إلى الموقع مطلوب",
   "location_picked_successfully": "تم اختيار الموقع بنجاح",

@@ -18,6 +18,8 @@ import 'package:newf/features/screens/branches/data/model/branches/get_branches_
 import 'package:newf/features/screens/employees/controller/employees_cubit.dart';
 import 'package:newf/features/screens/employees/data/model/employees/get_all_employees_res/get_all_employees_res.dart'
     as employees_model;
+import 'package:newf/features/screens/employees/data/model/list_employees_param.dart';
+import 'package:newf/features/screens/employees/data/model/pagination.dart';
 import 'package:newf/features/screens/employees/ui/AddEditEmloyee/widgets/BottomSheetSelector.dart';
 import 'package:newf/features/screens/notifications/controller/notifications_cubit.dart';
 import 'package:newf/features/screens/notifications/data/model/send_notification_req_param.dart';

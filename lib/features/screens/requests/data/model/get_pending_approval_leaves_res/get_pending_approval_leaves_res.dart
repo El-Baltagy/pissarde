@@ -43,6 +43,7 @@ class PendingApprovalLeavesItem with _$PendingApprovalLeavesItem, EquatableMixin
      required int total_days,
     required String reason,
     required String status,
+    String? attachment_url,
     required User user,
     required LeaveTypeItem leave_type,
   }) = _PendingApprovalLeavesItem;
@@ -60,6 +61,7 @@ class PendingApprovalLeavesItem with _$PendingApprovalLeavesItem, EquatableMixin
     total_days,
     reason,
     status,
+    attachment_url,
     user,
     leave_type,
   ];

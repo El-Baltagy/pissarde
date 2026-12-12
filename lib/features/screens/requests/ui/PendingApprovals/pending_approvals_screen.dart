@@ -118,6 +118,13 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
             item: list[i],
             onApprove: () => _showReviewDialog(context, list[i], 'approved'),
             onReject: () => _showReviewDialog(context, list[i], 'rejected'),
+            onPreviewAttachment: list[i].attachment_url != null &&
+                    list[i].attachment_url!.isNotEmpty
+                ? () => _showAttachmentPreviewDialog(
+                      context,
+                      list[i].attachment_url!,
+                    )
+                : null,
           ),
         );
       }
@@ -209,6 +216,83 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
       ),
     );
   }
+
+  void _showAttachmentPreviewDialog(BuildContext context, String url) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        insetPadding: const EdgeInsets.all(AppPadding.p16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSizes.r14),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppPadding.p16,
+                vertical: AppPadding.p8,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'preview_attachment'.tr(),
+                      style: AppTextStyles.font14Bold,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(),
+                    icon: const Icon(Icons.close),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.of(dialogContext).size.height * 0.65,
+              ),
+              child: InteractiveViewer(
+                child: Image.network(
+                  url,
+                  fit: BoxFit.contain,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return const Padding(
+                      padding: EdgeInsets.all(AppPadding.p24),
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    return Padding(
+                      padding: const EdgeInsets.all(AppPadding.p24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.insert_drive_file_outlined,
+                            size: 48,
+                            color: AppColors.contractorGreyText,
+                          ),
+                          const SizedBox(height: AppSizes.s12),
+                          Text(
+                            'unable_to_preview_file'.tr(),
+                            style: AppTextStyles.font14Regular,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _PendingApprovalCard extends StatelessWidget {
@@ -216,11 +300,13 @@ class _PendingApprovalCard extends StatelessWidget {
     required this.item,
     required this.onApprove,
     required this.onReject,
+    this.onPreviewAttachment,
   });
 
   final PendingApprovalLeavesItem item;
   final VoidCallback onApprove;
   final VoidCallback onReject;
+  final VoidCallback? onPreviewAttachment;
 
   @override
   Widget build(BuildContext context) {
@@ -324,6 +410,36 @@ class _PendingApprovalCard extends StatelessWidget {
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
+              ),
+            ],
+            if (onPreviewAttachment != null) ...[
+              const SizedBox(height: AppSizes.s8),
+              OutlinedButton.icon(
+                onPressed: onPreviewAttachment,
+                icon: Icon(
+                  Icons.visibility_outlined,
+                  size: AppSizes.s16,
+                  color: context.theme.primaryColor,
+                ),
+                label: Text(
+                  'preview_attachment'.tr(),
+                  style: AppTextStyles.font12Regular.copyWith(
+                    color: context.theme.primaryColor,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppPadding.p12,
+                    vertical: AppPadding.p6,
+                  ),
+                  side: BorderSide(
+                    color: context.theme.primaryColor,
+                    width: AppSizes.s1,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSizes.r8),
+                  ),
+                ),
               ),
             ],
             const SizedBox(height: AppSizes.s12),

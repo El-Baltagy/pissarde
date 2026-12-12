@@ -70,7 +70,7 @@ class LeavesRequest with _$LeavesRequest, EquatableMixin {
     status,
     reviewed_at,
     review_notes,
-    created_at,
+    leave_type,
     attachment_url,
   ];
 

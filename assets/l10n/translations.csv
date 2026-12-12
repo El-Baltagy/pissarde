@@ -40,7 +40,6 @@ days_absent,Days absent,أيام الغياب,Devamsızlık günleri
 total_critical_month_delay,Total critical lateness this month:,إجمالي التأخير الحرج خلال الشهر:,Bu ayki toplam kritik geç kalma süresi:
 delay_minutes_val,28 minutes,28 دقيقة,28 dakika
 overtime_hours_label,Overtime hours:,ساعات العمل الإضافي:,Fazla mesai süresi:
-overtime_hours_val,3.5 hours,3.5 ساعة,"3
 recent_requests_title,Recent requests and alerts,الطلبات الأخيرة والتنبيهات,Son talepler ve uyarılar
 view_all,View all,عرض الكل,Tümünü görüntüle
 req_departure_edit,Check-out time correction request,طلب تعديل وقت الانصراف,Mesai çıkış saati düzeltme talebi
@@ -415,3 +414,8 @@ you_r_status_is_not_checked_in, Not checked in,  لم يتم تسجيل الحض
 select_date_range,select date range,حدد النطاق الزمني,tarih aralığını seç
 no_attendance_records,no attendance records,لا توجد سجلات للحضور,katılım kaydı yok
 early_leave,Early leave,إنصراف مبكر ,erken izin
+
+overtime,overtime,متأخر , بعد فوات الوقت,mesai
+attachment,attachment,مرفق,EK
+required,required,مطلوب,gerekli
+pick_file,pick file,اختيار الملف,dosya seç

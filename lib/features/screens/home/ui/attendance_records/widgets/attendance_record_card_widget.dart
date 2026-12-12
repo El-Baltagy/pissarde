@@ -166,7 +166,8 @@ class AttendanceRecordCardWidget extends StatelessWidget {
                 _TimeColumn(
                   icon: Icons.login_rounded,
                   label: 'check_in_date'.tr(),
-                  time: _formatTime(item.check_in_at),
+                  time: item.check_in_at.toString(),
+                  // time: _formatTime("2026-12-12T02:15:00+00:00"),
                   method: item.check_in_method?.label,
                 ),
                 _TimeColumn(

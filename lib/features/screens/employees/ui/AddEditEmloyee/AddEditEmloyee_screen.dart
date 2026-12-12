@@ -86,6 +86,11 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                 ? 'update_employee'.tr()
                 : 'new_employee'.tr(),
           ),
+          floatingActionButton: FloatingActionButton(onPressed: () {
+
+            print(selectedBranchNotifier.value.toString() );
+            print(selectedSupervisorNotifier.value.toString() );
+          },),
           body: ValueListenableBuilder<bool>(
             valueListenable: isLoadingNotifier,
             builder: (context, isLoadingData, _) {

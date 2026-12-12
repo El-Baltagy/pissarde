@@ -1,6 +1,9 @@
 PODS:
   - device_unique_id (0.0.1):
     - Flutter
+  - file_picker_darwin (1.0.0):
+    - Flutter
+    - FlutterMacOS
   - Firebase/CoreOnly (12.19.0):
     - FirebaseCore (~> 12.19.0)
   - Firebase/Messaging (12.19.0):
@@ -109,6 +112,7 @@ PODS:
 
 DEPENDENCIES:
   - device_unique_id (from `.symlinks/plugins/device_unique_id/ios`)
+  - file_picker_darwin (from `.symlinks/plugins/file_picker_darwin/darwin`)
   - firebase_core (from `.symlinks/plugins/firebase_core/ios`)
   - firebase_messaging (from `.symlinks/plugins/firebase_messaging/ios`)
   - firebase_storage (from `.symlinks/plugins/firebase_storage/ios`)
@@ -142,6 +146,8 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   device_unique_id:
     :path: ".symlinks/plugins/device_unique_id/ios"
+  file_picker_darwin:
+    :path: ".symlinks/plugins/file_picker_darwin/darwin"
   firebase_core:
     :path: ".symlinks/plugins/firebase_core/ios"
   firebase_messaging:
@@ -169,6 +175,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   device_unique_id: ef8a309b3fb670070104da9426f1c5596453cdd8
+  file_picker_darwin: 4c2b9a50ea44cb3b071381ea0cf48591bdd80251
   Firebase: 7ca191e43724142f79fae653547b3382c45413cc
   firebase_core: 55de508663ceda7d1dc369a32b327a5655019ae2
   firebase_messaging: df68cb5feefa02766144a50fa5348362a0127008

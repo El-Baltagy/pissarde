@@ -118,9 +118,11 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
             item: list[i],
             onApprove: () => _showReviewDialog(context, list[i], 'approved'),
             onReject: () => _showReviewDialog(context, list[i], 'rejected'),
-            onPreviewAttachment: list[i].attachment_url != null &&
+            onPreviewAttachment:
+            list[i].attachment_url != null &&
                     list[i].attachment_url!.isNotEmpty
-                ? () => _showAttachmentPreviewDialog(
+                ?
+                () => _showAttachmentPreviewDialog(
                       context,
                       list[i].attachment_url!,
                     )

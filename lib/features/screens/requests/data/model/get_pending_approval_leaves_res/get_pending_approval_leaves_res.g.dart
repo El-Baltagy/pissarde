@@ -37,6 +37,7 @@ _$PendingApprovalLeavesItemImpl _$$PendingApprovalLeavesItemImplFromJson(
       total_days: (json['total_days'] as num).toInt(),
       reason: json['reason'] as String,
       status: json['status'] as String,
+      attachment_url: json['attachment_url'] as String?,
       user: User.fromJson(json['user'] as Map<String, dynamic>),
       leave_type:
           LeaveTypeItem.fromJson(json['leave_type'] as Map<String, dynamic>),
@@ -54,6 +55,7 @@ Map<String, dynamic> _$$PendingApprovalLeavesItemImplToJson(
       'total_days': instance.total_days,
       'reason': instance.reason,
       'status': instance.status,
+      'attachment_url': instance.attachment_url,
       'user': instance.user.toJson(),
       'leave_type': instance.leave_type.toJson(),
     };

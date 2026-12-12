@@ -208,6 +208,7 @@ mixin _$PendingApprovalLeavesItem {
   int get total_days => throw _privateConstructorUsedError;
   String get reason => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
+  String? get attachment_url => throw _privateConstructorUsedError;
   User get user => throw _privateConstructorUsedError;
   LeaveTypeItem get leave_type => throw _privateConstructorUsedError;
 
@@ -233,6 +234,7 @@ abstract class $PendingApprovalLeavesItemCopyWith<$Res> {
       int total_days,
       String reason,
       String status,
+      String? attachment_url,
       User user,
       LeaveTypeItem leave_type});
 
@@ -263,6 +265,7 @@ class _$PendingApprovalLeavesItemCopyWithImpl<$Res,
     Object? total_days = null,
     Object? reason = null,
     Object? status = null,
+    Object? attachment_url = freezed,
     Object? user = null,
     Object? leave_type = null,
   }) {
@@ -303,6 +306,10 @@ class _$PendingApprovalLeavesItemCopyWithImpl<$Res,
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
               as String,
+      attachment_url: freezed == attachment_url
+          ? _value.attachment_url
+          : attachment_url // ignore: cast_nullable_to_non_nullable
+              as String?,
       user: null == user
           ? _value.user
           : user // ignore: cast_nullable_to_non_nullable
@@ -350,6 +357,7 @@ abstract class _$$PendingApprovalLeavesItemImplCopyWith<$Res>
       int total_days,
       String reason,
       String status,
+      String? attachment_url,
       User user,
       LeaveTypeItem leave_type});
 
@@ -381,6 +389,7 @@ class __$$PendingApprovalLeavesItemImplCopyWithImpl<$Res>
     Object? total_days = null,
     Object? reason = null,
     Object? status = null,
+    Object? attachment_url = freezed,
     Object? user = null,
     Object? leave_type = null,
   }) {
@@ -421,6 +430,10 @@ class __$$PendingApprovalLeavesItemImplCopyWithImpl<$Res>
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
               as String,
+      attachment_url: freezed == attachment_url
+          ? _value.attachment_url
+          : attachment_url // ignore: cast_nullable_to_non_nullable
+              as String?,
       user: null == user
           ? _value.user
           : user // ignore: cast_nullable_to_non_nullable
@@ -447,6 +460,7 @@ class _$PendingApprovalLeavesItemImpl extends _PendingApprovalLeavesItem {
       required this.total_days,
       required this.reason,
       required this.status,
+      this.attachment_url,
       required this.user,
       required this.leave_type})
       : super._();
@@ -472,6 +486,8 @@ class _$PendingApprovalLeavesItemImpl extends _PendingApprovalLeavesItem {
   final String reason;
   @override
   final String status;
+  @override
+  final String? attachment_url;
   @override
   final User user;
   @override
@@ -503,6 +519,7 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
           required final int total_days,
           required final String reason,
           required final String status,
+          final String? attachment_url,
           required final User user,
           required final LeaveTypeItem leave_type}) =
       _$PendingApprovalLeavesItemImpl;
@@ -529,6 +546,8 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
   String get reason;
   @override
   String get status;
+  @override
+  String? get attachment_url;
   @override
   User get user;
   @override

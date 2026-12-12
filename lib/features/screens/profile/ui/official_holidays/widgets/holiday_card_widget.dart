@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:newf/core/storage/storage_helper.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -86,11 +87,12 @@ class HolidayCardWidget extends StatelessWidget {
               ],
             ),
             // ── Meta chips ────────────────────────────────────────────
+          if(StorageHelper.isAdminOrHr)
             Wrap(
               spacing: AppSizes.s8,
               runSpacing: AppSizes.s6,
               children: [
-                // _tagChip(  context,holiday.type),
+
                 if (holiday.is_company_wide==true)
                   _tagChip(  context,'company_wide'.tr()),
                 if ( holiday.is_company_wide==false && holiday.branch_name.isNotEmpty)

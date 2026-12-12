@@ -49,8 +49,7 @@ class LeavesRequest with _$LeavesRequest, EquatableMixin {
     required String status,
     required String? reviewed_at,
     required String? review_notes,
-    required String created_at,
-    required String updated_at,
+    required String? attachment_url,
     required LeaveTypeItem leave_type,
 
   }) = _LeavesRequest;
@@ -72,8 +71,7 @@ class LeavesRequest with _$LeavesRequest, EquatableMixin {
     reviewed_at,
     review_notes,
     created_at,
-    updated_at,
-    leave_type
+    attachment_url,
   ];
 
 }

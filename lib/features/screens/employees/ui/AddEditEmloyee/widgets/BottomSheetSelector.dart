@@ -16,8 +16,9 @@ class BottomSheetSelector extends StatefulWidget {
     required this.isMultiSelect,
     required this.title,
     this.isRequired = true,
-      this.onTap,
+    this.onTap,
     this.field,
+    this.footerBuilder,
   });
 
   final List<UIApiKeys> listChoices;
@@ -27,6 +28,7 @@ class BottomSheetSelector extends StatefulWidget {
   final bool isRequired;
   final void Function()? onTap;
   final (GlobalKey<FormFieldState<dynamic>>, FocusNode?)? field;
+  final WidgetBuilder? footerBuilder;
 
   @override
   State<BottomSheetSelector> createState() => _BottomSheetSelectorState();
@@ -34,6 +36,7 @@ class BottomSheetSelector extends StatefulWidget {
 
 class _BottomSheetSelectorState extends State<BottomSheetSelector> {
   final TextEditingController _controller = .new();
+  final ValueNotifier<int> _sheetUpdateNotifier = ValueNotifier<int>(0);
 
   void _listener() {
     final validIndexes = widget.selectedNotifier.value
@@ -59,12 +62,18 @@ class _BottomSheetSelectorState extends State<BottomSheetSelector> {
       widget.selectedNotifier.addListener(_listener);
     }
     _listener();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _sheetUpdateNotifier.value++;
+      }
+    });
   }
 
   @override
   void dispose() {
     widget.selectedNotifier.removeListener(_listener);
     _controller.dispose();
+    _sheetUpdateNotifier.dispose();
     super.dispose();
   }
 
@@ -134,47 +143,67 @@ class _BottomSheetSelectorState extends State<BottomSheetSelector> {
                       ),
                     ),
                     20.verticalSpace,
-                    ValueListenableBuilder(
-                      valueListenable: widget.selectedNotifier,
-                      builder: (context, value, child) {
+                    ValueListenableBuilder<int>(
+                      valueListenable: _sheetUpdateNotifier,
+                      builder: (context, _, _) {
                         return Column(
-                          children: List.generate(widget.listChoices.length, (
-                            index,
-                          ) {
-                            bool isSelected = value.contains(index);
-                            return OneItemDropBottomSheetItem(
-                              isRadio: !widget.isMultiSelect,
-
-                              style: .new(
-                                fontSize: 15,
-                                color: isSelected
-                                    ? context.theme.primaryColor
-                                    : context.theme.colorScheme.tertiaryFixed,
-                              ),
-                              onTap: () {
-                                if (widget.isMultiSelect) {
-                                  if (isSelected) {
-                                    widget.selectedNotifier.value = value
-                                        .where((e) => e != index)
-                                        .toList();
-                                  } else {
-                                    widget.selectedNotifier.value = [
-                                      ...value,
-                                      index,
-                                    ];
-                                  }
-                                } else {
-                                  context.pop();
-                                  widget.selectedNotifier.value = [index];
-                                }
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ValueListenableBuilder(
+                              valueListenable: widget.selectedNotifier,
+                              builder: (context, value, child) {
+                                return Column(
+                                  children: List.generate(
+                                    widget.listChoices.length,
+                                    (index) {
+                                      bool isSelected = value.contains(index);
+                                      return OneItemDropBottomSheetItem(
+                                        isRadio: !widget.isMultiSelect,
+                                        style: .new(
+                                          fontSize: 15,
+                                          color: isSelected
+                                              ? context.theme.primaryColor
+                                              : context
+                                                    .theme
+                                                    .colorScheme
+                                                    .tertiaryFixed,
+                                        ),
+                                        onTap: () {
+                                          if (widget.isMultiSelect) {
+                                            if (isSelected) {
+                                              widget.selectedNotifier.value =
+                                                  value
+                                                      .where((e) => e != index)
+                                                      .toList();
+                                            } else {
+                                              widget.selectedNotifier.value = [
+                                                ...value,
+                                                index,
+                                              ];
+                                            }
+                                          } else {
+                                            context.pop();
+                                            widget.selectedNotifier.value = [
+                                              index,
+                                            ];
+                                          }
+                                        },
+                                        title: widget.listChoices[index].uiTxt,
+                                        subtitle:
+                                            widget.listChoices[index].secUiTxt,
+                                        isLastItem:
+                                            index ==
+                                            widget.listChoices.length - 1,
+                                        isSelected: isSelected,
+                                      );
+                                    },
+                                  ),
+                                );
                               },
-                              title: widget.listChoices[index].uiTxt,
-                              subtitle: widget.listChoices[index].secUiTxt,
-                              isLastItem:
-                                  index == widget.listChoices.length - 1,
-                              isSelected: isSelected,
-                            );
-                          }),
+                            ),
+                            if (widget.footerBuilder != null)
+                              widget.footerBuilder!(context),
+                          ],
                         );
                       },
                     ),

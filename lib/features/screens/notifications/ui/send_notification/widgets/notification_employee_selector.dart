@@ -40,64 +40,59 @@ class NotificationEmployeeSelector extends StatelessWidget {
           ),
         );
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Skeletonizer(
-              enabled: isInitialLoading,
-              child: BottomSheetSelector(
-                listChoices: list,
-                selectedNotifier: selectedNotifier,
-                isMultiSelect: false,
-                title: 'employee'.tr(),
-                field: field,
-              ),
-            ),
-            if (hasMore)
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: GestureDetector(
-                  onTap: isLoadingMore
-                      ? null
-                      : () {
-                          context.read<EmployeesCubit>().getListEmployeesFunc(
-                                pagination.toGetPaginationInfo(data),
-                                parameter: EmployeesListParam(
-                                  page: pagination.current_page,
+        final employeesCubit = context.read<EmployeesCubit>();
+
+        return Skeletonizer(
+          enabled: isInitialLoading,
+          child: BottomSheetSelector(
+            listChoices: list,
+            selectedNotifier: selectedNotifier,
+            isMultiSelect: false,
+            title: 'employee'.tr(),
+            field: field,
+            footerBuilder: hasMore
+                ? (sheetContext) => Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: GestureDetector(
+                        onTap: isLoadingMore
+                            ? null
+                            : () {
+                                employeesCubit.getListEmployeesFunc(
+                                  pagination.toGetPaginationInfo(data),
+                                  parameter: EmployeesListParam(
+                                    page: pagination.current_page,
+                                  ),
+                                );
+                              },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+
+                          children: [
+                            if (isLoadingMore) ...[
+                              SizedBox(
+                                width: 12,
+                                height: 12,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: sheetContext.theme.primaryColor,
                                 ),
-                              );
-                        },
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (isLoadingMore) ...[
-                          SizedBox(
-                            width: 12,
-                            height: 12,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: context.theme.primaryColor,
+                              ),
+                              const SizedBox(width: 6),
+                            ],
+                            Text(
+                              'load_more_data'.tr(),
+                              style: AppTextStyles.font12Medium.copyWith(
+                                color: sheetContext.theme.primaryColor,
+                                decoration: TextDecoration.underline,
+                                decorationColor: sheetContext.theme.primaryColor,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 6),
-                        ],
-                        Text(
-                          'load_more_data'.tr(),
-                          style: AppTextStyles.font12Medium.copyWith(
-                            color: context.theme.primaryColor,
-                            decoration: TextDecoration.underline,
-                            decorationColor: context.theme.primaryColor,
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-          ],
+                      ),
+                    )
+                : null,
+          ),
         );
       },
     );

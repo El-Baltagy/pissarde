@@ -61,8 +61,11 @@ abstract class AddEditEmloyeePageBaseState extends State<AddEditEmloyeePage> {
       shiftsCubit.getListShiftsFunc(Init()),
       employeesCubit.getSupervisorsFunc(Reload()),
     ]);
+    selectedBranchNotifier.addListener(_listenerBranchChanged);
   }
-
+_listenerBranchChanged(){
+    selectedSupervisorNotifier.value=[];
+}
   @override
   void dispose() {
     for (int i = 0; i < listFileds.length; i++) {
@@ -82,19 +85,20 @@ abstract class AddEditEmloyeePageBaseState extends State<AddEditEmloyeePage> {
     selectedRoleNotifier.dispose();
     selectedEmployeeTypeNotifier.dispose();
     selectedWorkTypeNotifier.dispose();
-
+    selectedBranchNotifier.removeListener(_listenerBranchChanged);
     super.dispose();
   }
 
   /// Returns the selected branch's id from [getListBranchesState], or empty string.
-  String _selectedBranchId() {
-    if (selectedBranchNotifier.value.isEmpty) return '';
+  String _selectedBranchId([List<int>? selectedBranchIndex]) {
+    final selectedIndex = selectedBranchIndex ?? selectedBranchNotifier.value;
+    if (selectedIndex.isEmpty) return '';
     final state = branchesCubit.state;
     if (state is! BranchesLoaded) return '';
     if (state.getListBranchesState is! Success<BranchesList>) return '';
     final branches =
         (state.getListBranchesState as Success<BranchesList>).data?.data ?? [];
-    final idx = selectedBranchNotifier.value.first;
+    final idx = selectedIndex.first;
     if (idx < 0 || idx >= branches.length) return '';
     return branches[idx].id.toString();
   }

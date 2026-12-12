@@ -7,6 +7,7 @@ class SupervisorSelectorWidget extends StatelessWidget {
     required this.selectedNotifier,
     this.field,
     required this.selectedBranchNotifier,
+    required this.selectedBranchId,
     this.preselectId,
   });
 
@@ -14,9 +15,11 @@ class SupervisorSelectorWidget extends StatelessWidget {
   final (GlobalKey<FormFieldState<dynamic>>, FocusNode?)? field;
   final ValueNotifier<List<int>> selectedBranchNotifier;
   final String? preselectId;
+  final String Function([List<int>?]) selectedBranchId;
 
   @override
   Widget build(BuildContext context) {
+
     return ValueListenableBuilder(
       valueListenable: selectedBranchNotifier,
       builder: (context, value, child) {
@@ -29,7 +32,7 @@ class SupervisorSelectorWidget extends StatelessWidget {
                 (state is Success<GetSupervisorsList>
                         ? state.data!.data
                         : <Supervisortem>[])
-                    .where((element) => element.branch?.id == value.firstOrNull)
+                    .where((element) => element.branch?.id.toString() == selectedBranchId(value))
                     .toList();
             List<UIApiKeys<String>> list = .generate(
               supervisors.length,

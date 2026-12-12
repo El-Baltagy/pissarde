@@ -211,6 +211,7 @@ class _AddEditEmloyeePageState extends AddEditEmloyeePageBaseState {
                   return Padding(
                     padding: const EdgeInsets.only(top: AppSizes.s20),
                     child: SupervisorSelectorWidget(
+                      selectedBranchId: _selectedBranchId,
                       selectedBranchNotifier: selectedBranchNotifier,
                       selectedNotifier: selectedSupervisorNotifier,
                       preselectId: widget.args.employeeItem?.supervisor?.id

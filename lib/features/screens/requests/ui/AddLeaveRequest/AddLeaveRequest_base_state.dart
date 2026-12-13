@@ -54,6 +54,11 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
     TextEditingController controller, {
     bool isEnd = false,
   }) async {
+    if (isEnd && controllerStartDate.text.isEmpty) {
+      context.showToast('select_start_date_first'.tr(), isSuccess: false);
+      return;
+    }
+
     final firstDate = isEnd && controllerStartDate.text.isNotEmpty
         ? DateTime.tryParse(controllerStartDate.text) ?? DateTime.now()
         : DateTime.now();
@@ -69,6 +74,9 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
       final formatted =
           '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
       controller.text = formatted;
+      if (!isEnd) {
+        controllerEndDate.clear();
+      }
       setState(() {});
     }
   }

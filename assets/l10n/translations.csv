@@ -422,3 +422,7 @@ pick_file,pick file,اختيار الملف,dosya seç
 
 load_more_data,load more data,تحميل المزيد من البيانات,daha fazla veri yükle
 hiring_date,hiring date,تاريخ التوظيف,işe alım tarihi
+
+attachment_required,attachment required,المرفق مطلوب,ek gerekli
+
+select_start_date_first,select start date first,حدد تاريخ البدء أولاً,önce başlangıç ​​tarihini seç

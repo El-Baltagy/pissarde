@@ -6,27 +6,31 @@ import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/notifications/data/model/get_notifications_res/get_notifications_res.dart';
+import 'package:newf/main.dart';
 
 import '../../../../../../core/app/route.dart';
 import '../../../../../../core/extension/double.dart';
 import '../../../../../../core/shared/widgets/ticker_text.dart';
-
+import '../../../controller/notifications_cubit.dart';
+extension aasc on NotificationDetailBottomSheet {
+  void     show( ) =>showModalBottomSheet(
+     context: navigatorKey.currentContext!,
+     isScrollControlled: true,
+     backgroundColor: AppColors.transparent,
+     builder: (_) => this,
+   );
+}
 class NotificationDetailBottomSheet extends StatelessWidget {
   const NotificationDetailBottomSheet({
     super.key,
     required this.item,
+    required this.notificationsCubit,
   });
 
   final NotificationItem item;
+  final NotificationsCubit notificationsCubit;
 
-  static Future<void> show(BuildContext context, NotificationItem item) {
-    return showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.transparent,
-      builder: (_) => NotificationDetailBottomSheet(item: item),
-    );
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -118,13 +122,6 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                       value: status,
                       icon: Icons.info_outline_rounded,
                     ),
-                  // if (leaveId != null)
-                  //   _buildInfoRow(
-                  //     context,
-                  //     label: 'رقم الإجازة',
-                  //     value: '#$leaveId',
-                  //     icon: Icons.confirmation_number_outlined,
-                  //   ),
                   _buildInfoRow(
                     context,
                     // label: status.toString() ,
@@ -151,8 +148,8 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                     Navigator.of(context).pop();
                     context.push(
                         item.data.data.type=='leave_request'?
-                        PendingApprovalsRoute(args: .new()):
-                        AttendanceCorrectionsRoute(args: .new( ))
+                        PendingApprovalsRoute(args: .new(  notificationsCubit: notificationsCubit)):
+                        AttendanceCorrectionsRoute(args: .new(  notificationsCubit: notificationsCubit))
                     );
                   },'take_action'.tr(),true),
                 ),

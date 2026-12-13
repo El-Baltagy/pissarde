@@ -23,10 +23,12 @@ class NotificationsListWidget extends StatefulWidget {
     super.key,
     required this.emit,
     required this.onRefresh,
+    required this.notificationsCubit,
   });
 
   final BaseEmit? emit;
   final VoidCallback onRefresh;
+  final NotificationsCubit notificationsCubit;
 
   @override
   State<NotificationsListWidget> createState() => _NotificationsListWidgetState();
@@ -48,7 +50,7 @@ class _NotificationsListWidgetState extends State<NotificationsListWidget> {
   }
 
   Future<void> _onLoading() async {
-    final cubit = NotificationsCubit.get(context: context);
+
     final emit = widget.emit;
     GetNotificationsRes? data;
     if (emit is Success<GetNotificationsRes>) {
@@ -61,7 +63,7 @@ class _NotificationsListWidgetState extends State<NotificationsListWidget> {
       _refreshController.loadComplete();
       return;
     }
-    await cubit.getNotificationFunc(
+    await widget.notificationsCubit.getNotificationFunc(
       pagination.toGetPaginationInfo(data),
       parameter: NotificationsListParam(page: pagination.current_page),
     );
@@ -85,7 +87,7 @@ class _NotificationsListWidgetState extends State<NotificationsListWidget> {
       );
     }
 
-    if (emit is Loading<GetNotificationsRes> && (emit as Loading<GetNotificationsRes>).item == null) {
+    if (emit is Loading<GetNotificationsRes> && (emit).item == null) {
       return SmartRefresher(
         controller: _refreshController,
         onRefresh: _onRefresh,
@@ -138,8 +140,6 @@ class _NotificationsListWidgetState extends State<NotificationsListWidget> {
       }
 
       final filteredItems = _getFilteredItems(allItems);
-      // final counts = _calculateCounts(allItems);
-      // final int totalCount = data?.notifications.total ?? allItems.length;
 
       final pagination = data?.pagination;
       final enablePullUp = pagination != null && pagination.current_page < pagination.last_page;
@@ -216,7 +216,7 @@ class _NotificationsListWidgetState extends State<NotificationsListWidget> {
                     final item = filteredItems[index];
                     return NotificationCardWidget(
                       item: item,
-                      onTap: () => NotificationDetailBottomSheet.show(context, item),
+                      onTap:NotificationDetailBottomSheet(  item: item, notificationsCubit: widget.notificationsCubit).show ,
                     );
                   },
                 ),

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 abstract class DioErrorHandler {
   static Failure handleError(DioException error) {
     Failure? failure;
@@ -82,8 +84,8 @@ abstract class DioErrorHandler {
         message = 'Internal server error.';
         break;
     }
-//+message
-    return Failure(message+('\n$message2'), code);
+
+    return Failure(( kDebugMode ? '$message\n' : '' )+  message2 , code);
   }
 }
 class Failure {

@@ -21,6 +21,8 @@ import 'package:newf/features/screens/home/data/model/attendance_corrections_par
 import 'package:newf/features/screens/home/data/model/review_attendance_correction_req_param.dart';
 import 'package:newf/features/screens/home/data/model/review_attendance_correction_res.dart';
 
+import '../../../notifications/controller/notifications_cubit.dart';
+
 part 'attendance_corrections_base_state.dart';
 
 @RoutePage()
@@ -31,10 +33,11 @@ class AttendanceCorrectionsPage extends StatefulWidget
 
   @override
   Widget wrappedRoute(BuildContext context) {
-    return BlocProvider<HomeCubit>(create: (context ) =>AppLocator()()() ,
-    child: this,
-    );
-
+    return MultiBlocProvider(providers: [
+      BlocProvider<HomeCubit>(create: (context) => AppLocator()()()),
+      if(args.notificationsCubit!=null)
+      BlocProvider<NotificationsCubit>.value(value: args.notificationsCubit!)
+    ], child: this);
   }
 
   @override
@@ -195,7 +198,7 @@ class _AttendanceCorrectionsPageState
             ),
           ),
           TextButton(
-            onPressed: () {
+            onPressed: () async {
               Navigator.of(dialogContext).pop();
               lastReviewedStatus = status;
               homeCubit.reviewAttendanceCorrectionFunc(
@@ -205,6 +208,9 @@ class _AttendanceCorrectionsPageState
                   reviewNotes: notesCtrl.text.trim(),
                 ),
               );
+             if(widget.args.notificationsCubit!=null){
+               await widget.args.notificationsCubit?.getNotificationFunc(Reload());
+             }
             },
             child: Text(
               (isApprove ? 'approve' : 'reject').tr(),
@@ -404,7 +410,7 @@ class _CorrectionCard extends StatelessWidget {
                   label: 'check_in_date'.tr(),
                   value: DateTimeHelper.formatDateTimeFromString(
                     item.requested_check_in_at,
-                    DateFormat(DateTimeHelper.formatTimeOnly),
+                    DateFormat(DateTimeHelper.formatTimeOnly,'en'),
                   ),
                 ),
                 _TimeChip(
@@ -412,7 +418,7 @@ class _CorrectionCard extends StatelessWidget {
                   label: 'check_out_date'.tr(),
                   value: DateTimeHelper.formatDateTimeFromString(
                     item.requested_check_out_at,
-                    DateFormat(DateTimeHelper.formatTimeOnly),
+                    DateFormat(DateTimeHelper.formatTimeOnly,'en'),
                   ),
                 ),
               ],

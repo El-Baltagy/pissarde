@@ -18,6 +18,7 @@ import 'package:newf/features/screens/requests/data/model/get_pending_approval_l
 import 'package:newf/features/screens/requests/data/model/review_leave_request_req_param.dart';
 
 import '../../../../../core/shared/methods/date_helper.dart';
+import '../../../notifications/controller/notifications_cubit.dart';
 import '../requests/widgets/ship_icon.dart';
 
 part 'pending_approvals_base_state.dart';
@@ -29,11 +30,16 @@ class PendingApprovalsPage extends StatefulWidget implements AutoRouteWrapper {
 
   @override
   Widget wrappedRoute(BuildContext context) {
-    if(args.requestsCubit!=null){
-      return BlocProvider.value(value: args.requestsCubit!, child: this);
-    }
-    return BlocProvider<RequestsCubit>(create: (context) => AppLocator()()(),
-    child: this,);
+    return MultiBlocProvider(providers: [
+
+      BlocProvider<RequestsCubit>(create: (context) => AppLocator()()()),
+      if(args.requestsCubit!=null)
+        BlocProvider<RequestsCubit>.value(value: args.requestsCubit!),
+      if(args.notificationsCubit!=null)
+      BlocProvider<NotificationsCubit>.value(value: args.notificationsCubit!, child: this)
+    ], child: this);
+
+
   }
 
   @override
@@ -195,7 +201,7 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
             ),
           ),
           TextButton(
-            onPressed: () {
+            onPressed: () async {
               Navigator.of(dialogContext).pop();
               requestsCubit.reviewLeaveRequestFunc(
                 Init(),
@@ -205,6 +211,9 @@ class _PendingApprovalsPageState extends PendingApprovalsPageBaseState {
                   review_notes: notesCtrl.text.trim(),
                 ),
               );
+              if(widget.args.notificationsCubit!=null){
+                await widget.args.notificationsCubit?.getNotificationFunc(Reload());
+              }
             },
             child: Text(
               (status == 'approved' ? 'approve' : 'reject').tr(),
@@ -412,7 +421,7 @@ class _PendingApprovalCard extends StatelessWidget {
                 InfoShip(Icons.calendar_today_outlined, DateTimeHelper.formatDateTimeFromString(
                   item.start_date,
                   DateFormat(
-                    (DateTimeHelper.formatDateOnly ),
+                    (DateTimeHelper.formatDateOnly ),'en'
                   ),
                 ),),
                 const SizedBox(width: AppSizes.s8),
@@ -425,9 +434,9 @@ class _PendingApprovalCard extends StatelessWidget {
                 InfoShip(
                   Icons.calendar_today_outlined,
                   DateTimeHelper.formatDateTimeFromString(
-                    item.start_date,
+                    item.end_date,
                     DateFormat(
-                      (DateTimeHelper.formatDateOnly ),
+                      (DateTimeHelper.formatDateOnly ), 'en'
                     ),
                   ),
                 ),
@@ -444,7 +453,7 @@ class _PendingApprovalCard extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSizes.s4),
                 Text(
-                  '${item.total_days} ${'total_days'.tr()}',
+                  ' ${'total_days'.tr()} : ${item.total_days}',
                   style: AppTextStyles.font12Regular,
                 ),
               ],

@@ -632,8 +632,9 @@ class PendingApprovalsRoute extends PageRouteInfo<PendingApprovalsRouteArgs> {
   PageInfo<PendingApprovalsRouteArgs>(name);
 }
 class PendingApprovalsRouteArgs {
-  const PendingApprovalsRouteArgs(   {this.requestsCubit} );
+  const PendingApprovalsRouteArgs(   {this.requestsCubit,this.notificationsCubit} );
   final RequestsCubit? requestsCubit;
+  final NotificationsCubit? notificationsCubit;
 }
 
 /// generated route for
@@ -742,7 +743,8 @@ class AttendanceCorrectionsRoute extends PageRouteInfo<AttendanceCorrectionsRout
   PageInfo<AttendanceCorrectionsRouteArgs>(name);
 }
 class AttendanceCorrectionsRouteArgs {
-  const AttendanceCorrectionsRouteArgs(  );
+  const AttendanceCorrectionsRouteArgs({this.notificationsCubit}  );
+  final NotificationsCubit? notificationsCubit;
 }
 
 /// generated route for

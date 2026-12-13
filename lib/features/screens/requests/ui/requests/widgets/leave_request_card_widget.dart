@@ -79,7 +79,7 @@ class LeaveRequestCardWidget extends StatelessWidget {
                 InfoShip (Icons.calendar_today_outlined, DateTimeHelper.formatDateTimeFromString(
                   request.start_date,
                   DateFormat(
-                    (DateTimeHelper.formatDateOnly ),
+                    (DateTimeHelper.formatDateOnly ),'en'
                   ),
                 ),),
                 const SizedBox(width: AppSizes.s8),
@@ -94,7 +94,7 @@ class LeaveRequestCardWidget extends StatelessWidget {
                   DateTimeHelper.formatDateTimeFromString(
                     request.end_date,
                     DateFormat(
-                      (DateTimeHelper.formatDateOnly ),
+                      (DateTimeHelper.formatDateOnly ),'en'
                     ),
                   ),
                 ),

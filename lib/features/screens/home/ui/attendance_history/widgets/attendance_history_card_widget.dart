@@ -95,7 +95,8 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
               Expanded(
                 child: _buildTimeBox(
                   label: 'check_in'.tr(),
-                  value: DateTimeHelper.formatDateTimeFromString(item.check_in_at! ,DateFormat(DateTimeHelper.formatTimeOnly))  ,
+                  value: DateTimeHelper.formatDateTimeFromString(item.check_in_at! ,DateFormat(
+                      DateTimeHelper.formatTimeOnly,'en'))  ,
                   subLabel: item.check_in_method!.label,
                 ),
               ),
@@ -106,7 +107,8 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
               Expanded(
                 child: _buildTimeBox(
                   label: 'check_out'.tr(),
-                  value: DateTimeHelper.formatDateTimeFromString(item.check_out_at! ,DateFormat(DateTimeHelper.formatTimeOnly)),
+                  value: DateTimeHelper.formatDateTimeFromString(item.check_out_at! ,
+                      DateFormat(DateTimeHelper.formatTimeOnly,'en')),
                   subLabel: item.check_out_method!.label,
                 ),
               ),

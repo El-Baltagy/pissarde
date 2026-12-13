@@ -18,7 +18,7 @@ import '../data/model/send_fcm_parameter.dart';
 part 'notifications_state.dart';
 
 class NotificationsCubit extends BaseCubit<NotificationsState> {
-  NotificationsCubit(this._service) : super(NotificationsLoaded()) {  }
+  NotificationsCubit(this._service) : super(NotificationsLoaded());
 
 
   /// Depends on the abstraction [BaseNotificationsService], not on a concrete implementation.

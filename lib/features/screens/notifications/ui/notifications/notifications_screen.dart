@@ -44,14 +44,7 @@ class _NotificationsPageState extends NotificationsPageBaseState {
         appBar: CustomAppBar(
           title: 'notifications_title'.tr(),
           actions: [
-            // IconButton(
-            //   icon: const Icon(
-            //     Icons.refresh_rounded,
-            //     color: AppColors.roleSwitchSelectedBg,
-            //   ),
-            //   tooltip: 'notifications_retry'.tr(),
-            //   onPressed: () => notificationsCubit.getNotificationFunc(Reload()),
-            // ),
+
           ],
         ),
         body: Semantics(
@@ -63,7 +56,8 @@ class _NotificationsPageState extends NotificationsPageBaseState {
               builder: (context, emit) {
                 return NotificationsListWidget(
                   emit: emit,
-                  onRefresh: () => notificationsCubit.getNotificationFunc(Reload()),
+                    notificationsCubit: notificationsCubit ,
+                    onRefresh: () =>  notificationsCubit.getNotificationFunc(Reload()),
                 );
               },
             ),

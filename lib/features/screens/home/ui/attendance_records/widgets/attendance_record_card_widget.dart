@@ -38,7 +38,7 @@ class AttendanceRecordCardWidget extends StatelessWidget {
     if (raw == null || raw.isEmpty) return '--:--';
     return DateTimeHelper.formatDateTimeFromString(
       raw,
-      DateFormat(DateTimeHelper.formatTimeOnly),
+      DateFormat(DateTimeHelper.formatTimeOnly,'en'),
     );
   }
 
@@ -166,8 +166,8 @@ class AttendanceRecordCardWidget extends StatelessWidget {
                 _TimeColumn(
                   icon: Icons.login_rounded,
                   label: 'check_in_date'.tr(),
-                  time: item.check_in_at.toString(),
-                  // time: _formatTime("2026-12-12T02:15:00+00:00"),
+                  // time: item.check_in_at.toString(),
+                  time: _formatTime(item.check_in_at),
                   method: item.check_in_method?.label,
                 ),
                 _TimeColumn(

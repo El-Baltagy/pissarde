@@ -31,8 +31,8 @@ class DataItem with _$DataItem, EquatableMixin {
   const factory DataItem({
     required int id,
     required User user,
-    required Branch branch,
-    required Shift shift,
+    required Branch? branch,
+    required Shift? shift,
     required String date,
     required String? check_in_at,
     required String? check_out_at,

@@ -66,6 +66,7 @@ class _AddLeaveRequestPageState extends AddLeaveRequestPageBaseState {
                   spacing: AppSizes.s16,
                   children: [
                     const AddLeaveHeaderCardWidget(),
+
                     LeaveTypeDropdownWidget(
                       leaveTypes: widget.args.leaveTypes,
                       selectedLeaveTypeId: selectedLeaveTypeId,

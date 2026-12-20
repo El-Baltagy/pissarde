@@ -31,11 +31,7 @@ class RoleSelector extends StatelessWidget {
     )),
     (true,UIApiKeys('duty_employee'.tr(), 'duty_employee',
         // secUiTxt: 'duty_employee_hint'.tr()
-    )),
-
-    (true,UIApiKeys('warehouse'.tr(), 'warehouse' )),
-    (true,UIApiKeys('laboratory'.tr(), 'laboratory' )),
-    (true,UIApiKeys('driver'.tr(), 'driver' )),
+    ))
   ];
   static List<int> selectedIndexes = options
       .asMap()

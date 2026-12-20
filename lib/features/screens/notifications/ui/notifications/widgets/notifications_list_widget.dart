@@ -141,7 +141,7 @@ class _NotificationsListWidgetState extends State<NotificationsListWidget> {
 
       final filteredItems = _getFilteredItems(allItems);
 
-      final pagination = data?.pagination;
+      final pagination = data.pagination;
       final enablePullUp = pagination != null && pagination.current_page < pagination.last_page;
       return SmartRefresher(
         controller: _refreshController,

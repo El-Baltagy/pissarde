@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:newf/core/shared/methods/date_helper.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -18,10 +19,9 @@ class NotificationCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final typeConfig = _getTypeConfig(item);
-    final meta = item.data.data is Map ? item.data.data as Map : null;
-    final String? status = meta?['status']?.toString();
-    final dynamic leaveId = meta?['leave_id'];
-    final String formattedTime = _formatDate(item.created_at);
+     final String? status = item.data.data.status;
+
+
 
     return InkWell(
       onTap: onTap,
@@ -62,6 +62,7 @@ class NotificationCardWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppSizes.s6,
                 children: [
+
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -75,7 +76,8 @@ class NotificationCardWidget extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      if (formattedTime.isNotEmpty)
+//item.created_at
+                      if (item.created_at.isNotEmpty)
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppPadding.p8,
@@ -86,7 +88,8 @@ class NotificationCardWidget extends StatelessWidget {
                             borderRadius: BorderRadius.circular(AppSizes.r8),
                           ),
                           child: Text(
-                            formattedTime,
+
+                            DateTimeHelper.formatDateTimeFromString(item.created_at,DateFormat(DateTimeHelper.formatDateOnly,'en')),
                             style: AppTextStyles.font10Regular.copyWith(
                               color: AppColors.lightTextSecondary,
                             ),
@@ -94,6 +97,7 @@ class NotificationCardWidget extends StatelessWidget {
                         ),
                     ],
                   ),
+
                   Text(
                     item.data.body,
                     style: AppTextStyles.font12Regular.copyWith(
@@ -112,13 +116,8 @@ class NotificationCardWidget extends StatelessWidget {
                         textColor: typeConfig.iconColor,
                       ),
                       if (status != null && status.isNotEmpty)
-                        _buildStatusChip(status),
-                      if (leaveId != null)
-                        _buildChip(
-                          label: '#$leaveId',
-                          bgColor: AppColors.roleSwitchBg,
-                          textColor: AppColors.lightTextPrimary,
-                        ),
+                        _buildStatusChip(status ),
+
                     ],
                   ),
                 ],
@@ -175,29 +174,10 @@ class NotificationCardWidget extends StatelessWidget {
         break;
     }
 
-    return _buildChip(label: label, bgColor: bg, textColor: text);
+    return _buildChip(label: label.tr(), bgColor: bg, textColor: text);
   }
 
-  String _formatDate(String rawDate) {
-    if (rawDate.isEmpty) return '';
-    try {
-      final dateTime = DateTime.parse(rawDate).toLocal();
-      final now = DateTime.now();
-      final difference = now.difference(dateTime);
 
-      if (difference.inMinutes < 60) {
-        return '${difference.inMinutes}m';
-      } else if (difference.inHours < 24) {
-        return '${difference.inHours}h';
-      } else if (difference.inDays < 7) {
-        return '${difference.inDays}d';
-      } else {
-        return DateFormat('yyyy/MM/dd').format(dateTime);
-      }
-    } catch (_) {
-      return rawDate;
-    }
-  }
 
   _NotificationTypeConfig _getTypeConfig(NotificationItem item) {
     final meta = item.data.data is Map ? item.data.data as Map : null;

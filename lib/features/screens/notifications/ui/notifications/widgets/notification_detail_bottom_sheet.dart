@@ -119,7 +119,8 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                     _buildInfoRow(
                       context,
                       label: 'status'.tr() ,
-                      value: status,
+                      // value: 'cancelled'.tr(),
+                      value: status.tr(),
                       icon: Icons.info_outline_rounded,
                     ),
                   _buildInfoRow(

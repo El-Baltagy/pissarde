@@ -26,6 +26,7 @@ class LeaveTypeDropdownWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final showUnitToggle = selectedLeaveTypeId == 1;
+    String? txt= leaveTypes.where((element) => element.id == selectedLeaveTypeId).firstOrNull?.description  ;
 
     return Semantics(
       label: 'Leave type selection',
@@ -54,6 +55,7 @@ class LeaveTypeDropdownWidget extends StatelessWidget {
                 ),
               ],
             ),
+
             DropdownButtonFormField<int>(
               initialValue: selectedLeaveTypeId,
               isExpanded: true,
@@ -103,6 +105,9 @@ class LeaveTypeDropdownWidget extends StatelessWidget {
               onChanged: onChanged,
               validator: (val) => val == null ? 'leave_type_required'.tr() : null,
             ),
+            ///
+          if(txt!=null)
+           Text(txt),
             if (showUnitToggle) ...[
               const SizedBox(height: AppSizes.s4),
               Container(

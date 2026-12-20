@@ -15,6 +15,10 @@ class TypeSelector extends StatelessWidget {
     UIApiKeys('sales'.tr(), 'sales', secUiTxt: ''.tr()),
     UIApiKeys('administrative'.tr(), 'administrative'),
 
+   UIApiKeys('warehouse'.tr(), 'warehouse' ),
+   UIApiKeys('laboratory'.tr(), 'laboratory' ),
+   UIApiKeys('driver'.tr(), 'driver' ),
+
   ];
   @override
   Widget build(BuildContext context) {

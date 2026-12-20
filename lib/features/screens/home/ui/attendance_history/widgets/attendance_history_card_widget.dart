@@ -114,10 +114,11 @@ class AttendanceHistoryCardWidget extends StatelessWidget {
               ),
             ],
           ),
+
           ...[
-            item.branch.name,
-            item.shift.name,
-          ].map((e) =>Text(
+            item.branch?.name,
+            item.shift?.name,
+          ].whereType<String>().map((e) =>Text(
            e,
             style: AppTextStyles.font12Regular.copyWith(
               color: AppColors.lightTextSecondary,

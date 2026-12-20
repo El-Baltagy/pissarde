@@ -342,7 +342,7 @@ location_permission_denied_please_grant_location_access_from_app_settings,Locati
 you_r_status_is_checked_in,you'r status is checked in,تم تسجيل الدخول بالفعل,durumunuz kontrol edildi
 you_r_status_is_checked_out,you'r status is checked out,تم تسجيل الانصراف بالفعل,durumunuz kontrol edildi
 all_branches,all branches,جميع الفروع,tüm şubeler
-branch_status_title,Today's branch status (branch manager),حالة الفرع اليوم (مدير الفرع),Şubenin bugünkü durumu (şube müdürü)
+branch_status_title,Today's branch status,حالة الفرع اليوم ,Şubenin bugünkü durumu
 total_employees,total employees,إجمالي الموظفين,toplam çalışan
 the_password_must_be_at_least_8_characters,P.W must be at least 8 characters, كلمة المرور من 8 أحرف على الأقل,şifre en az 8 karakter olmalıdır
 warehouse,warehouse,مستودع,depo

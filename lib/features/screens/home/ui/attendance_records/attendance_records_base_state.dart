@@ -6,7 +6,7 @@ abstract class AttendanceRecordsPageBaseState
   final RefreshController refreshController = RefreshController();
 
   DateTime endDate = DateTime.now();
-  late DateTime startDate = endDate.subtract(const Duration(days: 7));
+  late DateTime startDate = endDate.subtract(const Duration(days: 0));
   int? selectedBranchId;
   String? selectedType;
 

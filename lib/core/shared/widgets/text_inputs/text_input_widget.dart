@@ -5,6 +5,9 @@ import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/core/shared/widgets/text_inputs/base_text_input_data.dart';
 import 'package:newf/core/shared/widgets/text_inputs/password_text_input_data.dart';
 
+import '../../../theming/app_text_styles.dart';
+import '../ticker_text.dart';
+
 class TextInputWidget extends StatefulWidget {
   const TextInputWidget({super.key, required this.data});
 
@@ -56,6 +59,22 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           fontWeight: data.fontWeight,
           fontSize: data.fontSize,
         ),
+        // label:  data.isLabel ?   TickerText(
+        //   child: Text(
+        //     data.labelText !,
+        //     style: AppTextStyles.font13Regular.copyWith(
+        //       color: AppColors.lightTextSecondary,
+        //     ),
+        //   ),
+        // ): null,
+        // hint:  data.isLabel ?   TickerText(
+        //   child: Text(
+        //     data.labelText !,
+        //     style: AppTextStyles.font13Regular.copyWith(
+        //       color: AppColors.lightTextSecondary,
+        //     ),
+        //   ),
+        // ): null,
         labelStyle: TextStyle(
           color: AppColors.contractorGreyText,
           fontWeight: data.fontWeight,

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:newf/core/extension/context.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -47,9 +48,13 @@ class CorrectionDateTimeCardWidget extends StatelessWidget {
                   size: AppSizes.s18,
                   color: context.theme.primaryColor,
                 ),
-                Text(
-                  'shift_hours_label'.tr(),
-                  style: AppTextStyles.font14Bold,
+                Expanded(
+                  child: TickerText(
+                    child: Text(
+                      'shift_hours_label'.tr(),
+                      style: AppTextStyles.font14Bold,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -115,9 +120,13 @@ class CorrectionDateTimeCardWidget extends StatelessWidget {
       decoration: InputDecoration(
         filled: true,
         fillColor: AppColors.metricContainerBg,
-        hintText: label,
-        hintStyle: AppTextStyles.font13Regular.copyWith(
-          color: AppColors.lightTextSecondary,
+        label: TickerText(
+          child: Text(
+            label,
+            style: AppTextStyles.font13Regular.copyWith(
+              color: AppColors.lightTextSecondary,
+            ),
+          ),
         ),
         suffixIcon: Icon(
           icon,

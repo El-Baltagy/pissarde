@@ -97,7 +97,7 @@ class CorrectionDateTimeCardWidget extends StatelessWidget {
       ),
     );
   }
-String date(String parsedTime)=>DateFormat('h:mm a').format(DateTime.parse(parsedTime)) ;
+
   Widget _buildPickerField({
     required BuildContext context,
     required String label,

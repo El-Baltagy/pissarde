@@ -9,6 +9,8 @@ abstract class CreateAttendanceCorrectionPageBaseState
   final TextEditingController controllerCheckOut = TextEditingController();
   final TextEditingController controllerReason = TextEditingController();
 
+  TimeOfDay? _checkInTime;
+  TimeOfDay? _checkOutTime;
   bool _isSuccessHandled = false;
 
   @override
@@ -37,34 +39,29 @@ abstract class CreateAttendanceCorrectionPageBaseState
     }
   }
 
-  TimeOfDay? _parseTime(String value) {
-    final parts = value.trim().split(':');
-    if (parts.length != 2) return null;
-    final hour = int.tryParse(parts[0]);
-    final minute = int.tryParse(parts[1]);
-    if (hour == null || minute == null) return null;
-    return TimeOfDay(hour: hour, minute: minute);
+  String _formatTime12Hour(TimeOfDay time) {
+    final dt = DateTime(2000, 1, 1, time.hour, time.minute);
+    return DateFormat('h:mm a').format(dt);
   }
+
+  String _formatTime24Hour(TimeOfDay time) =>
+      '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
 
   int _toMinutes(TimeOfDay time) => time.hour * 60 + time.minute;
 
-  /// Opens a time picker and formats the chosen time as `HH:mm`.
+  /// Opens a time picker, displays 12-hour `h:mm a` in UI, and stores 24-hour [TimeOfDay].
   Future<void> _pickTime(
     BuildContext context,
     TextEditingController controller, {
     bool isCheckOut = false,
   }) async {
-    TimeOfDay? checkInTime;
-    if (isCheckOut) {
-      checkInTime = _parseTime(controllerCheckIn.text);
-      if (checkInTime == null) {
-        context.showToast('please_select_check_in_first'.tr(), isSuccess: false);
-        return;
-      }
+    if (isCheckOut && _checkInTime == null) {
+      context.showToast('please_select_check_in_first'.tr(), isSuccess: false);
+      return;
     }
 
-    final initialTime = _parseTime(controller.text) ??
-        (isCheckOut ? checkInTime! : TimeOfDay.now());
+    final initialTime = (isCheckOut ? _checkOutTime : _checkInTime) ??
+        (isCheckOut ? _checkInTime! : TimeOfDay.now());
 
     final picked = await showTimePicker(
       context: context,
@@ -81,8 +78,8 @@ abstract class CreateAttendanceCorrectionPageBaseState
     if (picked == null) return;
 
     if (isCheckOut &&
-        checkInTime != null &&
-        _toMinutes(picked) <= _toMinutes(checkInTime)) {
+        _checkInTime != null &&
+        _toMinutes(picked) <= _toMinutes(_checkInTime!)) {
       if (context.mounted) {
         context.showToast(
           'check_out_time_must_be_after_check_in_time'.tr(),
@@ -92,17 +89,18 @@ abstract class CreateAttendanceCorrectionPageBaseState
       return;
     }
 
-    controller.text =
-        '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
-
-    if (!isCheckOut) {
-      final existingCheckOut = _parseTime(controllerCheckOut.text);
-      if (existingCheckOut != null &&
-          _toMinutes(existingCheckOut) <= _toMinutes(picked)) {
+    if (isCheckOut) {
+      _checkOutTime = picked;
+    } else {
+      _checkInTime = picked;
+      if (_checkOutTime != null &&
+          _toMinutes(_checkOutTime!) <= _toMinutes(picked)) {
+        _checkOutTime = null;
         controllerCheckOut.clear();
       }
     }
 
+    controller.text = _formatTime12Hour(picked);
     setState(() {});
   }
 
@@ -115,11 +113,12 @@ abstract class CreateAttendanceCorrectionPageBaseState
     }
 
     if (formKey.currentState?.validate() != true) return;
-    final String date=controllerDate.text.trim();
+    if (_checkInTime == null || _checkOutTime == null) return;
+    final String date = controllerDate.text.trim();
     final param = CreateAttendanceCorrectionReqParam(
       date: date,
-      requested_check_in_at: '$date ${controllerCheckIn.text.trim()}',
-      requested_check_out_at: '$date ${controllerCheckOut.text.trim()}',
+      requested_check_in_at: '$date ${_formatTime24Hour(_checkInTime!)}',
+      requested_check_out_at: '$date ${_formatTime24Hour(_checkOutTime!)}',
       reason: controllerReason.text.trim(),
     );
     await cubit.createAttendanceCorrectionFunc(  parameter: param);

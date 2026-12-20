@@ -109,6 +109,8 @@ PODS:
     - FlutterMacOS
   - token_saver (0.0.1):
     - Flutter
+  - url_launcher_ios (0.0.1):
+    - Flutter
 
 DEPENDENCIES:
   - device_unique_id (from `.symlinks/plugins/device_unique_id/ios`)
@@ -125,6 +127,7 @@ DEPENDENCIES:
   - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
   - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
   - token_saver (from `.symlinks/plugins/token_saver/ios`)
+  - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
 
 SPEC REPOS:
   trunk:
@@ -172,6 +175,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
   token_saver:
     :path: ".symlinks/plugins/token_saver/ios"
+  url_launcher_ios:
+    :path: ".symlinks/plugins/url_launcher_ios/ios"
 
 SPEC CHECKSUMS:
   device_unique_id: ef8a309b3fb670070104da9426f1c5596453cdd8
@@ -202,6 +207,7 @@ SPEC CHECKSUMS:
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   shared_preferences_foundation: 7036424c3d8ec98dfe75ff1667cb0cd531ec82bb
   token_saver: 95c95b109f93f01d7ebea73d4f4c48cfb463d611
+  url_launcher_ios: 7a95fa5b60cc718a708b8f2966718e93db0cef1b
 
 PODFILE CHECKSUM: 39f92c87d9e7ec53fb5f491e775a6e3da0b7618c
 

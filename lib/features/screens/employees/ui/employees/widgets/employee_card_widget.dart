@@ -280,6 +280,6 @@ class EmployeeCardWidget extends StatelessWidget {
   String _formatHireDate(String rawDate) {
     final parsed = DateTime.tryParse(rawDate);
     if (parsed == null) return rawDate;
-    return DateFormat(DateTimeHelper.formatDateOnly).format(parsed);
+    return DateFormat(DateTimeHelper.formatDateOnly,'en').format(parsed);
   }
 }

@@ -1,8 +1,17 @@
 part of 'employees_screen.dart';
 
 abstract class EmployeesPageBaseState extends State<EmployeesPage> {
+  static const String _searchDebounceTag = 'employees-search-debounce';
+  static const Duration _searchDebounceDuration = Duration(milliseconds: 800);
+
   late final EmployeesCubit employeesCubit;
   RefreshController refreshController = RefreshController();
+  final TextEditingController searchController = TextEditingController();
+
+  String? get _currentSearchName {
+    final trimmed = searchController.text.trim();
+    return trimmed.isEmpty ? null : trimmed;
+  }
 
   @override
   void initState() {
@@ -12,11 +21,33 @@ abstract class EmployeesPageBaseState extends State<EmployeesPage> {
   }
 
   Future<void> _loadData([BaseRequestBackType? requestType]) async {
-    await employeesCubit.getListEmployeesFunc(requestType ?? Init());
+    await employeesCubit.getListEmployeesFunc(
+      requestType ?? Init(),
+      parameter: EmployeesListParam(name: _currentSearchName),
+    );
+  }
+
+  void onSearchChanged(String _) {
+    EasyDebounce.debounce(
+      _searchDebounceTag,
+      _searchDebounceDuration,
+      () {
+        if (!mounted) return;
+        _loadData(Reload());
+      },
+    );
+  }
+
+  void clearSearch() {
+    EasyDebounce.cancel(_searchDebounceTag);
+    searchController.clear();
+    _loadData(Reload());
   }
 
   @override
   void dispose() {
+    EasyDebounce.cancel(_searchDebounceTag);
+    searchController.dispose();
     refreshController.dispose();
     super.dispose();
   }
@@ -26,7 +57,7 @@ abstract class EmployeesPageBaseState extends State<EmployeesPage> {
       // // ── Add / Edit Employee success ──
       if (state.addEditEmployeeState is Success) {
         employeesCubit.resetStateAfterSuccess();
-        employeesCubit.getListEmployeesFunc(Reload());
+        _loadData(Reload());
       }
       if (state.addEditEmployeeState is ErrorState) {
         final err = state.addEditEmployeeState as ErrorState;
@@ -36,7 +67,7 @@ abstract class EmployeesPageBaseState extends State<EmployeesPage> {
       // ── Delete Employee listener ──
       if (state.deleteEmployeeState is Success) {
         employeesCubit.resetStateAfterSuccess();
-        employeesCubit.getListEmployeesFunc(Reload());
+        _loadData(Reload());
         context.showToast('employee_deleted_success'.tr());
       }
       if (state.deleteEmployeeState is ErrorState) {

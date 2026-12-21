@@ -4,12 +4,14 @@ abstract class MainNavigationPageBaseState extends State<MainNavigationPage> {
   late final MainNavigationCubit mainNavigationCubit;
   late final LoginCubit loginCubit;
   late final NotificationsCubit notificationsCubit;
+  late final ProfileCubit profileCubit;
 
   @override
   void initState() {
     mainNavigationCubit = MainNavigationCubit.get(context: context);
     loginCubit = LoginCubit.get(context: context);
     notificationsCubit = NotificationsCubit.get(context: context);
+    profileCubit = ProfileCubit.get(context: context);
 
 
 
@@ -22,7 +24,10 @@ abstract class MainNavigationPageBaseState extends State<MainNavigationPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-      await loginCubit.getProfileFunc(Init());
+      await Future.wait([
+        loginCubit.getProfileFunc(Init()),
+        profileCubit.getAppVersionFunc( ),
+      ]);
     },);
   }
 

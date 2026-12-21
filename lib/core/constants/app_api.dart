@@ -90,4 +90,6 @@ abstract class EndPoints {
   static const String getAttendanceRecords = '/api/attendance/records';
 
   static const String changePassword = '/api/auth/change-password';
+
+  static const String appVersion = '/api/app-version';
 }

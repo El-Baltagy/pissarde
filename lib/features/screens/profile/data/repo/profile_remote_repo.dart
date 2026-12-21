@@ -4,6 +4,7 @@ import 'package:dartz/dartz.dart';
 import 'package:newf/core/api_helper/dio_error_handler.dart';
 import 'package:newf/core/api_helper/dio_helper.dart';
 import 'package:newf/core/constants/app_api.dart';
+import 'package:newf/features/screens/profile/data/model/app_upgrade/app_upgrade.dart';
 import 'package:newf/features/screens/profile/data/model/change_password_parm.dart';
 import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/data/repo/base_profile_repo.dart';
@@ -62,6 +63,27 @@ class ProfileRemoteRepo implements BaseProfileRepo {
         caller: callerTag(),
       ),
       asObject: DeleteShiftRes.fromJson,
+    );
+  }
+
+  @override
+  Future<Either<Failure, AppUpgrade>> getAppVersionApi(
+    NoParameters? parameter, {
+    CancelToken? cancelToken,
+  }) async {
+    return handleResponse(
+      onCallData: dio.getData(
+        uri: EndPoints.appVersion,
+        cancelToken: cancelToken,
+        caller: callerTag(),
+      ),
+      asObject: (map) {
+        final data = map['data'];
+        if (data is Map<String, dynamic>) {
+          return AppUpgrade.fromJson(data);
+        }
+        return AppUpgrade.fromJson(map);
+      },
     );
   }
 }

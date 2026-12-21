@@ -408,5 +408,7 @@
   "your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel": "تُخزّن بياناتك بشكل آمن، وتُشفّر أثناء النقل، ولا يمكن الوصول إليها إلا من قِبل الأشخاص المصرّح لهم بذلك",
   "your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports": "",
   "your_rights": "حقوقك",
-  "search_by_name": "ابحث بالاسم..."
+  "search_by_name": "ابحث بالاسم...",
+  "update_available_message": "يتوفر إصدار جديد من التطبيق. يرجى التحديث للمتابعة.",
+  "update_now": "تحديث الآن"
 }

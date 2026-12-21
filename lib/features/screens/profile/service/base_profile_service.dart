@@ -1,5 +1,6 @@
 import 'package:newf/core/constants/app_typedef.dart';
 import 'package:newf/core/base/base_service.dart';
+import 'package:newf/features/screens/profile/data/model/app_upgrade/app_upgrade.dart';
 import 'package:newf/features/screens/profile/data/model/change_password_parm.dart';
 import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/data/model/get_avilable_holidays_res/get_avilable_holidays_res.dart';
@@ -20,5 +21,9 @@ abstract class BaseProfileService extends BaseService {
   /// Abstract contract — implemented by [ProfileRemoteService].
   Future<void> changePasswordServ(
     RequestCallbackObserver<DeleteShiftRes, ChangePasswordParm> requestInfo,
+  );
+
+  Future<void> getAppVersionServ(
+    RequestCallbackObserver<AppUpgrade, NoParameters> requestInfo,
   );
 }

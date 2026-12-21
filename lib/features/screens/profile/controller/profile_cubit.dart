@@ -4,6 +4,7 @@ import 'package:newf/core/base/base_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/main.dart';
+import 'package:newf/features/screens/profile/data/model/app_upgrade/app_upgrade.dart';
 import 'package:newf/features/screens/profile/data/model/change_password_parm.dart';
 import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/service/base_profile_service.dart';
@@ -33,12 +34,15 @@ class ProfileCubit extends BaseCubit<ProfileState> {
 
     int get changePasswordKeyCode => AppConstant.changePasswordKeyCode;
 
+    int get appVersionKeyCode => AppConstant.appVersionKeyCode;
+
   @override
   Future<void> init() async {}
 
   @override
   Future<void> close() {
     // add every key in file
+    CancelManager.cancel(appVersionKeyCode);
     CancelManager.cancel(changePasswordKeyCode);
 
     // add every key in file
@@ -95,6 +99,25 @@ class ProfileCubit extends BaseCubit<ProfileState> {
           onLoadCallback: () => safeEmit(_current.copyWith(changePasswordState: Loading())),
           onRightCallback: (data) => safeEmit(_current.copyWith(changePasswordState: Success(data))),
           onLeftCallback: (failure) => safeEmit(_current.copyWith(changePasswordState: ErrorState(failure))),
+        ),
+      );
+    });
+  }
+
+  Future<void> getAppVersionFunc( {
+    NoParameters? parameter,
+  }) async {
+    await CancelManager.runCancelableFun(appVersionKeyCode, (token) async {
+      await _service.getAppVersionServ(
+        RequestCallbackObserver<AppUpgrade, NoParameters>(
+          parameter: parameter,
+          cancelToken: token,
+          onLoadCallback: () =>
+              safeEmit(_current.copyWith(appVersionState: Loading())),
+          onRightCallback: (data) =>
+              safeEmit(_current.copyWith(appVersionState: Success(data))),
+          onLeftCallback: (failure) =>
+              safeEmit(_current.copyWith(appVersionState: ErrorState(failure))),
         ),
       );
     });

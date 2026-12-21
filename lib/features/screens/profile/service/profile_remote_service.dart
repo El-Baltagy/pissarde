@@ -2,6 +2,7 @@ import 'package:newf/core/constants/app_typedef.dart';
 import 'package:newf/core/constants/app_constant.dart';
 import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/core/storage/storage_helper.dart';
+import 'package:newf/features/screens/profile/data/model/app_upgrade/app_upgrade.dart';
 import 'package:newf/features/screens/profile/data/model/change_password_parm.dart';
 import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
 import 'package:newf/features/screens/profile/data/repo/base_profile_repo.dart';
@@ -66,6 +67,32 @@ class ProfileRemoteService implements BaseProfileService {
         requestInfo.parameter,
         cancelToken: token,
       ),
+    );
+  }
+
+  @override
+  Future<void> getAppVersionServ(
+    RequestCallbackObserver<AppUpgrade, NoParameters> requestInfo,
+  ) {
+    const cacheKey = AppConstant.appVersionKeyCash;
+    return requestInfo.handleRequest(
+      fetchFromClient: (token) => _remoteRepo.getAppVersionApi(
+        requestInfo.parameter,
+        cancelToken: token,
+      ),
+      fetchLocal: () async {
+        final tuple = await _localRepo.readData(cacheKey);
+        if (tuple?.$1['pr'] == _localRepo.primarySessionId) {
+          return AppUpgrade.fromJson(tuple!.$2);
+        }
+        return null;
+      },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await _localRepo.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => _localRepo.clearData(cacheKey),
     );
   }
 }

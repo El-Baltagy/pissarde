@@ -5,6 +5,7 @@ abstract class ProfileState {}
 
 class ProfileLoaded extends ProfileState {
   ProfileLoaded({
+    this.appVersionState,
     this.changePasswordState,
     this.deleteAccountState,
     this.getListHolidaysState,
@@ -12,10 +13,15 @@ class ProfileLoaded extends ProfileState {
     this.refreshOrInit,
   });
 
-  final BaseEmit? allWorkersEmit, getListHolidaysState, deleteAccountState, changePasswordState;
+  final BaseEmit? allWorkersEmit,
+      getListHolidaysState,
+      deleteAccountState,
+      changePasswordState,
+      appVersionState;
   final ProfileState? refreshOrInit;
 
   ProfileLoaded copyWith({
+    BaseEmit? appVersionState,
     BaseEmit? changePasswordState,
     BaseEmit? deleteAccountState,
     BaseEmit? getListHolidaysState,
@@ -23,6 +29,7 @@ class ProfileLoaded extends ProfileState {
     ProfileState? refreshOrInit,
   }) {
     return ProfileLoaded(
+      appVersionState: appVersionState ?? this.appVersionState,
       changePasswordState: changePasswordState ?? this.changePasswordState,
       deleteAccountState: deleteAccountState ?? this.deleteAccountState,
       getListHolidaysState: getListHolidaysState ?? this.getListHolidaysState,

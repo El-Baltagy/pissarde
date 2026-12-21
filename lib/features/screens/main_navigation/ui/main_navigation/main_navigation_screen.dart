@@ -6,6 +6,7 @@ import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
 import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/shared/widgets/entrance_fader.dart';
+import 'package:newf/core/shared/widgets/upgrader_app_widget.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -13,6 +14,8 @@ import 'package:newf/features/screens/login/controller/login_state.dart';
 import 'package:newf/features/screens/main_navigation/controller/main_navigation_cubit.dart';
 import 'package:newf/features/screens/main_navigation/ui/main_navigation/widgets/custom_bottom_nav_bar.dart';
 import 'package:newf/features/screens/notifications/controller/notifications_cubit.dart';
+import 'package:newf/features/screens/profile/controller/profile_cubit.dart';
+import 'package:newf/features/screens/profile/data/model/app_upgrade/app_upgrade.dart';
 import '../../../login/controller/login_cubit.dart';
 
 part 'main_navigation_base_state.dart';
@@ -35,6 +38,10 @@ class MainNavigationPage extends StatefulWidget implements AutoRouteWrapper {
           create: (context) => AppLocator()()(),
         ),
         BlocProvider<NotificationsCubit>(
+          lazy: false,
+          create: (context) => AppLocator()()(),
+        ),
+        BlocProvider<ProfileCubit>(
           lazy: false,
           create: (context) => AppLocator()()(),
         ),
@@ -63,7 +70,19 @@ class _MainNavigationPageState extends MainNavigationPageBaseState {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<MainNavigationCubit, MainNavigationState>(
+    return BlocListener<ProfileCubit, ProfileState>(
+      listenWhen: (previous, current) =>
+          current is ProfileLoaded &&
+          (previous is! ProfileLoaded ||
+              previous.appVersionState != current.appVersionState),
+      listener: (context, state) {
+        if (state is ProfileLoaded &&
+            state.appVersionState is Success<AppUpgrade>) {
+          final data = (state.appVersionState as Success<AppUpgrade>).data;
+          AppUpgradeHelper.checkAndShowUpgradeDialog(context, data);
+        }
+      },
+      child: BlocListener<MainNavigationCubit, MainNavigationState>(
       listenWhen: (previous, current) =>
           current is MainNavigationLoaded &&
           (previous is! MainNavigationLoaded ||
@@ -155,6 +174,7 @@ class _MainNavigationPageState extends MainNavigationPageBaseState {
           );
         },
       ),
+    ),
     );
   }
 }

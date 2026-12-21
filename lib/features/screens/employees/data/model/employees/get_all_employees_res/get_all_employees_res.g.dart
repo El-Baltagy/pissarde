@@ -12,7 +12,6 @@ _$GetAllEmployeesResImpl _$$GetAllEmployeesResImplFromJson(
       data: (json['data'] as List<dynamic>)
           .map((e) => DataItem.fromJson(e as Map<String, dynamic>))
           .toList(),
-      links: Links.fromJson(json['links'] as Map<String, dynamic>),
       meta: Meta.fromJson(json['meta'] as Map<String, dynamic>),
     );
 
@@ -20,7 +19,6 @@ Map<String, dynamic> _$$GetAllEmployeesResImplToJson(
         _$GetAllEmployeesResImpl instance) =>
     <String, dynamic>{
       'data': instance.data.map((e) => e.toJson()).toList(),
-      'links': instance.links.toJson(),
       'meta': instance.meta.toJson(),
     };
 
@@ -139,58 +137,17 @@ Map<String, dynamic> _$$SupervisorImplToJson(_$SupervisorImpl instance) =>
       'email': instance.email,
     };
 
-_$LinksImpl _$$LinksImplFromJson(Map<String, dynamic> json) => _$LinksImpl(
-      first: json['first'] as String,
-      last: json['last'] as String,
-      prev: json['prev'],
-      next: json['next'],
-    );
-
-Map<String, dynamic> _$$LinksImplToJson(_$LinksImpl instance) =>
-    <String, dynamic>{
-      'first': instance.first,
-      'last': instance.last,
-      'prev': instance.prev,
-      'next': instance.next,
-    };
-
 _$MetaImpl _$$MetaImplFromJson(Map<String, dynamic> json) => _$MetaImpl(
       current_page: (json['current_page'] as num).toInt(),
-      from: (json['from'] as num).toInt(),
       last_page: (json['last_page'] as num).toInt(),
-      links: (json['links'] as List<dynamic>)
-          .map((e) => LinkItem.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      path: json['path'] as String,
-      per_page: (json['per_page'] as num).toInt(),
-      to: (json['to'] as num).toInt(),
       total: (json['total'] as num).toInt(),
+      per_page: (json['per_page'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$MetaImplToJson(_$MetaImpl instance) =>
     <String, dynamic>{
       'current_page': instance.current_page,
-      'from': instance.from,
       'last_page': instance.last_page,
-      'links': instance.links.map((e) => e.toJson()).toList(),
-      'path': instance.path,
-      'per_page': instance.per_page,
-      'to': instance.to,
       'total': instance.total,
-    };
-
-_$LinkItemImpl _$$LinkItemImplFromJson(Map<String, dynamic> json) =>
-    _$LinkItemImpl(
-      url: json['url'],
-      label: json['label'] as String,
-      page: json['page'],
-      active: json['active'] as bool,
-    );
-
-Map<String, dynamic> _$$LinkItemImplToJson(_$LinkItemImpl instance) =>
-    <String, dynamic>{
-      'url': instance.url,
-      'label': instance.label,
-      'page': instance.page,
-      'active': instance.active,
+      'per_page': instance.per_page,
     };

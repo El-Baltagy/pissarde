@@ -13,7 +13,6 @@ class GetAllEmployeesRes with _$GetAllEmployeesRes, EquatableMixin {
   @JsonSerializable(explicitToJson: true)
   const factory GetAllEmployeesRes({
     required List<DataItem> data,
-    required Links links,
     required Meta meta,
   }) = _GetAllEmployeesRes;
 
@@ -22,7 +21,6 @@ class GetAllEmployeesRes with _$GetAllEmployeesRes, EquatableMixin {
   @override
   List<Object?> get props => [
     data,
-    links,
     meta,
   ];
 
@@ -179,30 +177,6 @@ class Supervisor with _$Supervisor, EquatableMixin {
   ];
 
 }
- 
-
-@freezed
-class Links with _$Links, EquatableMixin {
-  const Links._();
-  @JsonSerializable(explicitToJson: true)
-  const factory Links({
-    required String first,
-    required String last,
-    required dynamic prev,
-    required dynamic next,
-  }) = _Links;
-
-  factory Links.fromJson(Map<String, dynamic> json) => _$LinksFromJson(json);
-
-  @override
-  List<Object?> get props => [
-    first,
-    last,
-    prev,
-    next,
-  ];
-
-}
 
 @freezed
 class Meta with _$Meta, EquatableMixin {
@@ -210,13 +184,9 @@ class Meta with _$Meta, EquatableMixin {
   @JsonSerializable(explicitToJson: true)
   const factory Meta({
     required int current_page,
-    required int from,
     required int last_page,
-    required List<LinkItem> links,
-    required String path,
-    required int per_page,
-    required int to,
     required int total,
+    required int? per_page,
   }) = _Meta;
 
   factory Meta.fromJson(Map<String, dynamic> json) => _$MetaFromJson(json);
@@ -224,36 +194,9 @@ class Meta with _$Meta, EquatableMixin {
   @override
   List<Object?> get props => [
     current_page,
-    from,
     last_page,
-    links,
-    path,
-    per_page,
-    to,
     total,
-  ];
-
-}
-
-@freezed
-class LinkItem with _$LinkItem, EquatableMixin {
-  const LinkItem._();
-  @JsonSerializable(explicitToJson: true)
-  const factory LinkItem({
-    required dynamic url,
-    required String label,
-    required dynamic page,
-    required bool active,
-  }) = _LinkItem;
-
-  factory LinkItem.fromJson(Map<String, dynamic> json) => _$LinkItemFromJson(json);
-
-  @override
-  List<Object?> get props => [
-    url,
-    label,
-    page,
-    active,
+    per_page,
   ];
 
 }

@@ -21,7 +21,6 @@ GetAllEmployeesRes _$GetAllEmployeesResFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$GetAllEmployeesRes {
   List<DataItem> get data => throw _privateConstructorUsedError;
-  Links get links => throw _privateConstructorUsedError;
   Meta get meta => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -36,9 +35,8 @@ abstract class $GetAllEmployeesResCopyWith<$Res> {
           GetAllEmployeesRes value, $Res Function(GetAllEmployeesRes) then) =
       _$GetAllEmployeesResCopyWithImpl<$Res, GetAllEmployeesRes>;
   @useResult
-  $Res call({List<DataItem> data, Links links, Meta meta});
+  $Res call({List<DataItem> data, Meta meta});
 
-  $LinksCopyWith<$Res> get links;
   $MetaCopyWith<$Res> get meta;
 }
 
@@ -56,7 +54,6 @@ class _$GetAllEmployeesResCopyWithImpl<$Res, $Val extends GetAllEmployeesRes>
   @override
   $Res call({
     Object? data = null,
-    Object? links = null,
     Object? meta = null,
   }) {
     return _then(_value.copyWith(
@@ -64,23 +61,11 @@ class _$GetAllEmployeesResCopyWithImpl<$Res, $Val extends GetAllEmployeesRes>
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
               as List<DataItem>,
-      links: null == links
-          ? _value.links
-          : links // ignore: cast_nullable_to_non_nullable
-              as Links,
       meta: null == meta
           ? _value.meta
           : meta // ignore: cast_nullable_to_non_nullable
               as Meta,
     ) as $Val);
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $LinksCopyWith<$Res> get links {
-    return $LinksCopyWith<$Res>(_value.links, (value) {
-      return _then(_value.copyWith(links: value) as $Val);
-    });
   }
 
   @override
@@ -100,10 +85,8 @@ abstract class _$$GetAllEmployeesResImplCopyWith<$Res>
       __$$GetAllEmployeesResImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<DataItem> data, Links links, Meta meta});
+  $Res call({List<DataItem> data, Meta meta});
 
-  @override
-  $LinksCopyWith<$Res> get links;
   @override
   $MetaCopyWith<$Res> get meta;
 }
@@ -120,7 +103,6 @@ class __$$GetAllEmployeesResImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? data = null,
-    Object? links = null,
     Object? meta = null,
   }) {
     return _then(_$GetAllEmployeesResImpl(
@@ -128,10 +110,6 @@ class __$$GetAllEmployeesResImplCopyWithImpl<$Res>
           ? _value._data
           : data // ignore: cast_nullable_to_non_nullable
               as List<DataItem>,
-      links: null == links
-          ? _value.links
-          : links // ignore: cast_nullable_to_non_nullable
-              as Links,
       meta: null == meta
           ? _value.meta
           : meta // ignore: cast_nullable_to_non_nullable
@@ -145,9 +123,7 @@ class __$$GetAllEmployeesResImplCopyWithImpl<$Res>
 @JsonSerializable(explicitToJson: true)
 class _$GetAllEmployeesResImpl extends _GetAllEmployeesRes {
   const _$GetAllEmployeesResImpl(
-      {required final List<DataItem> data,
-      required this.links,
-      required this.meta})
+      {required final List<DataItem> data, required this.meta})
       : _data = data,
         super._();
 
@@ -162,8 +138,6 @@ class _$GetAllEmployeesResImpl extends _GetAllEmployeesRes {
     return EqualUnmodifiableListView(_data);
   }
 
-  @override
-  final Links links;
   @override
   final Meta meta;
 
@@ -185,7 +159,6 @@ class _$GetAllEmployeesResImpl extends _GetAllEmployeesRes {
 abstract class _GetAllEmployeesRes extends GetAllEmployeesRes {
   const factory _GetAllEmployeesRes(
       {required final List<DataItem> data,
-      required final Links links,
       required final Meta meta}) = _$GetAllEmployeesResImpl;
   const _GetAllEmployeesRes._() : super._();
 
@@ -194,8 +167,6 @@ abstract class _GetAllEmployeesRes extends GetAllEmployeesRes {
 
   @override
   List<DataItem> get data;
-  @override
-  Links get links;
   @override
   Meta get meta;
   @override
@@ -1474,177 +1445,6 @@ abstract class _Supervisor extends Supervisor {
       throw _privateConstructorUsedError;
 }
 
-Links _$LinksFromJson(Map<String, dynamic> json) {
-  return _Links.fromJson(json);
-}
-
-/// @nodoc
-mixin _$Links {
-  String get first => throw _privateConstructorUsedError;
-  String get last => throw _privateConstructorUsedError;
-  dynamic get prev => throw _privateConstructorUsedError;
-  dynamic get next => throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $LinksCopyWith<Links> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $LinksCopyWith<$Res> {
-  factory $LinksCopyWith(Links value, $Res Function(Links) then) =
-      _$LinksCopyWithImpl<$Res, Links>;
-  @useResult
-  $Res call({String first, String last, dynamic prev, dynamic next});
-}
-
-/// @nodoc
-class _$LinksCopyWithImpl<$Res, $Val extends Links>
-    implements $LinksCopyWith<$Res> {
-  _$LinksCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? first = null,
-    Object? last = null,
-    Object? prev = freezed,
-    Object? next = freezed,
-  }) {
-    return _then(_value.copyWith(
-      first: null == first
-          ? _value.first
-          : first // ignore: cast_nullable_to_non_nullable
-              as String,
-      last: null == last
-          ? _value.last
-          : last // ignore: cast_nullable_to_non_nullable
-              as String,
-      prev: freezed == prev
-          ? _value.prev
-          : prev // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      next: freezed == next
-          ? _value.next
-          : next // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$LinksImplCopyWith<$Res> implements $LinksCopyWith<$Res> {
-  factory _$$LinksImplCopyWith(
-          _$LinksImpl value, $Res Function(_$LinksImpl) then) =
-      __$$LinksImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String first, String last, dynamic prev, dynamic next});
-}
-
-/// @nodoc
-class __$$LinksImplCopyWithImpl<$Res>
-    extends _$LinksCopyWithImpl<$Res, _$LinksImpl>
-    implements _$$LinksImplCopyWith<$Res> {
-  __$$LinksImplCopyWithImpl(
-      _$LinksImpl _value, $Res Function(_$LinksImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? first = null,
-    Object? last = null,
-    Object? prev = freezed,
-    Object? next = freezed,
-  }) {
-    return _then(_$LinksImpl(
-      first: null == first
-          ? _value.first
-          : first // ignore: cast_nullable_to_non_nullable
-              as String,
-      last: null == last
-          ? _value.last
-          : last // ignore: cast_nullable_to_non_nullable
-              as String,
-      prev: freezed == prev
-          ? _value.prev
-          : prev // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      next: freezed == next
-          ? _value.next
-          : next // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-    ));
-  }
-}
-
-/// @nodoc
-
-@JsonSerializable(explicitToJson: true)
-class _$LinksImpl extends _Links {
-  const _$LinksImpl(
-      {required this.first,
-      required this.last,
-      required this.prev,
-      required this.next})
-      : super._();
-
-  factory _$LinksImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LinksImplFromJson(json);
-
-  @override
-  final String first;
-  @override
-  final String last;
-  @override
-  final dynamic prev;
-  @override
-  final dynamic next;
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LinksImplCopyWith<_$LinksImpl> get copyWith =>
-      __$$LinksImplCopyWithImpl<_$LinksImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LinksImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _Links extends Links {
-  const factory _Links(
-      {required final String first,
-      required final String last,
-      required final dynamic prev,
-      required final dynamic next}) = _$LinksImpl;
-  const _Links._() : super._();
-
-  factory _Links.fromJson(Map<String, dynamic> json) = _$LinksImpl.fromJson;
-
-  @override
-  String get first;
-  @override
-  String get last;
-  @override
-  dynamic get prev;
-  @override
-  dynamic get next;
-  @override
-  @JsonKey(ignore: true)
-  _$$LinksImplCopyWith<_$LinksImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
 Meta _$MetaFromJson(Map<String, dynamic> json) {
   return _Meta.fromJson(json);
 }
@@ -1652,13 +1452,9 @@ Meta _$MetaFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Meta {
   int get current_page => throw _privateConstructorUsedError;
-  int get from => throw _privateConstructorUsedError;
   int get last_page => throw _privateConstructorUsedError;
-  List<LinkItem> get links => throw _privateConstructorUsedError;
-  String get path => throw _privateConstructorUsedError;
-  int get per_page => throw _privateConstructorUsedError;
-  int get to => throw _privateConstructorUsedError;
   int get total => throw _privateConstructorUsedError;
+  int? get per_page => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1670,15 +1466,7 @@ abstract class $MetaCopyWith<$Res> {
   factory $MetaCopyWith(Meta value, $Res Function(Meta) then) =
       _$MetaCopyWithImpl<$Res, Meta>;
   @useResult
-  $Res call(
-      {int current_page,
-      int from,
-      int last_page,
-      List<LinkItem> links,
-      String path,
-      int per_page,
-      int to,
-      int total});
+  $Res call({int current_page, int last_page, int total, int? per_page});
 }
 
 /// @nodoc
@@ -1695,47 +1483,27 @@ class _$MetaCopyWithImpl<$Res, $Val extends Meta>
   @override
   $Res call({
     Object? current_page = null,
-    Object? from = null,
     Object? last_page = null,
-    Object? links = null,
-    Object? path = null,
-    Object? per_page = null,
-    Object? to = null,
     Object? total = null,
+    Object? per_page = freezed,
   }) {
     return _then(_value.copyWith(
       current_page: null == current_page
           ? _value.current_page
           : current_page // ignore: cast_nullable_to_non_nullable
               as int,
-      from: null == from
-          ? _value.from
-          : from // ignore: cast_nullable_to_non_nullable
-              as int,
       last_page: null == last_page
           ? _value.last_page
           : last_page // ignore: cast_nullable_to_non_nullable
-              as int,
-      links: null == links
-          ? _value.links
-          : links // ignore: cast_nullable_to_non_nullable
-              as List<LinkItem>,
-      path: null == path
-          ? _value.path
-          : path // ignore: cast_nullable_to_non_nullable
-              as String,
-      per_page: null == per_page
-          ? _value.per_page
-          : per_page // ignore: cast_nullable_to_non_nullable
-              as int,
-      to: null == to
-          ? _value.to
-          : to // ignore: cast_nullable_to_non_nullable
               as int,
       total: null == total
           ? _value.total
           : total // ignore: cast_nullable_to_non_nullable
               as int,
+      per_page: freezed == per_page
+          ? _value.per_page
+          : per_page // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 }
@@ -1747,15 +1515,7 @@ abstract class _$$MetaImplCopyWith<$Res> implements $MetaCopyWith<$Res> {
       __$$MetaImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int current_page,
-      int from,
-      int last_page,
-      List<LinkItem> links,
-      String path,
-      int per_page,
-      int to,
-      int total});
+  $Res call({int current_page, int last_page, int total, int? per_page});
 }
 
 /// @nodoc
@@ -1769,47 +1529,27 @@ class __$$MetaImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? current_page = null,
-    Object? from = null,
     Object? last_page = null,
-    Object? links = null,
-    Object? path = null,
-    Object? per_page = null,
-    Object? to = null,
     Object? total = null,
+    Object? per_page = freezed,
   }) {
     return _then(_$MetaImpl(
       current_page: null == current_page
           ? _value.current_page
           : current_page // ignore: cast_nullable_to_non_nullable
               as int,
-      from: null == from
-          ? _value.from
-          : from // ignore: cast_nullable_to_non_nullable
-              as int,
       last_page: null == last_page
           ? _value.last_page
           : last_page // ignore: cast_nullable_to_non_nullable
-              as int,
-      links: null == links
-          ? _value._links
-          : links // ignore: cast_nullable_to_non_nullable
-              as List<LinkItem>,
-      path: null == path
-          ? _value.path
-          : path // ignore: cast_nullable_to_non_nullable
-              as String,
-      per_page: null == per_page
-          ? _value.per_page
-          : per_page // ignore: cast_nullable_to_non_nullable
-              as int,
-      to: null == to
-          ? _value.to
-          : to // ignore: cast_nullable_to_non_nullable
               as int,
       total: null == total
           ? _value.total
           : total // ignore: cast_nullable_to_non_nullable
               as int,
+      per_page: freezed == per_page
+          ? _value.per_page
+          : per_page // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -1820,15 +1560,10 @@ class __$$MetaImplCopyWithImpl<$Res>
 class _$MetaImpl extends _Meta {
   const _$MetaImpl(
       {required this.current_page,
-      required this.from,
       required this.last_page,
-      required final List<LinkItem> links,
-      required this.path,
-      required this.per_page,
-      required this.to,
-      required this.total})
-      : _links = links,
-        super._();
+      required this.total,
+      required this.per_page})
+      : super._();
 
   factory _$MetaImpl.fromJson(Map<String, dynamic> json) =>
       _$$MetaImplFromJson(json);
@@ -1836,25 +1571,11 @@ class _$MetaImpl extends _Meta {
   @override
   final int current_page;
   @override
-  final int from;
-  @override
   final int last_page;
-  final List<LinkItem> _links;
-  @override
-  List<LinkItem> get links {
-    if (_links is EqualUnmodifiableListView) return _links;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_links);
-  }
-
-  @override
-  final String path;
-  @override
-  final int per_page;
-  @override
-  final int to;
   @override
   final int total;
+  @override
+  final int? per_page;
 
   @JsonKey(ignore: true)
   @override
@@ -1873,13 +1594,9 @@ class _$MetaImpl extends _Meta {
 abstract class _Meta extends Meta {
   const factory _Meta(
       {required final int current_page,
-      required final int from,
       required final int last_page,
-      required final List<LinkItem> links,
-      required final String path,
-      required final int per_page,
-      required final int to,
-      required final int total}) = _$MetaImpl;
+      required final int total,
+      required final int? per_page}) = _$MetaImpl;
   const _Meta._() : super._();
 
   factory _Meta.fromJson(Map<String, dynamic> json) = _$MetaImpl.fromJson;
@@ -1887,195 +1604,13 @@ abstract class _Meta extends Meta {
   @override
   int get current_page;
   @override
-  int get from;
-  @override
   int get last_page;
-  @override
-  List<LinkItem> get links;
-  @override
-  String get path;
-  @override
-  int get per_page;
-  @override
-  int get to;
   @override
   int get total;
   @override
+  int? get per_page;
+  @override
   @JsonKey(ignore: true)
   _$$MetaImplCopyWith<_$MetaImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-LinkItem _$LinkItemFromJson(Map<String, dynamic> json) {
-  return _LinkItem.fromJson(json);
-}
-
-/// @nodoc
-mixin _$LinkItem {
-  dynamic get url => throw _privateConstructorUsedError;
-  String get label => throw _privateConstructorUsedError;
-  dynamic get page => throw _privateConstructorUsedError;
-  bool get active => throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $LinkItemCopyWith<LinkItem> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $LinkItemCopyWith<$Res> {
-  factory $LinkItemCopyWith(LinkItem value, $Res Function(LinkItem) then) =
-      _$LinkItemCopyWithImpl<$Res, LinkItem>;
-  @useResult
-  $Res call({dynamic url, String label, dynamic page, bool active});
-}
-
-/// @nodoc
-class _$LinkItemCopyWithImpl<$Res, $Val extends LinkItem>
-    implements $LinkItemCopyWith<$Res> {
-  _$LinkItemCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? url = freezed,
-    Object? label = null,
-    Object? page = freezed,
-    Object? active = null,
-  }) {
-    return _then(_value.copyWith(
-      url: freezed == url
-          ? _value.url
-          : url // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      label: null == label
-          ? _value.label
-          : label // ignore: cast_nullable_to_non_nullable
-              as String,
-      page: freezed == page
-          ? _value.page
-          : page // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      active: null == active
-          ? _value.active
-          : active // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$LinkItemImplCopyWith<$Res>
-    implements $LinkItemCopyWith<$Res> {
-  factory _$$LinkItemImplCopyWith(
-          _$LinkItemImpl value, $Res Function(_$LinkItemImpl) then) =
-      __$$LinkItemImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({dynamic url, String label, dynamic page, bool active});
-}
-
-/// @nodoc
-class __$$LinkItemImplCopyWithImpl<$Res>
-    extends _$LinkItemCopyWithImpl<$Res, _$LinkItemImpl>
-    implements _$$LinkItemImplCopyWith<$Res> {
-  __$$LinkItemImplCopyWithImpl(
-      _$LinkItemImpl _value, $Res Function(_$LinkItemImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? url = freezed,
-    Object? label = null,
-    Object? page = freezed,
-    Object? active = null,
-  }) {
-    return _then(_$LinkItemImpl(
-      url: freezed == url
-          ? _value.url
-          : url // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      label: null == label
-          ? _value.label
-          : label // ignore: cast_nullable_to_non_nullable
-              as String,
-      page: freezed == page
-          ? _value.page
-          : page // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      active: null == active
-          ? _value.active
-          : active // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
-  }
-}
-
-/// @nodoc
-
-@JsonSerializable(explicitToJson: true)
-class _$LinkItemImpl extends _LinkItem {
-  const _$LinkItemImpl(
-      {required this.url,
-      required this.label,
-      required this.page,
-      required this.active})
-      : super._();
-
-  factory _$LinkItemImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LinkItemImplFromJson(json);
-
-  @override
-  final dynamic url;
-  @override
-  final String label;
-  @override
-  final dynamic page;
-  @override
-  final bool active;
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LinkItemImplCopyWith<_$LinkItemImpl> get copyWith =>
-      __$$LinkItemImplCopyWithImpl<_$LinkItemImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LinkItemImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _LinkItem extends LinkItem {
-  const factory _LinkItem(
-      {required final dynamic url,
-      required final String label,
-      required final dynamic page,
-      required final bool active}) = _$LinkItemImpl;
-  const _LinkItem._() : super._();
-
-  factory _LinkItem.fromJson(Map<String, dynamic> json) =
-      _$LinkItemImpl.fromJson;
-
-  @override
-  dynamic get url;
-  @override
-  String get label;
-  @override
-  dynamic get page;
-  @override
-  bool get active;
-  @override
-  @JsonKey(ignore: true)
-  _$$LinkItemImplCopyWith<_$LinkItemImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

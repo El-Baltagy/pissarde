@@ -27,7 +27,7 @@ extension EmployeesPagination on GetAllEmployeesRes {
   Pagination get pagination => Pagination(
         current_page: meta.current_page,
         last_page: meta.last_page,
-        per_page: meta.per_page,
+        per_page: meta.per_page??25,
         total: meta.total,
       );
 }

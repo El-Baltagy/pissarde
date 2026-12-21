@@ -207,17 +207,17 @@ privacy_policy,Privacy policy,سياسة الخصوصية,Gizlilik politikası
 last_updated,Last updated,آخر تحديث,Son güncelleme
 january_1_2026,1 January 2026,1 يناير 2026,1 Ocak 2026
 about_this_policy,About this policy,حول هذه السياسة,Bu politika hakkında
-this_policy_explains_how_we_collect_use_and_protect_your_personal_data_when_you_use_the_attendance_app,"This policy explains how we collect, use and protect your personal data when you use the attendance app.",توضح هذه السياسة كيفية جمع بياناتك الشخصية واستخدامها وحمايتها عند استخدام تطبيق الحضور والانصراف
+this_policy_explains_how_we_collect_use_and_protect_your_personal_data_when_you_use_the_attendance_app,This policy explains how we collect  use and protect your personal data when you use the attendance app. ,توضح هذه السياسة كيفية جمع بياناتك الشخصية واستخدامها وحمايتها عند استخدام تطبيق الحضور والانصراف,Bu politika- katılım uygulamasını kullandığınızda kişisel verilerinizi nasıl topladığımızı- kullandığımızı ve koruduğumuzu açıklamaktadır.
 information_we_collect,Information we collect,المعلومات التي نجمعها,Topladığımız bilgiler
-we_collect_your_name_employee_code_phone_number_attendance_records_and_branch_location,"We collect your name, employee code, phone number
+we_collect_your_name_employee_code_phone_number_attendance_records_and_branch_location, We collect your name - employee code and phone number,نقوم بجمع اسمك و رمز الموظف ورقم الهاتف,Adınızı, çalışan kodunuzu- telefon numaranızı- yoklama kayıtlarınızı ve şube konumunuzu topluyoruz
 how_we_use_information,How we use information,كيف نستخدم المعلومات,Bilgileri nasıl kullanıyoruz?
-your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports,"Your data is used to manage shifts, record check-in and check-out times, and generate attendance reports."
+your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports, Your data is used to manage shifts  record check-in and check-out times  and generate attendance reports. ,يتم استخدام بياناتك لإدارة الورديات وتسجيل أوقات تسجيل الوصول والمغادرة وإنشاء تقارير الحضور.,Verileriniz vardiya kaydı giriş ve çıkış zamanlarını yönetmek ve katılım raporları oluşturmak için kullanılır.
 data_security,Data security,أمن البيانات,Veri güvenliği
-your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel,"Your data is stored securely, encrypted in transit and accessible only to authorised personnel.",تُخزّن بياناتك بشكل آمن، وتُشفّر أثناء النقل، ولا يمكن الوصول إليها إلا من قِبل الأشخاص المصرّح لهم بذلك
+your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel,Your data is stored securely encrypted in transit and accessible only to authorised personnel,تُخزّن بياناتك بشكل آمن، وتُشفّر أثناء النقل، ولا يمكن الوصول إليها إلا من قِبل الأشخاص المصرّح لهم بذلك,Verileriniz aktarım sırasında güvenli bir şekilde şifrelenerek saklanır ve yalnızca yetkili personel tarafından erişilebilir
 your_rights,Your rights,حقوقك,Haklarınız
-you_may_request_access_correction_or_deletion_of_your_personal_data_by_contacting_your_administrator,"You may request access to, correction of or deletion of your personal data by contacting your administrator.",يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها بالتواصل مع مسؤول النظام
+you_may_request_access_correction_or_deletion_of_your_personal_data_by_contacting_your_administrator, You may request access to  correction of or deletion of your personal data by contacting your administrator.,يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها بالتواصل مع مسؤول النظام,Yöneticinizle iletişime geçerek kişisel verilerinizin düzeltilmesine veya silinmesine erişim talebinde bulunabilirsiniz.
 contact_us,Contact us,تواصل معنا,Bize ulaşın
-for_questions_about_this_policy_please_contact_your_branch_manager_or_system_administrator,"For questions about this policy, please contact your branch manager or system administrator.",للاستفسار عن هذه السياسة، يرجى التواصل مع مدير الفرع أو مسؤول النظام
+for_questions_about_this_policy_please_contact_your_branch_manager_or_system_administrator,For questions about this policy  please contact your branch manager or system administrator.,للاستفسار عن هذه السياسة، يرجى التواصل مع مدير الفرع أو مسؤول النظام,Bu politikaya ilişkin sorularınız için lütfen şube yöneticiniz veya sistem yöneticiniz ile iletişime geçin.
 notifications_title,Notifications,الإشعارات,Bildirimler
 notifications_empty_title,No notifications yet,لا توجد إشعارات حالياً,Henüz bildirim yok
 notifications_empty_desc,All your updates and alerts will appear here,ستظهر جميع التحديثات والتنبيهات الخاصة بك هنا فور وصولها,Tüm güncellemeleriniz ve uyarılarınız burada görünecek.
@@ -241,7 +241,7 @@ onboarding_skip,Skip,تخطّي,Atla
 onboarding_slide1_title,Smart attendance and location verification,الحضور الذكي والتحقق الجغرافي,Akıllı mesai takibi ve konum doğrulama
 onboarding_slide1_desc,Record check-in and check-out accurately with real-time location verification across all branches.,تسجيل الحضور والانصراف بدقة مع التحقق الجغرافي المباشر في جميع الفروع,Tüm şubelerde anlık konum doğrulamasıyla mesai giriş ve çıkışlarınızı doğru şekilde kaydedin.
 onboarding_slide2_title,Leave management and approvals,إدارة الإجازات والموافقات,İzin yönetimi ve onaylar
-onboarding_slide2_desc,"Submit and track leave and short leave requests, follow approval status and view your leave balance.",قدّم طلبات الإجازات والاستئذان وتابع حالة الموافقة ورصيد الإجازات المتبقي.
+onboarding_slide2_desc,Submit and track leave and short leave requests - follow approval status and view your leave balance. ,قدّم طلبات الإجازات والاستئذان وتابع حالة الموافقة ورصيد الإجازات المتبقي.,İzin ve kısa izin taleplerini gönderin ve takip edin; onay durumunu takip edin ve izin bakiyenizi görüntüleyin.
 onboarding_slide3_title,Flexible shift scheduling,جدولة مرنة للورديات,Esnek vardiya planlaması
 onboarding_slide3_desc,Organise work shifts easily and flexibly.,تنظيم ورديات العمل بسهولة ومرونة,Çalışma vardiyalarınızı kolay ve esnek şekilde planlayın.
 onboarding_slide4_title,Instant notifications and communication,إشعارات وتواصل فوري,Anlık bildirimler ve iletişim
@@ -259,7 +259,7 @@ this_branch_has_no_supervisor,This branch has no supervisor.,لا يوجد مش�
 admin_hint,App administrator with access to the CRM,مسؤول النظام، لديه صلاحية الوصول إلى CRM,CRM'e erişim yetkisi olan sistem yöneticisi
 hr_hint,Human resources staff with access to the CRM and HR oversight responsibilities.,الموارد البشرية، مع صلاحية الوصول إلى CRM والإشراف على شؤون HR,CRM'e erişim yetkisi olan ve insan kaynakları süreçlerini denetleyen İK personeli.
 supervisor_hint,A supervisor who can view their assigned employees and review their leave requests.,مشرف يمكنه الاطلاع على الموظفين التابعين له ومراجعة طلبات إجازاتهم,Kendisine bağlı çalışanları görüntüleyebilen ve izin taleplerini inceleyebilen ekip sorumlusu.
-sales_employee_hint,"A sales employee whose role determines request routing, such as sending leave requests to their supervisor.",موظف مبيعات، يحدد دوره آلية التعامل مع طلباته، مثل توجيه طلب الإجازة إلى المشرف
+sales_employee_hint,A sales employee whose role determines request routing- such as sending leave requests to their supervisor. ,موظف مبيعات، يحدد دوره آلية التعامل مع طلباته، مثل توجيه طلب الإجازة إلى المشرف,İzin taleplerini amirine göndermek gibi
 admin_employee_hint,Administrative employee,موظف إداري,İdari çalışan
 duty_employee_hint,An on-duty employee with permissions related to shift attendance.,موظف مناوب، لديه صلاحيات مرتبطة بتسجيل الحضور أثناء المناوبة,Nöbet sırasında mesai kaydıyla ilgili yetkilere sahip çalışan.
 sales_employee,Sales employee,موظف مبيعات,Satış çalışanı
@@ -425,4 +425,4 @@ hiring_date,hiring date,تاريخ التوظيف,işe alım tarihi
 
 attachment_required,attachment required,المرفق مطلوب,ek gerekli
 
-select_start_date_first,select start date first,حدد تاريخ البدء أولاً,önce başlangıç ​​tarihini seç
+select_start_date_first,select start date first,حدد تاريخ البدء أولاً,önce başlangıç tarihini seç

@@ -31,13 +31,13 @@ class OnBoardingPage extends StatefulWidget implements AutoRouteWrapper {
   @override
   State<OnBoardingPage> createState() => _OnBoardingPageState();
 }
-
+// onboarding_slide2_desc
 class _OnBoardingPageState extends OnBoardingPageBaseState {
   static const List<OnBoardingSlideConfig> _slides = [
     OnBoardingSlideConfig(
       isSplash: true,
       imagePath: AppAssets.imagesLogoPng,
-      titleKey: 'onboarding_splash_title',
+      titleKey: 'onboarding_splash_title' ,
       descriptionKey: 'onboarding_splash_desc',
       exitInterval: Interval(0.0, 0.2, curve: Curves.fastOutSlowIn),
       exitOffsetOverride: Offset(0.0, -1.0),
@@ -57,6 +57,7 @@ class _OnBoardingPageState extends OnBoardingPageBaseState {
       imagePath: AppAssets.imagesOnBoaringOnboarding2LeavesTransparentPng,
       titleKey: 'onboarding_slide2_title',
       descriptionKey: 'onboarding_slide2_desc',
+      replaceDash: true,
       enterInterval: Interval(0.2, 0.4, curve: Curves.fastOutSlowIn),
       exitInterval: Interval(0.4, 0.6, curve: Curves.fastOutSlowIn),
       imageEnterMultiplier: 3,

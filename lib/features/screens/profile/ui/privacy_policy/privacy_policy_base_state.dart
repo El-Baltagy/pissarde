@@ -6,11 +6,11 @@ abstract class PrivacyPolicyPageBaseState extends State<PrivacyPolicyPage> {
         (
           title: 'about_this_policy'.tr(),
           body: 'this_policy_explains_how_we_collect_use_and_protect_your_personal_data_when_you_use_the_attendance_app'
-              .tr(),
+              .tr().replaceAll('-', ','),
         ),
         (
           title: 'information_we_collect'.tr(),
-          body: 'we_collect_your_name_employee_code_phone_number_attendance_records_and_branch_location'.tr(),
+            body: 'we_collect_your_name_employee_code_phone_number_attendance_records_and_branch_location'.tr().replaceAll('-', ','),
         ),
         (
           title: 'how_we_use_information'.tr(),

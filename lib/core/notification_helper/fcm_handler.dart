@@ -22,7 +22,7 @@ class FcmHandler {
   static Future<String?> fcmToken() async {
     try {
       final token = await FirebaseMessaging.instance.getToken();
-      dev.log('FCM Token: $token');
+      // dev.log('FCM Token: $token');
       return token;
     } catch (e, stack) {
       dev.log('Error getting FCM token: $e', error: e, stackTrace: stack);

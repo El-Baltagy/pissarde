@@ -20,13 +20,14 @@ class OnBoardingSlideConfig {
   final double titleEnterMultiplier;
   final double titleExitMultiplier;
   final double descriptionExitMultiplier;
-  final bool isSplash;
+  final bool isSplash,replaceDash;
 
   const OnBoardingSlideConfig({
     required this.imagePath,
     required this.titleKey,
     required this.descriptionKey,
     this.enterInterval,
+    this.replaceDash=false,
     required this.exitInterval,
     this.enterOffsetOverride,
     this.exitOffsetOverride,
@@ -148,7 +149,7 @@ class OnBoardingSlideWidget extends StatelessWidget {
 
   Widget _buildDescription() {
     final text = Text(
-      config.descriptionKey.tr(),
+      config.descriptionKey.tr().replaceAll('-',config.replaceDash? ',':'-'),
       textAlign: TextAlign.center,
       style: AppTextStyles.font14Regular.copyWith(
         color: AppColors.lightTextSecondary,

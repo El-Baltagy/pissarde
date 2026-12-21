@@ -19,9 +19,8 @@ Future<void> main(List<String> args) async {
   final isCi = args.contains('--ci') ||
       (Platform.environment['CI']?.toLowerCase() == 'true');
   final setupCiOnly = args.contains('--setup-ci');
-  final isRelease = args.contains('--release');
-  final platform = _readArgValue(args, '--platform') ??
-      (isCi ? 'android' : _promptPlatform());
+  final hasActionArg = args.contains('--release') || args.contains('--patch');
+  final platformArg = _readArgValue(args, '--platform');
   final flavor = _readArgValue(args, '--flavor');
   final releaseVersion = _readArgValue(args, '--release-version');
 
@@ -30,7 +29,7 @@ Future<void> main(List<String> args) async {
     return;
   }
 
-  // 1. Ensure Shorebird CLI is installed
+  // 1. Ensure Shorebird CLI is installed first
   final shorebirdReady = await ensureShorebirdInstalled(isCi: isCi);
   if (!shorebirdReady) {
     exitCode = 1;
@@ -42,6 +41,21 @@ Future<void> main(List<String> args) async {
   if (!configured) {
     exitCode = 1;
     return;
+  }
+
+  // 3. Ask patch or release, then target platform
+  final isRelease = hasActionArg
+      ? args.contains('--release')
+      : (isCi ? false : _promptAction());
+  final platform = platformArg ?? (isCi ? 'android' : _promptPlatform());
+
+  // Resolve flavor if shorebird.yaml defines multiple flavors and --flavor wasn't passed
+  var selectedFlavor = flavor;
+  if ((selectedFlavor == null || selectedFlavor.isEmpty) && !isCi) {
+    final yamlFlavors = _readFlavorsFromShorebirdYaml();
+    if (yamlFlavors.isNotEmpty) {
+      selectedFlavor = _promptSelectFlavor(yamlFlavors);
+    }
   }
 
   // 3. Optionally generate GitHub Actions workflow if not present
@@ -61,8 +75,8 @@ Future<void> main(List<String> args) async {
     print('\n🚀 Running "shorebird $command $target"...');
     final cmdArgs = <String>[command, target];
 
-    if (flavor != null && flavor.isNotEmpty) {
-      cmdArgs.addAll(['--flavor', flavor]);
+    if (selectedFlavor != null && selectedFlavor.isNotEmpty) {
+      cmdArgs.addAll(['--flavor', selectedFlavor]);
     }
     if (!isRelease && releaseVersion != null && releaseVersion.isNotEmpty) {
       cmdArgs.addAll(['--release-version', releaseVersion]);
@@ -74,6 +88,26 @@ Future<void> main(List<String> args) async {
     final exit = await _runShorebird(cmdArgs, inheritStdio: true);
     if (exit != 0) {
       print('\x1B[31m❌ "shorebird $command $target" failed with exit code $exit.\x1B[0m');
+      if (!isRelease && !isCi) {
+        stdout.write(
+          '\n💡 If no release exists yet for $target, you must create one first.\n'
+          '👉 Run "shorebird release $target" now? (y/n): ',
+        );
+        final runRelease = stdin.readLineSync()?.trim().toLowerCase();
+        if (runRelease == 'y') {
+          final releaseArgs = <String>['release', target];
+          if (selectedFlavor != null && selectedFlavor.isNotEmpty) {
+            releaseArgs.addAll(['--flavor', selectedFlavor]);
+          }
+          final releaseExit = await _runShorebird(releaseArgs, inheritStdio: true);
+          if (releaseExit == 0) {
+            print('\x1B[32m✅ "shorebird release $target" completed successfully!\x1B[0m');
+            continue;
+          }
+          exitCode = releaseExit;
+          return;
+        }
+      }
       exitCode = exit;
       return;
     }
@@ -174,14 +208,140 @@ Future<bool> ensureShorebirdConfigured({bool isCi = false}) async {
   }
 
   print('⚙️ Initializing Shorebird in project...');
-  final initExit = await _runShorebird(['init'], inheritStdio: true);
+  final detectedFlavors = _detectProjectFlavors();
+  var isMultiFlavored = false;
+
+  if (detectedFlavors.isNotEmpty) {
+    print('\n🔍 Detected flavors in project: ${detectedFlavors.join(', ')}');
+    print('How would you like to configure Shorebird?');
+    print('  1) Single app (create only one Shorebird app)');
+    print('  2) Multi-flavored app (create Shorebird app per flavor)');
+    stdout.write('👉 Choice [1-2]: ');
+    final modeChoice = stdin.readLineSync()?.trim();
+    isMultiFlavored = modeChoice == '2';
+  } else {
+    print('\n📱 No product flavors detected — creating a single Shorebird app.');
+    stdout.write('👉 Is your app multi-flavored anyway? (y/n, default n): ');
+    final multiAnswer = stdin.readLineSync()?.trim().toLowerCase();
+    isMultiFlavored = multiAnswer == 'y';
+  }
+
+  final initArgs = <String>['init'];
+  if (!isMultiFlavored) {
+    stdout.write('👉 App display name (press Enter for default): ');
+    final displayName = stdin.readLineSync()?.trim();
+    if (displayName != null && displayName.isNotEmpty) {
+      initArgs.addAll(['--display-name', displayName]);
+    }
+  } else {
+    print('ℹ️ Shorebird init will register apps for your configured flavors.');
+  }
+
+  final initExit = await _runShorebird(initArgs, inheritStdio: true);
   if (initExit != 0 || !yamlFile.existsSync()) {
     print('\x1B[31m❌ "shorebird init" did not complete or shorebird.yaml was not created.\x1B[0m');
     return false;
   }
 
+  if (!isMultiFlavored) {
+    _stripFlavorsIfSingleApp(yamlFile);
+  }
+
   print('\x1B[32m✅ Shorebird configured (shorebird.yaml created).\x1B[0m');
   return true;
+}
+
+/// Detects flavors from `android/app/build.gradle*` or `lib/main_*.dart`.
+List<String> _detectProjectFlavors() {
+  final flavors = <String>{};
+
+  for (final path in ['android/app/build.gradle.kts', 'android/app/build.gradle']) {
+    final file = File(path);
+    if (!file.existsSync()) continue;
+    final content = file.readAsStringSync();
+    final blockMatch = RegExp(r'productFlavors\s*\{([\s\S]*?)\n\s*\}').firstMatch(content);
+    if (blockMatch != null) {
+      final block = blockMatch.group(1) ?? '';
+      for (final m in RegExp(r'(?:create\("([a-zA-Z0-9_]+)"\)|([a-zA-Z0-9_]+)\s*\{)').allMatches(block)) {
+        final name = m.group(1) ?? m.group(2);
+        if (name != null && name.isNotEmpty) flavors.add(name);
+      }
+    }
+  }
+
+  final libDir = Directory('lib');
+  if (libDir.existsSync()) {
+    for (final entity in libDir.listSync()) {
+      if (entity is File) {
+        final name = entity.uri.pathSegments.last;
+        final match = RegExp(r'^main_([a-zA-Z0-9_]+)\.dart$').firstMatch(name);
+        if (match != null) {
+          flavors.add(match.group(1)!);
+        }
+      }
+    }
+  }
+
+  return flavors.toList();
+}
+
+/// Reads flavor keys from `shorebird.yaml` if a `flavors:` section exists.
+List<String> _readFlavorsFromShorebirdYaml() {
+  final file = File('shorebird.yaml');
+  if (!file.existsSync()) return [];
+  final lines = file.readAsLinesSync();
+  final flavors = <String>[];
+  var inFlavors = false;
+  for (final line in lines) {
+    final trimmed = line.trim();
+    if (trimmed.isEmpty || trimmed.startsWith('#')) continue;
+    if (trimmed == 'flavors:') {
+      inFlavors = true;
+      continue;
+    }
+    if (inFlavors) {
+      if (!line.startsWith(' ') && !line.startsWith('\t')) break;
+      final keyMatch = RegExp(r'^\s+([a-zA-Z0-9_-]+)\s*:').firstMatch(line);
+      if (keyMatch != null) {
+        flavors.add(keyMatch.group(1)!);
+      }
+    }
+  }
+  return flavors;
+}
+
+String? _promptSelectFlavor(List<String> flavors) {
+  print('\n🎯 Multiple flavors found in shorebird.yaml:');
+  for (var i = 0; i < flavors.length; i++) {
+    print('  ${i + 1}) ${flavors[i]}');
+  }
+  stdout.write('👉 Select flavor [1-${flavors.length}] (or Enter for default): ');
+  final raw = stdin.readLineSync()?.trim();
+  if (raw == null || raw.isEmpty) return null;
+  final idx = int.tryParse(raw);
+  if (idx != null && idx >= 1 && idx <= flavors.length) {
+    return flavors[idx - 1];
+  }
+  return null;
+}
+
+void _stripFlavorsIfSingleApp(File yamlFile) {
+  final lines = yamlFile.readAsLinesSync();
+  final idx = lines.indexWhere((l) => l.trim() == 'flavors:');
+  if (idx == -1) return;
+  final kept = <String>[];
+  for (var i = 0; i < lines.length; i++) {
+    if (i == idx) {
+      i++;
+      while (i < lines.length && (lines[i].startsWith(' ') || lines[i].startsWith('\t'))) {
+        i++;
+      }
+      i--;
+      continue;
+    }
+    kept.add(lines[i]);
+  }
+  yamlFile.writeAsStringSync('${kept.join('\n')}\n');
 }
 
 /// Generates `.github/workflows/shorebird-patch.yml` for automated OTA patches.
@@ -307,8 +467,17 @@ String? _readArgValue(List<String> args, String prefix) {
   return null;
 }
 
+bool _promptAction() {
+  print('\nWhat would you like to run?');
+  print('  1) patch (OTA update - default)');
+  print('  2) release (new binary build)');
+  stdout.write('👉 Choice [1-2]: ');
+  final choice = stdin.readLineSync()?.trim();
+  return choice == '2';
+}
+
 String _promptPlatform() {
-  print('Select target platform:');
+  print('\nSelect target platform:');
   print('  1) android (default)');
   print('  2) ios');
   print('  3) all');

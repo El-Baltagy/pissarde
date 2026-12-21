@@ -118,3 +118,4 @@ flutter:
     - assets/images/
     - assets/images/on_boaring/
     - assets/mock_data/
+    - shorebird.yaml

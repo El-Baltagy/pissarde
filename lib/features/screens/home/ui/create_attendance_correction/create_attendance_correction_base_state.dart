@@ -41,7 +41,7 @@ abstract class CreateAttendanceCorrectionPageBaseState
 
   String _formatTime12Hour(TimeOfDay time) {
     final dt = DateTime(2000, 1, 1, time.hour, time.minute);
-    return DateFormat('h:mm a').format(dt);
+    return DateFormat('h:mm a',context.locale.languageCode).format(dt);
   }
 
   String _formatTime24Hour(TimeOfDay time) =>
@@ -67,11 +67,15 @@ abstract class CreateAttendanceCorrectionPageBaseState
       context: context,
       initialTime: initialTime,
       builder: (context, child) {
-        return MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            alwaysUse24HourFormat: false,
+        return Localizations.override(
+          context: context,
+          delegates: const [Force12HourDelegate()],
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              alwaysUse24HourFormat: false,
+            ),
+            child: child!,
           ),
-          child: child!,
         );
       },
     );

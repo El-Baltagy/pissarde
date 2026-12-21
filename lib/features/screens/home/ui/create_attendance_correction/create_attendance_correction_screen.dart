@@ -18,6 +18,8 @@ import 'package:newf/features/screens/home/ui/create_attendance_correction/widge
 import 'package:newf/features/screens/home/ui/create_attendance_correction/widgets/correction_reason_input_widget.dart';
 import 'package:newf/features/screens/home/ui/create_attendance_correction/widgets/correction_submit_button_widget.dart';
 
+import '../../../../../core/localization/localized12hr.dart';
+
 part 'create_attendance_correction_base_state.dart';
 
 @RoutePage()

@@ -8,7 +8,7 @@ import 'dart:io';
 /// Options:
 ///   --patch               Create an OTA patch (default)
 ///   --release             Create a new Shorebird release
-///   --platform=<target>   android | ios | all (default: android)
+///   --platform=<target>   android (non-macOS) | ios (macOS) (default: current OS target)
 ///   --flavor=<flavor>     Optional Flutter flavor
 ///   --release-version=<v> Optional release version for patch (e.g. 2.0.4+14)
 ///   --setup-ci            Generate .github/workflows/shorebird-patch.yml
@@ -54,7 +54,23 @@ Future<void> main(List<String> args) async {
   final isRelease = hasActionArg
       ? args.contains('--release')
       : (isCi ? false : _promptAction());
-  final platform = platformArg ?? (isCi ? 'android' : _promptPlatform());
+  final allowedPlatform = Platform.isMacOS ? 'ios' : 'android';
+  String platform;
+  if (platformArg != null && platformArg.isNotEmpty) {
+    final normalized = platformArg.toLowerCase();
+    if (normalized != allowedPlatform) {
+      print(
+        '\x1B[31m❌ Platform "$platformArg" is disabled on '
+        '${Platform.isMacOS ? 'macOS' : Platform.operatingSystem}. '
+        'Only "$allowedPlatform" is allowed.\x1B[0m',
+      );
+      exitCode = 1;
+      return;
+    }
+    platform = normalized;
+  } else {
+    platform = isCi ? allowedPlatform : _promptPlatform();
+  }
 
   // Resolve flavor if shorebird.yaml defines multiple flavors and --flavor wasn't passed
   var selectedFlavor = flavor;
@@ -562,19 +578,45 @@ bool _promptAction() {
   return choice == '2';
 }
 
+String _strikethrough(String text) => '\x1B[2;9m$text\x1B[0m';
+
 String _promptPlatform() {
+  final isMac = Platform.isMacOS;
+  final activePlatform = isMac ? 'ios' : 'android';
+  final activeChoice = isMac ? '2' : '1';
+
   print('\nSelect target platform:');
-  print('  1) android (default)');
-  print('  2) ios');
-  print('  3) all');
-  stdout.write('👉 Choice [1-3]: ');
-  final choice = stdin.readLineSync()?.trim();
-  switch (choice) {
-    case '2':
-      return 'ios';
-    case '3':
-      return 'all';
-    default:
-      return 'android';
+  if (isMac) {
+    print('  ${_strikethrough('1) android (disabled on macOS)')}');
+    print('  2) ios (default)');
+    print('  ${_strikethrough('3) all (disabled on macOS)')}');
+  } else {
+    print('  1) android (default)');
+    print('  ${_strikethrough('2) ios (disabled - macOS only)')}');
+    print('  ${_strikethrough('3) all (disabled - macOS only)')}');
+  }
+
+  while (true) {
+    stdout.write('👉 Choice [$activeChoice] (Enter for $activePlatform): ');
+    final raw = stdin.readLineSync();
+    if (raw == null) return activePlatform;
+    final choice = raw.trim();
+    if (choice.isEmpty || choice == activeChoice) {
+      return activePlatform;
+    }
+    if (choice == '1' || choice == '2' || choice == '3') {
+      final disabledName = switch (choice) {
+        '1' => 'android',
+        '2' => 'ios',
+        _ => 'all',
+      };
+      print(
+        '⚠️ "$disabledName" is disabled on '
+        '${isMac ? 'macOS' : Platform.operatingSystem}. '
+        'Choose $activeChoice ($activePlatform) or press Enter.',
+      );
+    } else {
+      print('⚠️ Invalid choice. Choose $activeChoice ($activePlatform) or press Enter.');
+    }
   }
 }

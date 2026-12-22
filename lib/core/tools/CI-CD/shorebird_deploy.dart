@@ -36,14 +36,21 @@ Future<void> main(List<String> args) async {
     return;
   }
 
-  // 2. Ensure Shorebird is authenticated & initialized (shorebird.yaml exists)
+  // 2. Ensure Shorebird is authenticated (even if shorebird.yaml already exists)
+  final authenticated = await ensureShorebirdAuthenticated(isCi: isCi);
+  if (!authenticated) {
+    exitCode = 1;
+    return;
+  }
+
+  // 3. Ensure Shorebird is initialized (shorebird.yaml exists)
   final configured = await ensureShorebirdConfigured(isCi: isCi);
   if (!configured) {
     exitCode = 1;
     return;
   }
 
-  // 3. Ask patch or release, then target platform
+  // 4. Ask patch or release, then target platform
   final isRelease = hasActionArg
       ? args.contains('--release')
       : (isCi ? false : _promptAction());
@@ -155,7 +162,7 @@ Future<bool> ensureShorebirdInstalled({bool isCi = false}) async {
         '-c',
         "curl --proto '=https' --tlsv1.2 https://raw.githubusercontent.com/shorebirdtech/install/main/install.sh -sSf | sh",
       ],
-      runInShell: true,
+      runInShell: false,
       mode: ProcessStartMode.inheritStdio,
     );
     installExit = await process.exitCode;
@@ -171,11 +178,51 @@ Future<bool> ensureShorebirdInstalled({bool isCi = false}) async {
     return true;
   }
 
-  print('⚠️ Shorebird installed, but not yet visible in PATH. Restart your terminal or add ${_shorebirdBinDir()} to PATH.');
+  if (Platform.isMacOS || Platform.isLinux) {
+    final shellRc = Platform.isMacOS ? '~/.zshrc' : '~/.bashrc';
+    print(
+      '⚠️ Shorebird installed, but not yet visible in PATH. '
+      'Add `export PATH="\$HOME/.shorebird/bin:\$PATH"` to $shellRc and restart your terminal.',
+    );
+  } else {
+    print('⚠️ Shorebird installed, but not yet visible in PATH. Restart your terminal or add ${_shorebirdBinDir()} to PATH.');
+  }
   return false;
 }
 
-/// Checks if `shorebird.yaml` exists and Shorebird auth is configured.
+/// Checks if Shorebird is authenticated on the current machine; prompts to log in if not.
+Future<bool> ensureShorebirdAuthenticated({bool isCi = false}) async {
+  print('🔐 Checking Shorebird login status...');
+  if (await _isShorebirdAuthenticated()) {
+    print('✅ Shorebird is logged in.');
+    return true;
+  }
+
+  if (isCi) {
+    print('\x1B[31m❌ Not authenticated with Shorebird. Set SHOREBIRD_TOKEN (run "shorebird login:ci" locally).\x1B[0m');
+    return false;
+  }
+
+  print('⚠️ You are not logged in to Shorebird on this machine.');
+  stdout.write('👉 Run "shorebird login" now? (Y/n): ');
+  final confirm = stdin.readLineSync()?.trim().toLowerCase() ?? '';
+  if (confirm == 'n' || confirm == 'no') {
+    print('🛑 Login cancelled.');
+    return false;
+  }
+
+  print('🔑 Logging in to Shorebird...');
+  final loginExit = await _runShorebird(['login'], inheritStdio: true);
+  if (loginExit != 0) {
+    print('\x1B[31m❌ Shorebird login failed (exit code $loginExit).\x1B[0m');
+    return false;
+  }
+
+  print('\x1B[32m✅ Shorebird login completed.\x1B[0m');
+  return true;
+}
+
+/// Checks if `shorebird.yaml` exists and initializes Shorebird if missing.
 Future<bool> ensureShorebirdConfigured({bool isCi = false}) async {
   final yamlFile = File('shorebird.yaml');
   if (yamlFile.existsSync()) {
@@ -189,22 +236,11 @@ Future<bool> ensureShorebirdConfigured({bool isCi = false}) async {
     return false;
   }
 
-  stdout.write('👉 Log in (if needed) and run "shorebird init" now? (y/n): ');
+  stdout.write('👉 Run "shorebird init" now? (y/n): ');
   final confirm = stdin.readLineSync()?.trim().toLowerCase();
   if (confirm != 'y') {
     print('🛑 Configuration cancelled.');
     return false;
-  }
-
-  // Check login status; run `shorebird login` if needed
-  final whoamiExit = await _runShorebird(['whoami'], inheritStdio: false);
-  if (whoamiExit != 0) {
-    print('🔑 Logging in to Shorebird...');
-    final loginExit = await _runShorebird(['login'], inheritStdio: true);
-    if (loginExit != 0) {
-      print('\x1B[31m❌ Shorebird login failed.\x1B[0m');
-      return false;
-    }
   }
 
   print('⚙️ Initializing Shorebird in project...');
@@ -402,11 +438,25 @@ jobs:
 }
 
 String _shorebirdBinDir() {
-  final home = Platform.environment['USERPROFILE'] ??
-      Platform.environment['HOME'] ??
-      '';
+  final home = Platform.isWindows
+      ? (Platform.environment['USERPROFILE'] ??
+          Platform.environment['HOME'] ??
+          '')
+      : (Platform.environment['HOME'] ??
+          Platform.environment['USERPROFILE'] ??
+          '');
   final sep = Platform.pathSeparator;
   return '$home$sep.shorebird${sep}bin';
+}
+
+String _shorebirdExecutable() {
+  if (!Platform.isWindows) {
+    final fullPath = '${_shorebirdBinDir()}${Platform.pathSeparator}shorebird';
+    if (File(fullPath).existsSync()) {
+      return fullPath;
+    }
+  }
+  return 'shorebird';
 }
 
 Map<String, String> _envWithShorebird() {
@@ -414,7 +464,11 @@ Map<String, String> _envWithShorebird() {
   final binDir = _shorebirdBinDir();
   if (Directory(binDir).existsSync()) {
     final sep = Platform.isWindows ? ';' : ':';
-    env['PATH'] = '$binDir$sep${env['PATH'] ?? ''}';
+    final currentPath = env['PATH'] ?? '';
+    final pathEntries = currentPath.split(sep);
+    if (!pathEntries.contains(binDir)) {
+      env['PATH'] = '$binDir$sep$currentPath';
+    }
   }
   return env;
 }
@@ -422,9 +476,9 @@ Map<String, String> _envWithShorebird() {
 Future<bool> _isShorebirdAvailable() async {
   try {
     final res = await Process.run(
-      'shorebird',
+      _shorebirdExecutable(),
       ['--version'],
-      runInShell: true,
+      runInShell: Platform.isWindows,
       environment: _envWithShorebird(),
     );
     return res.exitCode == 0;
@@ -433,25 +487,57 @@ Future<bool> _isShorebirdAvailable() async {
   }
 }
 
+Future<bool> _isShorebirdAuthenticated() async {
+  final statusRes = await _runShorebirdCapture(['auth', 'status']);
+  final statusOut = '${statusRes.stdout}\n${statusRes.stderr}'.toLowerCase();
+
+  final isUnknownCommand = statusRes.exitCode == 64 ||
+      statusOut.contains('could not find a command') ||
+      statusOut.contains('unknown command');
+
+  if (!isUnknownCommand) {
+    if (statusRes.exitCode != 0) return false;
+    return !statusOut.contains('not logged in') &&
+        !statusOut.contains('no credential') &&
+        !statusOut.contains('no active credential');
+  }
+
+  // Fallback for older Shorebird CLI versions that use `shorebird whoami`
+  final whoamiRes = await _runShorebirdCapture(['whoami']);
+  final whoamiOut = '${whoamiRes.stdout}\n${whoamiRes.stderr}'.toLowerCase();
+  if (whoamiRes.exitCode != 0) return false;
+  return !whoamiOut.contains('not logged in');
+}
+
+Future<ProcessResult> _runShorebirdCapture(List<String> args) {
+  return Process.run(
+    _shorebirdExecutable(),
+    args,
+    runInShell: Platform.isWindows,
+    environment: _envWithShorebird(),
+  );
+}
+
 Future<int> _runShorebird(
   List<String> args, {
   required bool inheritStdio,
 }) async {
   final env = _envWithShorebird();
+  final executable = _shorebirdExecutable();
   if (inheritStdio) {
     final process = await Process.start(
-      'shorebird',
+      executable,
       args,
-      runInShell: true,
+      runInShell: Platform.isWindows,
       environment: env,
       mode: ProcessStartMode.inheritStdio,
     );
     return await process.exitCode;
   } else {
     final res = await Process.run(
-      'shorebird',
+      executable,
       args,
-      runInShell: true,
+      runInShell: Platform.isWindows,
       environment: env,
     );
     return res.exitCode;

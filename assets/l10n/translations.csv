@@ -29,7 +29,7 @@ gps_you_distance,You (18 m),أنت (18 م),Siz (18 m)
 gps_accuracy,GPS accuracy: 4 metres,دقة GPS: 4 أمتار,GPS doğruluğu: 4 metre
 gps_allowed_range,Allowed range: 150 metres,النطاق المسموح: 150 متراً,İzin verilen mesafe: 150 metre
 gps_current_distance,Current distance: 18 metres,المسافة الحالية: 18 متراً,Mevcut mesafe: 18 metre
-current_status_attendance_time,  Checked in at 08:14 AM,  تم تسجيل الحضور الساعة 08:14 ص,  Mesai girişiniz saat 08:14'te kaydedildi.
+current_status_attendance_time,Checked in at 08:14 AM,تم تسجيل الحضور الساعة 08:14 ص,Mesai girişiniz saat 08:14'te kaydedildi.
 btn_request_correction,Request attendance correction,طلب تصحيح الحضور والانصراف,Mesai kaydı düzeltme talebi oluştur
 btn_request_permission,Request short leave,طلب استئذان,Kısa süreli izin talep et
 weekly_summary_title,Weekly performance summary,ملخص الأداء الأسبوعي,Haftalık performans özeti
@@ -207,15 +207,15 @@ privacy_policy,Privacy policy,سياسة الخصوصية,Gizlilik politikası
 last_updated,Last updated,آخر تحديث,Son güncelleme
 january_1_2026,1 January 2026,1 يناير 2026,1 Ocak 2026
 about_this_policy,About this policy,حول هذه السياسة,Bu politika hakkında
-this_policy_explains_how_we_collect_use_and_protect_your_personal_data_when_you_use_the_attendance_app,This policy explains how we collect  use and protect your personal data when you use the attendance app. ,توضح هذه السياسة كيفية جمع بياناتك الشخصية واستخدامها وحمايتها عند استخدام تطبيق الحضور والانصراف,Bu politika- katılım uygulamasını kullandığınızda kişisel verilerinizi nasıl topladığımızı- kullandığımızı ve koruduğumuzu açıklamaktadır.
+this_policy_explains_how_we_collect_use_and_protect_your_personal_data_when_you_use_the_attendance_app,This policy explains how we collect  use and protect your personal data when you use the attendance app.,توضح هذه السياسة كيفية جمع بياناتك الشخصية واستخدامها وحمايتها عند استخدام تطبيق الحضور والانصراف,Bu politika- katılım uygulamasını kullandığınızda kişisel verilerinizi nasıl topladığımızı- kullandığımızı ve koruduğumuzu açıklamaktadır.
 information_we_collect,Information we collect,المعلومات التي نجمعها,Topladığımız bilgiler
-we_collect_your_name_employee_code_phone_number_attendance_records_and_branch_location, We collect your name - employee code and phone number,نقوم بجمع اسمك و رمز الموظف ورقم الهاتف,Adınızı, çalışan kodunuzu- telefon numaranızı- yoklama kayıtlarınızı ve şube konumunuzu topluyoruz
+we_collect_your_name_employee_code_phone_number_attendance_records_and_branch_location,We collect your name - employee code and phone number,نقوم بجمع اسمك و رمز الموظف ورقم الهاتف,Adınızı, çalışan kodunuzu- telefon numaranızı- yoklama kayıtlarınızı ve şube konumunuzu topluyoruz
 how_we_use_information,How we use information,كيف نستخدم المعلومات,Bilgileri nasıl kullanıyoruz?
-your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports, Your data is used to manage shifts  record check-in and check-out times  and generate attendance reports. ,يتم استخدام بياناتك لإدارة الورديات وتسجيل أوقات تسجيل الوصول والمغادرة وإنشاء تقارير الحضور.,Verileriniz vardiya kaydı giriş ve çıkış zamanlarını yönetmek ve katılım raporları oluşturmak için kullanılır.
+your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports,Your data is used to manage shifts  record check-in and check-out times  and generate attendance reports.,يتم استخدام بياناتك لإدارة الورديات وتسجيل أوقات تسجيل الوصول والمغادرة وإنشاء تقارير الحضور.,Verileriniz vardiya kaydı giriş ve çıkış zamanlarını yönetmek ve katılım raporları oluşturmak için kullanılır.
 data_security,Data security,أمن البيانات,Veri güvenliği
 your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel,Your data is stored securely encrypted in transit and accessible only to authorised personnel,تُخزّن بياناتك بشكل آمن، وتُشفّر أثناء النقل، ولا يمكن الوصول إليها إلا من قِبل الأشخاص المصرّح لهم بذلك,Verileriniz aktarım sırasında güvenli bir şekilde şifrelenerek saklanır ve yalnızca yetkili personel tarafından erişilebilir
 your_rights,Your rights,حقوقك,Haklarınız
-you_may_request_access_correction_or_deletion_of_your_personal_data_by_contacting_your_administrator, You may request access to  correction of or deletion of your personal data by contacting your administrator.,يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها بالتواصل مع مسؤول النظام,Yöneticinizle iletişime geçerek kişisel verilerinizin düzeltilmesine veya silinmesine erişim talebinde bulunabilirsiniz.
+you_may_request_access_correction_or_deletion_of_your_personal_data_by_contacting_your_administrator,You may request access to  correction of or deletion of your personal data by contacting your administrator.,يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها بالتواصل مع مسؤول النظام,Yöneticinizle iletişime geçerek kişisel verilerinizin düzeltilmesine veya silinmesine erişim talebinde bulunabilirsiniz.
 contact_us,Contact us,تواصل معنا,Bize ulaşın
 for_questions_about_this_policy_please_contact_your_branch_manager_or_system_administrator,For questions about this policy  please contact your branch manager or system administrator.,للاستفسار عن هذه السياسة، يرجى التواصل مع مدير الفرع أو مسؤول النظام,Bu politikaya ilişkin sorularınız için lütfen şube yöneticiniz veya sistem yöneticiniz ile iletişime geçin.
 notifications_title,Notifications,الإشعارات,Bildirimler
@@ -241,7 +241,7 @@ onboarding_skip,Skip,تخطّي,Atla
 onboarding_slide1_title,Smart attendance and location verification,الحضور الذكي والتحقق الجغرافي,Akıllı mesai takibi ve konum doğrulama
 onboarding_slide1_desc,Record check-in and check-out accurately with real-time location verification across all branches.,تسجيل الحضور والانصراف بدقة مع التحقق الجغرافي المباشر في جميع الفروع,Tüm şubelerde anlık konum doğrulamasıyla mesai giriş ve çıkışlarınızı doğru şekilde kaydedin.
 onboarding_slide2_title,Leave management and approvals,إدارة الإجازات والموافقات,İzin yönetimi ve onaylar
-onboarding_slide2_desc,Submit and track leave and short leave requests - follow approval status and view your leave balance. ,قدّم طلبات الإجازات والاستئذان وتابع حالة الموافقة ورصيد الإجازات المتبقي.,İzin ve kısa izin taleplerini gönderin ve takip edin; onay durumunu takip edin ve izin bakiyenizi görüntüleyin.
+onboarding_slide2_desc,Submit and track leave and short leave requests - follow approval status and view your leave balance.,قدّم طلبات الإجازات والاستئذان وتابع حالة الموافقة ورصيد الإجازات المتبقي.,İzin ve kısa izin taleplerini gönderin ve takip edin; onay durumunu takip edin ve izin bakiyenizi görüntüleyin.
 onboarding_slide3_title,Flexible shift scheduling,جدولة مرنة للورديات,Esnek vardiya planlaması
 onboarding_slide3_desc,Organise work shifts easily and flexibly.,تنظيم ورديات العمل بسهولة ومرونة,Çalışma vardiyalarınızı kolay ve esnek şekilde planlayın.
 onboarding_slide4_title,Instant notifications and communication,إشعارات وتواصل فوري,Anlık bildirimler ve iletişim
@@ -259,7 +259,7 @@ this_branch_has_no_supervisor,This branch has no supervisor.,لا يوجد مش�
 admin_hint,App administrator with access to the CRM,مسؤول النظام، لديه صلاحية الوصول إلى CRM,CRM'e erişim yetkisi olan sistem yöneticisi
 hr_hint,Human resources staff with access to the CRM and HR oversight responsibilities.,الموارد البشرية، مع صلاحية الوصول إلى CRM والإشراف على شؤون HR,CRM'e erişim yetkisi olan ve insan kaynakları süreçlerini denetleyen İK personeli.
 supervisor_hint,A supervisor who can view their assigned employees and review their leave requests.,مشرف يمكنه الاطلاع على الموظفين التابعين له ومراجعة طلبات إجازاتهم,Kendisine bağlı çalışanları görüntüleyebilen ve izin taleplerini inceleyebilen ekip sorumlusu.
-sales_employee_hint,A sales employee whose role determines request routing- such as sending leave requests to their supervisor. ,موظف مبيعات، يحدد دوره آلية التعامل مع طلباته، مثل توجيه طلب الإجازة إلى المشرف,İzin taleplerini amirine göndermek gibi
+sales_employee_hint,A sales employee whose role determines request routing- such as sending leave requests to their supervisor.,موظف مبيعات، يحدد دوره آلية التعامل مع طلباته، مثل توجيه طلب الإجازة إلى المشرف,İzin taleplerini amirine göndermek gibi
 admin_employee_hint,Administrative employee,موظف إداري,İdari çalışan
 duty_employee_hint,An on-duty employee with permissions related to shift attendance.,موظف مناوب، لديه صلاحيات مرتبطة بتسجيل الحضور أثناء المناوبة,Nöbet sırasında mesai kaydıyla ilgili yetkilere sahip çalışan.
 sales_employee,Sales employee,موظف مبيعات,Satış çalışanı
@@ -297,7 +297,7 @@ no_attendance_history,No attendance history,لا توجد سجلات حضور و
 requested_check_in,Requested check-in time,وقت الحضور المطلوب,Talep edilen mesai giriş saati
 requested_check_out,Requested check-out time,وقت الانصراف المطلوب,Talep edilen mesai çıkış saati
 no_attendance_corrections,No attendance correction requests,لا توجد طلبات تصحيح الحضور والانصراف,Mesai kaydı düzeltme talebi yok
-verify,Verify,تحقق,Doğrula
+verify,Verify,تحقق,Doğrulamak
 branch_id,Branch ID,معرّف الفرع,Şube kimliği
 branch_token,Branch token,رمز الفرع,Şube belirteci
 valid,Valid,صالح,Geçerli
@@ -314,7 +314,7 @@ open_session,Open session,جلسة مفتوحة,Açık oturum
 closed_session,Closed session,جلسة مغلقة,Kapalı oturum
 grace_period,Grace period,فترة السماح,Tolerans süresi
 please_select_check_in_first,Please select a check-in record first.,يرجى تحديد تسجيل الحضور أولاً,Lütfen önce bir mesai giriş kaydı seçin.
-check_out_time_must_be_after_check_in_time,Check-out time must be after check-in time.,يجب أن يكون وقت الانصراف بعد وقت الحضور,"Mesai çıkış saati
+check_out_time_must_be_after_check_in_time,Check-out time must be after check-in time.,يجب أن يكون وقت الانصراف بعد وقت الحضور,Mesai çıkış saati
 scan_branch_qr_code_to_verify_validity,Scan the branch QR code to verify its validity.,مسح رمز QR الخاص بالفرع للتحقق من صحته,Geçerliliğini doğrulamak için şubenin QR kodunu tarayın.
 scan_qr_code,Scan QR code,مسح رمز QR,QR kodunu tara
 verify,Verify,تحقق,Doğrulamak
@@ -342,9 +342,9 @@ location_permission_denied_please_grant_location_access_from_app_settings,Locati
 you_r_status_is_checked_in,you'r status is checked in,تم تسجيل الدخول بالفعل,durumunuz kontrol edildi
 you_r_status_is_checked_out,you'r status is checked out,تم تسجيل الانصراف بالفعل,durumunuz kontrol edildi
 all_branches,all branches,جميع الفروع,tüm şubeler
-branch_status_title,Today's branch status,حالة الفرع اليوم ,Şubenin bugünkü durumu
+branch_status_title,Today's branch status,حالة الفرع اليوم,Şubenin bugünkü durumu
 total_employees,total employees,إجمالي الموظفين,toplam çalışan
-the_password_must_be_at_least_8_characters,P.W must be at least 8 characters, كلمة المرور من 8 أحرف على الأقل,şifre en az 8 karakter olmalıdır
+the_password_must_be_at_least_8_characters,P.W must be at least 8 characters,كلمة المرور من 8 أحرف على الأقل,şifre en az 8 karakter olmalıdır
 warehouse,warehouse,مستودع,depo
 laboratory,laboratory,معمل,laboratuvar
 driver,driver,سائق,sürücü
@@ -355,18 +355,15 @@ enter_your_password_to_confirm,Enter your password,أدخل كلمة المرو�
 account_deleted_successfully,Account deleted successfully,تم حذف الحساب بنجاح,Hesap başarıyla silindi
 btn_check_in_gps,Check in (GPS),تسجيل الحضور (GPS),Mesai girişini kaydet (GPS)
 btn_check_out_gps,Check out (GPS),تسجيل الانصراف (GPS),Mesai çıkışını kaydet (GPS)
-current_status_not_checked_in, Not checked in, لم يتم تسجيل الحضور, Mesai girişiniz kaydedilmedi.
+current_status_not_checked_in,Not checked in,لم يتم تسجيل الحضور,Mesai girişiniz kaydedilmedi.
 status_checked_in,Checked in,تم تسجيل الحضور,Mesai girişi kaydedildi
 status_checked_out,Checked out,تم تسجيل الانصراف,Mesai çıkışı kaydedildi
 status_not_checked_in,Not checked in,لم يتم تسجيل الحضور,Mesai girişi kaydedilmedi
-
 year,Year,سنة,Yıl
 from_month,From month,من الشهر,Aydan itibaren
 to_month,To month,الى الشهر,aya kadar
-
 please_select_year_first,Please select year first,الرجاء تحديد السنة أولا,Lütfen önce yılı seçin
 please_select_from_month_first,Please select from month first,يرجى الاختيار من الشهر الأول,Lütfen ilk aydan itibaren seçim yapın
-
 no_holidays_found,no holidays found,لم يتم العثور على أيام العطل,tatil bulunamadı
 check_in_out,check in/out,تسجيل الحضور/الانصراف,Çıkış/katılım kaydı
 send_notification,Send Notification,إرسال الإخطار,Bildirim Gönder
@@ -376,31 +373,22 @@ notification_body,Notification Body,نص الإخطار,Bildirim Kuruluşu
 notification_sent_successfully,Notification sent successfully,تم إرسال الإشعار بنجاح,Bildirim başarıyla gönderildi
 please_select_a_target,Please select a target,الرجاء تحديد الهدف,Lütfen bir hedef seçin
 all_employees,All Employees,جميع الموظفين,Tüm Çalışanlar
-
 checkin_window_start_minutes,checkin window start minutes,بدايه نافذة تسجيل الحضور,check-in penceresi başlangıç ​​dakikaları
 checkin_window_end_minutes,checkin window end minutes,نهاية نافذة تسجيل الحضور,check-in penceresinin bitiş dakikası
 minutes_before_shift,minutes before shift,دقائق قبل الورديه,vardiyadan dakikalar önce
 minutes_after_shift,minutes after shift,دقائق بعد الورديه,vardiyadan dakikalar sonra
-
 minutes,minutes,دقائق,dakika
-
-
 leave_hours,leave hours,عدد ساعات المغادره,izin saatleri
-
 leave_hours_required,leave hours required,ساعات الإجازة المطلوبة,gerekli izin saatleri
  unit_hours,unit hours,ساعات الإجازة,birim saat
 unit_days,unit days,أيام الإجازة,birim günler
-
 enter_number_between_1_and_7_hours,enter number between 1 and 7 hours,أدخل الرقم بين 1 و 7 ساعات,1 ila 7 saat arasındaki sayıyı girin
 notification_id,notification id,معرف الإخطار,bildirim kimliği
 take_action,take action,اتخاذ إجراء,harekete geçmek
 phone_hint,05xxxxxxxxx,05xxxxxxxxx,05xxxxxxxxx
 max_allowed_is_11_characters,max allowed is 11 characters,الحد الأقصى المسموح به هو 11 حرفًا,izin verilen maksimum 11 karakterdir
-
 attendance_records,attendance records,سجلات الحضور,katılım kayıtları
-
 completed,completed,مكتمل,tamamlanmış
-
 change_password,change password,تغيير كلمة المرور,şifre değiştir
 current_password,current password,كلمة المرور الحالية,Mevcut Şifre
 new_password,new password,كلمة المرور الجديدة,Yeni Şifre
@@ -410,19 +398,18 @@ password_changed_successfully,password changed successfully,تم تغيير كل
 enter_current_password,enter current password,أدخل كلمة المرور الحالية,mevcut şifreyi girin
 enter_new_password,enter new password,أدخل كلمة المرور الجديدة,yeni şifreyi girin
 enter_confirm_password,enter confirm password,أدخل تأكيد كلمة المرور,şifreyi girin onaylayın
-you_r_status_is_not_checked_in, Not checked in,  لم يتم تسجيل الحضور,  Mesai girişiniz kaydedilmedi
+you_r_status_is_not_checked_in,Not checked in,لم يتم تسجيل الحضور,Mesai girişiniz kaydedilmedi
 select_date_range,select date range,حدد النطاق الزمني,tarih aralığını seç
 no_attendance_records,no attendance records,لا توجد سجلات للحضور,katılım kaydı yok
-early_leave,Early leave,إنصراف مبكر ,erken izin
-
-overtime,overtime ,وقت اضافي,mesai
+early_leave,Early leave,إنصراف مبكر,erken izin
+overtime,overtime,وقت اضافي,mesai
 attachment,attachment,مرفق,EK
 required,required,مطلوب,gerekli
 pick_file,pick file,اختيار الملف,dosya seç
-
 load_more_data,load more data,تحميل المزيد من البيانات,daha fazla veri yükle
 hiring_date,hiring date,تاريخ التوظيف,işe alım tarihi
-
 attachment_required,attachment required,المرفق مطلوب,ek gerekli
-
 select_start_date_first,select start date first,حدد تاريخ البدء أولاً,önce başlangıç tarihini seç
+search_by_name,Search by name...,ابحث بالاسم...,İsme göre ara...
+update_available_message,A new version of the app is available. Please update to continue.,يتوفر إصدار جديد من التطبيق. يرجى التحديث للمتابعة.,Uygulamanın yeni bir sürümü mevcut. Devam etmek için lütfen güncelleyin.
+update_now,Update Now,تحديث الآن,Şimdi Güncelle

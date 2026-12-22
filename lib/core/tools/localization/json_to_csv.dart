@@ -15,11 +15,11 @@ import 'dart:io';
 ///   dart run lib/core/tools/localization/json_to_csv.dart assets/l10n/app_ar.json
 ///   dart run lib/core/tools/localization/json_to_csv.dart assets/l10n/app_tr.json assets/l10n/translations.csv
 void main(List<String> args) {
-  if (args.isEmpty) {
-    print('❌ Missing language code.');
-    print('Usage: dart run lib/core/tools/localization/json_to_csv.dart <langCode> [csvPath]');
-    exit(1);
-  }
+  // if (args.isEmpty) {
+  //   print('❌ Missing language code.');
+  //   print('Usage: dart run lib/core/tools/localization/json_to_csv.dart <langCode> [csvPath]');
+  //   exit(1);
+  // }
 
   final jsonPath = 'assets/l10n/app_${args[0]}.json';
   // final jsonPath = args[0];

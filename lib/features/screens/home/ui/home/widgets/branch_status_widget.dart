@@ -175,10 +175,10 @@ bool disableSelection=StorageHelper.isSupervisor;
                         'branch_status_title'.tr(),
                         style: AppTextStyles.font14Bold,
                       ),
-                      3.verticalSpace,
                       Skeletonizer(
                         enabled: isLoading,
                         child: Row(
+                          crossAxisAlignment:  .start,
                           children: [
                             TickerText(
                               child: Text(
@@ -188,18 +188,22 @@ bool disableSelection=StorageHelper.isSupervisor;
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            Spacer(),
-                            // if(false)
-                            /// Branch dropdown selector (left)
-                              _buildBranchDropdown(
-                                context,
-                                disableSelection,
-                                _selectedBranchIdNotifier,
-                              ),
+
+
                           ],
                         ),
                       ),
                     ],
+                  ),
+                ),
+                // if(false)
+                /// Branch dropdown selector (left)
+                Skeletonizer(
+                  enabled: isLoading,
+                  child: _buildBranchDropdown(
+                    context,
+                    disableSelection,
+                    _selectedBranchIdNotifier,
                   ),
                 ),
               ],
@@ -258,9 +262,9 @@ bool disableSelection=StorageHelper.isSupervisor;
                   )
                   .toList(),
               child: Container(
-                padding: const EdgeInsets.symmetric(
+                padding: const  .symmetric(
                   horizontal: AppPadding.p10,
-                  vertical: AppPadding.p6,
+                  vertical: AppPadding.p4,
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.roleSwitchBg,
@@ -272,7 +276,7 @@ bool disableSelection=StorageHelper.isSupervisor;
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: AppSizes.s4,
+                  spacing: AppSizes.s2,
                   children: [
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: AppSizes.s70),

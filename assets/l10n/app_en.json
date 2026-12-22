@@ -333,6 +333,7 @@
   "save": "Save",
   "scan_branch_qr_code_to_verify_validity": "Scan the branch QR code to verify its validity.",
   "scan_qr_code": "Scan QR code",
+  "search_by_name": "Search by name...",
   "select_a_branch_to_rotate_its_qr_code": "Select a branch to regenerate its QR code.",
   "select_an_employee_and_scan_branch_qr_code_to_check_in": "Select an employee and scan the branch QR code to record attendance.",
   "select_date_range": "select date range",
@@ -382,8 +383,10 @@
   "tracking_order_status_and_credit_details": "Track order status and credit details",
   "unit_days": "unit days",
   "unit_hours": "unit hours",
+  "update_available_message": "A new version of the app is available. Please update to continue.",
   "update_branch": "Update branch",
   "update_employee": "Update employee",
+  "update_now": "Update Now",
   "update_shift": "Update shift",
   "used_days": "Days used",
   "user_branch_dept": "Main Riyadh branch • Information Technology Department",
@@ -407,8 +410,5 @@
   "you_r_status_is_not_checked_in": "Not checked in",
   "your_data_is_stored_securely_encrypted_in_transit_and_accessible_only_to_authorized_personnel": "Your data is stored securely encrypted in transit and accessible only to authorised personnel",
   "your_data_is_used_to_manage_shifts_record_check_in_and_check_out_times_and_generate_attendance_reports": "Your data is used to manage shifts  record check-in and check-out times  and generate attendance reports.",
-  "your_rights": "Your rights",
-  "search_by_name": "Search by name...",
-  "update_available_message": "A new version of the app is available. Please update to continue.",
-  "update_now": "Update Now"
+  "your_rights": "Your rights"
 }

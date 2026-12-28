@@ -153,7 +153,7 @@ class AppLocator {
 
     ///..................home.................///
     // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseHomeRepo>(() => HomeRemoteRepo(_sl()));
+       _sl.registerLazySingleton<BaseHomeRepo>(() => HomeRemoteRepo(_sl()));
     // Service layer: register the concrete impl under the abstract type
     _sl.registerLazySingleton<BaseHomeService>(() => HomeRemoteService(_sl<BaseHomeRepo>(), _sl()));
     // Controller layer: factory so a fresh cubit is created per BlocProvider

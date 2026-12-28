@@ -25,9 +25,8 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
         end_time: '16:00',
       ),
   });
-  final ValueNotifier<bool> isOvernightNotifier = .new(false);
-  // final ValueNotifier<bool> isActiveNotifier = .new(true);
-  late final ValueNotifier<bool> isLoadingNotifier;
+  final ValueNotifier<bool> extendsNextDayNotifier = .new(false);
+   late final ValueNotifier<bool> isLoadingNotifier;
 
   bool _isSuccessHandled = false;
 
@@ -47,8 +46,6 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
           .where((e) => e.start_time != null && e.end_time != null)
           .toList()
         ..sort((a, b) => a.id!.compareTo(b.id!));
-      final firstSchedule =
-          activeSchedule.isNotEmpty ? activeSchedule.first : null;
 
       controllerName.text = shift.name;
       controllerGracePeriod.text = shift.grace_period_minutes.toString();
@@ -58,8 +55,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
           (shift.checkin_window_start_minutes ?? 30).toString();
       controllerWindowEnd.text =
           (shift.checkin_window_end_minutes ?? 30).toString();
-      isOvernightNotifier.value = firstSchedule != null &&
-          firstSchedule.end_time!.compareTo(firstSchedule.start_time!) < 0;
+      extendsNextDayNotifier.value = shift.extends_next_day ?? false;
       if (activeSchedule.isNotEmpty) {
         weeklyScheduleNotifier.value = {
           for (final item in activeSchedule)
@@ -69,6 +65,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
             ),
         };
       }
+
     } else {
       controllerGracePeriod.text = '10';
       controllerBreakDuration.text = '60';
@@ -92,7 +89,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
     controllerWindowEnd.dispose();
 
     weeklyScheduleNotifier.dispose();
-    isOvernightNotifier.dispose();
+    extendsNextDayNotifier.dispose();
     isLoadingNotifier.dispose();
 
     super.dispose();
@@ -125,7 +122,7 @@ abstract class AddEditShiftPageBaseState extends State<AddEditShiftPage> {
       final param = AddEditShiftReqParam(
         id: widget.args.shiftItem?.id,
         name: controllerName.text.trim(),
-        is_overnight: isOvernightNotifier.value ? '1' : '0',
+        extends_next_day: extendsNextDayNotifier.value,
         grace_period_minutes: controllerGracePeriod.text.trim().isEmpty
             ? '10'
             : controllerGracePeriod.text.trim(),

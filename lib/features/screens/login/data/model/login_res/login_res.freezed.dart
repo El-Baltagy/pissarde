@@ -1300,6 +1300,7 @@ mixin _$Shift {
   int? get break_duration_minutes => throw _privateConstructorUsedError;
   int? get employees_count => throw _privateConstructorUsedError;
   bool? get is_active => throw _privateConstructorUsedError;
+  bool? get extends_next_day => throw _privateConstructorUsedError;
   List<WeeklyscheduleItem> get weekly_schedule =>
       throw _privateConstructorUsedError;
 
@@ -1323,6 +1324,7 @@ abstract class $ShiftCopyWith<$Res> {
       int? break_duration_minutes,
       int? employees_count,
       bool? is_active,
+      bool? extends_next_day,
       List<WeeklyscheduleItem> weekly_schedule});
 }
 
@@ -1348,6 +1350,7 @@ class _$ShiftCopyWithImpl<$Res, $Val extends Shift>
     Object? break_duration_minutes = freezed,
     Object? employees_count = freezed,
     Object? is_active = freezed,
+    Object? extends_next_day = freezed,
     Object? weekly_schedule = null,
   }) {
     return _then(_value.copyWith(
@@ -1387,6 +1390,10 @@ class _$ShiftCopyWithImpl<$Res, $Val extends Shift>
           ? _value.is_active
           : is_active // ignore: cast_nullable_to_non_nullable
               as bool?,
+      extends_next_day: freezed == extends_next_day
+          ? _value.extends_next_day
+          : extends_next_day // ignore: cast_nullable_to_non_nullable
+              as bool?,
       weekly_schedule: null == weekly_schedule
           ? _value.weekly_schedule
           : weekly_schedule // ignore: cast_nullable_to_non_nullable
@@ -1412,6 +1419,7 @@ abstract class _$$ShiftImplCopyWith<$Res> implements $ShiftCopyWith<$Res> {
       int? break_duration_minutes,
       int? employees_count,
       bool? is_active,
+      bool? extends_next_day,
       List<WeeklyscheduleItem> weekly_schedule});
 }
 
@@ -1435,6 +1443,7 @@ class __$$ShiftImplCopyWithImpl<$Res>
     Object? break_duration_minutes = freezed,
     Object? employees_count = freezed,
     Object? is_active = freezed,
+    Object? extends_next_day = freezed,
     Object? weekly_schedule = null,
   }) {
     return _then(_$ShiftImpl(
@@ -1474,6 +1483,10 @@ class __$$ShiftImplCopyWithImpl<$Res>
           ? _value.is_active
           : is_active // ignore: cast_nullable_to_non_nullable
               as bool?,
+      extends_next_day: freezed == extends_next_day
+          ? _value.extends_next_day
+          : extends_next_day // ignore: cast_nullable_to_non_nullable
+              as bool?,
       weekly_schedule: null == weekly_schedule
           ? _value._weekly_schedule
           : weekly_schedule // ignore: cast_nullable_to_non_nullable
@@ -1496,6 +1509,7 @@ class _$ShiftImpl extends _Shift {
       required this.break_duration_minutes,
       required this.employees_count,
       required this.is_active,
+      this.extends_next_day,
       required final List<WeeklyscheduleItem> weekly_schedule})
       : _weekly_schedule = weekly_schedule,
         super._();
@@ -1521,6 +1535,8 @@ class _$ShiftImpl extends _Shift {
   final int? employees_count;
   @override
   final bool? is_active;
+  @override
+  final bool? extends_next_day;
   final List<WeeklyscheduleItem> _weekly_schedule;
   @override
   List<WeeklyscheduleItem> get weekly_schedule {
@@ -1554,6 +1570,7 @@ abstract class _Shift extends Shift {
       required final int? break_duration_minutes,
       required final int? employees_count,
       required final bool? is_active,
+      final bool? extends_next_day,
       required final List<WeeklyscheduleItem> weekly_schedule}) = _$ShiftImpl;
   const _Shift._() : super._();
 
@@ -1577,6 +1594,8 @@ abstract class _Shift extends Shift {
   int? get employees_count;
   @override
   bool? get is_active;
+  @override
+  bool? get extends_next_day;
   @override
   List<WeeklyscheduleItem> get weekly_schedule;
   @override

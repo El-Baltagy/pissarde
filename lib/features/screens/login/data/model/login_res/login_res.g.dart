@@ -130,6 +130,7 @@ _$ShiftImpl _$$ShiftImplFromJson(Map<String, dynamic> json) => _$ShiftImpl(
       break_duration_minutes: (json['break_duration_minutes'] as num?)?.toInt(),
       employees_count: (json['employees_count'] as num?)?.toInt(),
       is_active: json['is_active'] as bool?,
+      extends_next_day: json['extends_next_day'] as bool?,
       weekly_schedule: (json['weekly_schedule'] as List<dynamic>)
           .map((e) => WeeklyscheduleItem.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -146,6 +147,7 @@ Map<String, dynamic> _$$ShiftImplToJson(_$ShiftImpl instance) =>
       'break_duration_minutes': instance.break_duration_minutes,
       'employees_count': instance.employees_count,
       'is_active': instance.is_active,
+      'extends_next_day': instance.extends_next_day,
       'weekly_schedule':
           instance.weekly_schedule.map((e) => e.toJson()).toList(),
     };

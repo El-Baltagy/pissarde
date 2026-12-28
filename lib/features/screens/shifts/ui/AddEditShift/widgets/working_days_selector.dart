@@ -7,6 +7,8 @@ import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/1-create_shift_req_param.dart';
 
+import '../../../../../../core/localization/localized12hr.dart';
+
 class WorkingDaysSelector extends StatelessWidget {
   const WorkingDaysSelector({
     super.key,
@@ -155,6 +157,18 @@ class WorkingDaysSelector extends StatelessWidget {
   }) async {
     final picked = await showTimePicker(
       context: context,
+      builder: (context, child) {
+        return Localizations.override(
+          context: context,
+          delegates: const [Force12HourDelegate()],
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              alwaysUse24HourFormat: false,
+            ),
+            child: child!,
+          ),
+        );
+      },
       initialTime: _parseTime(currentValue) ?? fallback,
     );
     if (picked != null) {

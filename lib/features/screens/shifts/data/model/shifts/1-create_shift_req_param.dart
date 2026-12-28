@@ -1,4 +1,3 @@
-import 'dart:math';
 
 class WeeklyScheduleDayParam {
   final String start_time;
@@ -18,7 +17,7 @@ class WeeklyScheduleDayParam {
 class AddEditShiftReqParam {
   final int? id;
   final String name;
-  final String is_overnight;
+  final bool extends_next_day;
   final String grace_period_minutes;
   final String checkin_window_start_minutes;
   final String checkin_window_end_minutes;
@@ -28,7 +27,7 @@ class AddEditShiftReqParam {
   const AddEditShiftReqParam({
     this.id,
     required this.name,
-    required this.is_overnight,
+    this.extends_next_day = false,
     required this.grace_period_minutes,
     required this.checkin_window_start_minutes,
     required this.checkin_window_end_minutes,
@@ -38,7 +37,7 @@ class AddEditShiftReqParam {
 
   Map<String, dynamic> toJson() => {
         'name': name,
-        'is_overnight': is_overnight,
+        'extends_next_day': extends_next_day,
         'grace_period_minutes': grace_period_minutes,
         'checkin_window_start_minutes': checkin_window_start_minutes,
         'checkin_window_end_minutes': checkin_window_end_minutes,

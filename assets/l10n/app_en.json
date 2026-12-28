@@ -152,6 +152,8 @@
   "enter_number_between_1_and_7_hours": "enter number between 1 and 7 hours",
   "enter_your_password_to_confirm": "Enter your password",
   "expected_departure_label": "Expected departure",
+  "extends_next_day": "Shift extends to next day",
+  "extends_next_day_example": "Example: from 18:00 to 06:00 (12 hours)",
   "field_required": "This field is required.",
   "fingerprint_and_location_settings": "Fingerprint and location settings",
   "for_questions_about_this_policy_please_contact_your_branch_manager_or_system_administrator": "For questions about this policy  please contact your branch manager or system administrator.",

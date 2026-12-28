@@ -174,6 +174,7 @@ class Shift with _$Shift, EquatableMixin {
     required int? break_duration_minutes,
     required int? employees_count,
     required bool? is_active,
+    required bool? extends_next_day,
 
     required List<WeeklyscheduleItem> weekly_schedule,
   }) = _Shift;
@@ -191,6 +192,8 @@ class Shift with _$Shift, EquatableMixin {
     checkin_window_end_minutes,
     break_duration_minutes,
     employees_count,
+    is_active,
+    extends_next_day,
 
     weekly_schedule,
   ];

@@ -96,6 +96,7 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                             Expanded(
                               child: TitleWithInputField(
                                 'grace_period_minutes'.tr(),
+                                isTickerText: true,
                                 NameInputData(
                                   isLabel: false,
                                   widgetPrefix: const SizedBox.shrink(),
@@ -112,6 +113,7 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                             Expanded(
                               child: TitleWithInputField(
                                 'break_duration_minutes'.tr(),
+                                isTickerText: true,
                                 NameInputData(
                                   isLabel: false,
                                   widgetPrefix: const SizedBox.shrink(),
@@ -207,6 +209,41 @@ class _AddEditShiftPageState extends AddEditShiftPageBaseState {
                           weeklyScheduleNotifier: weeklyScheduleNotifier,
                           defaultStartTime: () => '08:00',
                           defaultEndTime: () => '16:00',
+                        ),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: extendsNextDayNotifier,
+                          builder: (context, extendsNextDay, _) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: AppColors.cardBackground,
+                                borderRadius:
+                                    BorderRadius.circular(AppSizes.r10),
+                                border: Border.all(color: AppColors.cardBorder),
+                              ),
+                              child: CheckboxListTile(
+                                value: extendsNextDay,
+                                onChanged: (val) =>
+                                    extendsNextDayNotifier.value = val ?? false,
+                                activeColor: context.theme.primaryColor,
+                                controlAffinity:
+                                    ListTileControlAffinity.leading,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: AppPadding.p12,
+                                  vertical: AppPadding.p4,
+                                ),
+                                title: Text(
+                                  'extends_next_day'.tr(),
+                                  style: AppTextStyles.font14SemiBold,
+                                ),
+                                subtitle: Text(
+                                  'extends_next_day_example'.tr(),
+                                  style: AppTextStyles.font12Regular.copyWith(
+                                    color: AppColors.contractorGreyText,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
                         Container(
                           margin: .only(top:AppSizes.s12 ),

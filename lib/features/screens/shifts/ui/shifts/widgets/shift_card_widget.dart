@@ -91,10 +91,15 @@ class ShiftCardWidget extends StatelessWidget {
             ),
             // ── Weekly schedule ──────────────────────────────────────────
             if (shift.weekly_schedule.isNotEmpty)
-              _WeeklyScheduleSelector(schedule: shift.weekly_schedule),
+              _WeeklyScheduleSelector(
+                schedule: shift.weekly_schedule,
+                extendsNextDay: shift.extends_next_day == true,
+              ),
             // ── Meta chips ───────────────────────────────────────────────
-            Row(
+            Wrap(
               spacing: AppSizes.s16,
+              runSpacing: AppSizes.s8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 _timeChip(
                   Icons.timer_outlined,
@@ -102,6 +107,34 @@ class ShiftCardWidget extends StatelessWidget {
                 ),
                 if (shift.employees_count != null)
                   _timeChip(Icons.people_outline, '${shift.employees_count}'),
+                if (shift.extends_next_day == true)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppPadding.p8,
+                      vertical: AppPadding.p2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.tagReviewBg,
+                      borderRadius: BorderRadius.circular(AppSizes.r6),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: AppSizes.s4,
+                      children: [
+                        const Icon(
+                          Icons.nights_stay_outlined,
+                          size: AppSizes.s12,
+                          color: AppColors.tagReviewText,
+                        ),
+                        Text(
+                          'extends_next_day'.tr(),
+                          style: AppTextStyles.font11Bold.copyWith(
+                            color: AppColors.tagReviewText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
             // ── Check-in window ──────────────────────────────────────────
@@ -269,6 +302,7 @@ class ShiftCardWidget extends StatelessWidget {
 
   Widget _timeChip(IconData icon, String text) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       spacing: AppSizes.s4,
       children: [
         Icon(icon,
@@ -329,9 +363,13 @@ class ShiftCardWidget extends StatelessWidget {
 }
 
 class _WeeklyScheduleSelector extends StatefulWidget {
-  const _WeeklyScheduleSelector({required this.schedule});
+  const _WeeklyScheduleSelector({
+    required this.schedule,
+    this.extendsNextDay = false,
+  });
 
   final List<WeeklyscheduleItem> schedule;
+  final bool extendsNextDay;
 
   @override
   State<_WeeklyScheduleSelector> createState() =>
@@ -439,13 +477,47 @@ class _WeeklyScheduleSelectorState extends State<_WeeklyScheduleSelector> {
                   color: context.theme.primaryColor,
                 ),
               ),
-              Text(
-                selectedTimeRange,
-                style: AppTextStyles.font12SemiBold.copyWith(
-                  color: hasSelectedHours
-                      ? AppColors.lightTextPrimary
-                      : AppColors.lightTextSecondary,
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: AppSizes.s6,
+                children: [
+                  Text(
+                    selectedTimeRange,
+                    style: AppTextStyles.font12SemiBold.copyWith(
+                      color: hasSelectedHours
+                          ? AppColors.lightTextPrimary
+                          : AppColors.lightTextSecondary,
+                    ),
+                  ),
+                  if (widget.extendsNextDay && hasSelectedHours)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppPadding.p6,
+                        vertical: AppPadding.p2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.tagReviewBg,
+                        borderRadius: BorderRadius.circular(AppSizes.r6),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: AppSizes.s2,
+                        children: [
+                          const Icon(
+                            Icons.nights_stay_outlined,
+                            size: AppSizes.s12,
+                            color: AppColors.tagReviewText,
+                          ),
+                          Text(
+                            '+1',
+                            style: AppTextStyles.font11Bold.copyWith(
+                              color: AppColors.tagReviewText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
               ),
             ],
           ),

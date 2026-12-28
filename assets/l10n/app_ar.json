@@ -152,6 +152,8 @@
   "enter_number_between_1_and_7_hours": "أدخل الرقم بين 1 و 7 ساعات",
   "enter_your_password_to_confirm": "أدخل كلمة المرور",
   "expected_departure_label": "الانصراف المتوقع",
+  "extends_next_day": "وردية تمتد إلى اليوم التالي",
+  "extends_next_day_example": "مثال: من 18:00 مساءً إلى 06:00 صباحاً (12 ساعة)",
   "field_required": "الحقل مطلوب",
   "fingerprint_and_location_settings": "إعدادات بصمة الإصبع والموقع",
   "for_questions_about_this_policy_please_contact_your_branch_manager_or_system_administrator": "للاستفسار عن هذه السياسة، يرجى التواصل مع مدير الفرع أو مسؤول النظام",

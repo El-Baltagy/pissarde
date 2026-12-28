@@ -1,11 +1,7 @@
-import 'package:newf/core/constants/app_typedef.dart';
-import 'package:newf/core/constants/app_constant.dart';
-import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/core/base/base_service.dart';
 import 'package:newf/core/shared/methods/no_parameter.dart';
- import 'package:newf/features/screens/home/data/model/chech_in_res/chech_in_res.dart';
+import 'package:newf/features/screens/home/data/model/chech_in_res/chech_in_res.dart';
 import 'package:newf/features/screens/home/data/model/check_in_req_param.dart';
-import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
 import 'package:newf/features/screens/home/data/repo/base_home_repo.dart';
 import 'package:newf/features/screens/home/service/base_home_service.dart';
 
@@ -26,17 +22,15 @@ import '../data/model/review_attendance_correction_res.dart';
 import '../data/model/verify_branch_qr_param.dart';
 import 'package:newf/features/screens/home/data/model/daily_attendance_summary_res/daily_attendance_summary_res.dart';
 import 'package:newf/features/screens/home/data/model/get_daily_summary_attendance_param.dart';
-import '../data/model/history_pagination.dart';
-import '../data/model/corrections_pagination.dart';
 import 'package:newf/core/base/base_cubit.dart';
 
 /// Concrete implementation of [BaseHomeService].
-/// Depends on [BaseHomeRepo] (abstraction), not on the remote repo directly.
+/// Depends on [BaseHomeRepo] (abstraction) for both local and remote repos.
 class HomeRemoteService implements BaseHomeService {
-  HomeRemoteService(this._remoteRepo, this._localRepo);
+  HomeRemoteService(this._localRepo, this._remoteRepo);
 
+  final BaseHomeRepo _localRepo;
   final BaseHomeRepo _remoteRepo;
-  final BaseLocalRepo _localRepo;
 
   @override
   Future<void> attendanceTodayServ(
@@ -176,26 +170,16 @@ class HomeRemoteService implements BaseHomeService {
   Future<void> attendanceSummaryServ(
     RequestCallbackObserver<DailyAttendanceSummaryRes, GetDailySummaryAttendanceParam> requestInfo,
   ) {
-    const cacheKey = AppConstant.attendanceSummaryKeyCash;
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.attendanceSummaryApi(
         requestInfo.parameter,
         cancelToken: token,
       ),
       fetchLocal: () async {
-        final tuple = await _localRepo.readData(cacheKey);
-
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId&& tuple?.$1['sec'] == _localRepo.secSessionId) {
-          return DailyAttendanceSummaryRes.fromJson(tuple!.$2);
-        }
-        return null;
+        final result =
+            await _localRepo.attendanceSummaryApi(requestInfo.parameter);
+        return result.fold((_) => null, (data) => data);
       },
-      saveLocal: (old, newData) async {
-        if (newData != null) {
-          await _localRepo.saveData(cacheKey, savedData: newData.toJson());
-        }
-      },
-      clearLocal: () => _localRepo.clearData(cacheKey),
     );
   }
 
@@ -203,7 +187,6 @@ class HomeRemoteService implements BaseHomeService {
   Future<void> getAttendanceRecordsServ(
     RequestCallbackObserver<GetCurrenttendanceUsers, AttendanceRecordsParam> requestInfo,
   ) {
-    const cacheKey = AppConstant.getAttendanceRecordsKeyCash;
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getAttendanceRecordsApi(
         requestInfo.parameter,
@@ -215,20 +198,10 @@ class HomeRemoteService implements BaseHomeService {
                   as PaginationInfo<GetCurrenttendanceUsers>)
               .oldDataToCombine;
         }
-        final tuple = await _localRepo.readData(cacheKey);
-
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId&&tuple?.$1['sec'] == _localRepo.secSessionId) {
-          return GetCurrenttendanceUsers.fromJson(tuple!.$2);
-        }
-        return null;
+        final result =
+            await _localRepo.getAttendanceRecordsApi(requestInfo.parameter);
+        return result.fold((_) => null, (data) => data);
       },
-      saveLocal: (old, newData) async {
-        if (newData != null &&
-            requestInfo.baseRequestBackType is! PaginationInfo) {
-          await _localRepo.saveData(cacheKey, savedData: newData.toJson());
-        }
-      },
-      clearLocal: () => _localRepo.clearData(cacheKey),
       combinePagination: (oldData, newData) {
         return newData.copyWith(
           data: [...oldData.data, ...newData.data],

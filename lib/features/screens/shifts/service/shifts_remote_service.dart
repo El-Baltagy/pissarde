@@ -1,5 +1,3 @@
-import 'package:newf/core/constants/app_constant.dart';
-import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/features/screens/shifts/data/repo/base_shifts_repo.dart';
 import 'package:newf/features/screens/shifts/service/base_shifts_service.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/get_all_shifts_res/get_all_shifts_res.dart';
@@ -12,34 +10,24 @@ import '../../../../core/shared/methods/no_parameter.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/2-delete_shift_req_param.dart';
 
 class ShiftsRemoteService implements BaseShiftsService {
-  ShiftsRemoteService(this._remoteRepo, this._localRepo);
+  ShiftsRemoteService(this._localRepo, this._remoteRepo);
 
+  final BaseShiftsRepo _localRepo;
   final BaseShiftsRepo _remoteRepo;
-  final BaseLocalRepo _localRepo;
 
   @override
   Future<void> getListShiftsServ(
     RequestCallbackObserver<GetAllShiftsRes, NoParameters> requestInfo,
   ) {
-    const cacheKey = AppConstant.getListShiftsKeyCash;
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getListShiftsApi(
         requestInfo.parameter,
         cancelToken: token,
       ),
       fetchLocal: () async {
-        final tuple = await _localRepo.readData(cacheKey);
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId) {
-          return GetAllShiftsRes.fromJson(tuple!.$2);
-        }
-        return null;
+        final result = await _localRepo.getListShiftsApi(requestInfo.parameter);
+        return result.fold((_) => null, (data) => data);
       },
-      saveLocal: (old, newData) async {
-        if (newData != null) {
-          await _localRepo.saveData(cacheKey, savedData: newData.toJson());
-        }
-      },
-      clearLocal: () => _localRepo.clearData(cacheKey),
     );
   }
 

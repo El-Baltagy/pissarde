@@ -17,51 +17,61 @@ library;
 // ── branches ──────────────────────────────────────────────────────
 // ── shifts ──────────────────────────────────────────────────────
 import 'package:newf/features/screens/shifts/data/repo/base_shifts_repo.dart';
+import 'package:newf/features/screens/shifts/data/repo/shifts_local_repo.dart';
 import 'package:newf/features/screens/shifts/data/repo/shifts_remote_repo.dart';
 import 'package:newf/features/screens/shifts/service/base_shifts_service.dart';
 import 'package:newf/features/screens/shifts/service/shifts_remote_service.dart';
 import 'package:newf/features/screens/shifts/controller/shifts_cubit.dart';
 import 'package:newf/features/screens/branches/data/repo/base_branches_repo.dart';
+import 'package:newf/features/screens/branches/data/repo/branches_local_repo.dart';
 import 'package:newf/features/screens/branches/data/repo/branches_remote_repo.dart';
 import 'package:newf/features/screens/branches/service/base_branches_service.dart';
 import 'package:newf/features/screens/branches/service/branches_remote_service.dart';
 import 'package:newf/features/screens/branches/controller/branches_cubit.dart';
 import 'package:newf/features/screens/employees/data/repo/base_employees_repo.dart';
+import 'package:newf/features/screens/employees/data/repo/employees_local_repo.dart';
 import 'package:newf/features/screens/employees/data/repo/employees_remote_repo.dart';
 import 'package:newf/features/screens/employees/service/base_employees_service.dart';
 import 'package:newf/features/screens/employees/service/employees_remote_service.dart';
 import 'package:newf/features/screens/employees/controller/employees_cubit.dart';
 import 'package:newf/features/screens/on_boarding/data/repo/base_on_boarding_repo.dart';
+import 'package:newf/features/screens/on_boarding/data/repo/on_boarding_local_repo.dart';
 import 'package:newf/features/screens/on_boarding/data/repo/on_boarding_remote_repo.dart';
 import 'package:newf/features/screens/on_boarding/service/base_on_boarding_service.dart';
 import 'package:newf/features/screens/on_boarding/service/on_boarding_remote_service.dart';
 import 'package:newf/features/screens/on_boarding/controller/on_boarding_cubit.dart';
 import 'package:newf/features/screens/notifications/data/repo/base_notifications_repo.dart';
+import 'package:newf/features/screens/notifications/data/repo/notifications_local_repo.dart';
 import 'package:newf/features/screens/notifications/data/repo/notifications_remote_repo.dart';
 import 'package:newf/features/screens/notifications/service/base_notifications_service.dart';
 import 'package:newf/features/screens/notifications/service/notifications_remote_service.dart';
 import 'package:newf/features/screens/notifications/controller/notifications_cubit.dart';
 import 'package:newf/features/screens/login/data/repo/base_login_repo.dart';
+import 'package:newf/features/screens/login/data/repo/login_local_repo.dart';
 import 'package:newf/features/screens/login/data/repo/login_remote_repo.dart';
 import 'package:newf/features/screens/login/service/base_login_service.dart';
 import 'package:newf/features/screens/login/service/login_remote_service.dart';
 import 'package:newf/features/screens/login/controller/login_cubit.dart';
 import 'package:newf/features/screens/profile/data/repo/base_profile_repo.dart';
+import 'package:newf/features/screens/profile/data/repo/profile_local_repo.dart';
 import 'package:newf/features/screens/profile/data/repo/profile_remote_repo.dart';
 import 'package:newf/features/screens/profile/service/base_profile_service.dart';
 import 'package:newf/features/screens/profile/service/profile_remote_service.dart';
 import 'package:newf/features/screens/profile/controller/profile_cubit.dart';
 import 'package:newf/features/screens/requests/data/repo/base_requests_repo.dart';
+import 'package:newf/features/screens/requests/data/repo/requests_local_repo.dart';
 import 'package:newf/features/screens/requests/data/repo/requests_remote_repo.dart';
 import 'package:newf/features/screens/requests/service/base_requests_service.dart';
 import 'package:newf/features/screens/requests/service/requests_remote_service.dart';
 import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
 import 'package:newf/features/screens/home/data/repo/base_home_repo.dart';
+import 'package:newf/features/screens/home/data/repo/home_local_repo.dart';
 import 'package:newf/features/screens/home/data/repo/home_remote_repo.dart';
 import 'package:newf/features/screens/home/service/base_home_service.dart';
 import 'package:newf/features/screens/home/service/home_remote_service.dart';
 import 'package:newf/features/screens/home/controller/home_cubit.dart';
 import 'package:newf/features/screens/main_navigation/data/repo/base_main_navigation_repo.dart';
+import 'package:newf/features/screens/main_navigation/data/repo/main_navigation_local_repo.dart';
 import 'package:newf/features/screens/main_navigation/data/repo/main_navigation_remote_repo.dart';
 import 'package:newf/features/screens/main_navigation/service/base_main_navigation_service.dart';
 import 'package:newf/features/screens/main_navigation/service/main_navigation_remote_service.dart';
@@ -85,85 +95,205 @@ class AppLocator {
   
   void init(){
     ///..................shifts.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseShiftsRepo>(() => ShiftsRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseShiftsService>(() => ShiftsRemoteService(_sl<BaseShiftsRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseShiftsRepo>(
+      () => ShiftsLocalRepo(_sl()),
+      instanceName: 'shifts_local',
+    );
+    _sl.registerLazySingleton<BaseShiftsRepo>(
+      () => ShiftsRemoteRepo(_sl()),
+      instanceName: 'shifts_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseShiftsService>(
+      () => ShiftsRemoteService(
+        _sl<BaseShiftsRepo>(instanceName: 'shifts_local'),
+        _sl<BaseShiftsRepo>(instanceName: 'shifts_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => ShiftsCubit(_sl<BaseShiftsService>()));
 
     ///..................branches.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseBranchesRepo>(() => BranchesRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseBranchesService>(() => BranchesRemoteService(_sl<BaseBranchesRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseBranchesRepo>(
+      () => BranchesLocalRepo(_sl()),
+      instanceName: 'branches_local',
+    );
+    _sl.registerLazySingleton<BaseBranchesRepo>(
+      () => BranchesRemoteRepo(_sl()),
+      instanceName: 'branches_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseBranchesService>(
+      () => BranchesRemoteService(
+        _sl<BaseBranchesRepo>(instanceName: 'branches_local'),
+        _sl<BaseBranchesRepo>(instanceName: 'branches_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => BranchesCubit(_sl<BaseBranchesService>()));
 
     ///..................employees.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseEmployeesRepo>(() => EmployeesRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseEmployeesService>(() => EmployeesRemoteService(_sl<BaseEmployeesRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseEmployeesRepo>(
+      () => EmployeesLocalRepo(_sl()),
+      instanceName: 'employees_local',
+    );
+    _sl.registerLazySingleton<BaseEmployeesRepo>(
+      () => EmployeesRemoteRepo(_sl()),
+      instanceName: 'employees_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseEmployeesService>(
+      () => EmployeesRemoteService(
+        _sl<BaseEmployeesRepo>(instanceName: 'employees_local'),
+        _sl<BaseEmployeesRepo>(instanceName: 'employees_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => EmployeesCubit(_sl<BaseEmployeesService>()));
 
     ///..................on_boarding.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseOnBoardingRepo>(() => OnBoardingRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseOnBoardingService>(() => OnBoardingRemoteService(_sl<BaseOnBoardingRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseOnBoardingRepo>(
+      () => OnBoardingLocalRepo(_sl()),
+      instanceName: 'on_boarding_local',
+    );
+    _sl.registerLazySingleton<BaseOnBoardingRepo>(
+      () => OnBoardingRemoteRepo(_sl()),
+      instanceName: 'on_boarding_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseOnBoardingService>(
+      () => OnBoardingRemoteService(
+        _sl<BaseOnBoardingRepo>(instanceName: 'on_boarding_local'),
+        _sl<BaseOnBoardingRepo>(instanceName: 'on_boarding_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => OnBoardingCubit(_sl<BaseOnBoardingService>()));
 
     ///..................notifications.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseNotificationsRepo>(() => NotificationsRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseNotificationsService>(() => NotificationsRemoteService(_sl<BaseNotificationsRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseNotificationsRepo>(
+      () => NotificationsLocalRepo(_sl()),
+      instanceName: 'notifications_local',
+    );
+    _sl.registerLazySingleton<BaseNotificationsRepo>(
+      () => NotificationsRemoteRepo(_sl()),
+      instanceName: 'notifications_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseNotificationsService>(
+      () => NotificationsRemoteService(
+        _sl<BaseNotificationsRepo>(instanceName: 'notifications_local'),
+        _sl<BaseNotificationsRepo>(instanceName: 'notifications_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => NotificationsCubit(_sl<BaseNotificationsService>()));
 
     ///..................login.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseLoginRepo>(() => LoginRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseLoginService>(() => LoginRemoteService(_sl<BaseLoginRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseLoginRepo>(
+      () => LoginLocalRepo(_sl()),
+      instanceName: 'login_local',
+    );
+    _sl.registerLazySingleton<BaseLoginRepo>(
+      () => LoginRemoteRepo(_sl()),
+      instanceName: 'login_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseLoginService>(
+      () => LoginRemoteService(
+        _sl<BaseLoginRepo>(instanceName: 'login_local'),
+        _sl<BaseLoginRepo>(instanceName: 'login_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => LoginCubit(_sl<BaseLoginService>()));
 
     ///..................profile.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseProfileRepo>(() => ProfileRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseProfileService>(() => ProfileRemoteService(_sl<BaseProfileRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseProfileRepo>(
+      () => ProfileLocalRepo(_sl()),
+      instanceName: 'profile_local',
+    );
+    _sl.registerLazySingleton<BaseProfileRepo>(
+      () => ProfileRemoteRepo(_sl()),
+      instanceName: 'profile_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseProfileService>(
+      () => ProfileRemoteService(
+        _sl<BaseProfileRepo>(instanceName: 'profile_local'),
+        _sl<BaseProfileRepo>(instanceName: 'profile_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => ProfileCubit(_sl<BaseProfileService>()));
 
 
     ///..................requests.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseRequestsRepo>(() => RequestsRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseRequestsService>(() => RequestsRemoteService(_sl<BaseRequestsRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseRequestsRepo>(
+      () => RequestsLocalRepo(_sl()),
+      instanceName: 'requests_local',
+    );
+    _sl.registerLazySingleton<BaseRequestsRepo>(
+      () => RequestsRemoteRepo(_sl()),
+      instanceName: 'requests_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseRequestsService>(
+      () => RequestsRemoteService(
+        _sl<BaseRequestsRepo>(instanceName: 'requests_local'),
+        _sl<BaseRequestsRepo>(instanceName: 'requests_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => RequestsCubit(_sl<BaseRequestsService>()));
 
 
 
     ///..................home.................///
-    // Repo layer: register the concrete impl under the abstract type
-       _sl.registerLazySingleton<BaseHomeRepo>(() => HomeRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseHomeService>(() => HomeRemoteService(_sl<BaseHomeRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseHomeRepo>(
+      () => HomeLocalRepo(_sl()),
+      instanceName: 'home_local',
+    );
+    _sl.registerLazySingleton<BaseHomeRepo>(
+      () => HomeRemoteRepo(_sl()),
+      instanceName: 'home_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseHomeService>(
+      () => HomeRemoteService(
+        _sl<BaseHomeRepo>(instanceName: 'home_local'),
+        _sl<BaseHomeRepo>(instanceName: 'home_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => HomeCubit(_sl<BaseHomeService>()));
 
     ///..................main_navigation.................///
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseMainNavigationRepo>(() => MainNavigationRemoteRepo(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<BaseMainNavigationService>(() => MainNavigationRemoteService(_sl<BaseMainNavigationRepo>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<BaseMainNavigationRepo>(
+      () => MainNavigationLocalRepo(_sl()),
+      instanceName: 'main_navigation_local',
+    );
+    _sl.registerLazySingleton<BaseMainNavigationRepo>(
+      () => MainNavigationRemoteRepo(_sl()),
+      instanceName: 'main_navigation_remote',
+    );
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<BaseMainNavigationService>(
+      () => MainNavigationRemoteService(
+        _sl<BaseMainNavigationRepo>(instanceName: 'main_navigation_local'),
+        _sl<BaseMainNavigationRepo>(instanceName: 'main_navigation_remote'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     _sl.registerFactory(() => MainNavigationCubit(_sl<BaseMainNavigationService>()));
 

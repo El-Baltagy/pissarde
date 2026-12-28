@@ -1,12 +1,7 @@
-import 'package:newf/core/constants/app_typedef.dart';
 import 'package:newf/core/base/base_service.dart';
-import 'package:newf/core/constants/app_constant.dart';
-import 'package:newf/core/shared/methods/no_parameter.dart';
-import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/features/screens/notifications/data/model/get_notifications_res/get_notifications_res.dart';
 import 'package:newf/features/screens/notifications/data/model/notifications_list_param.dart';
-import 'package:newf/features/screens/notifications/data/model/pagination.dart';
 import 'package:newf/features/screens/notifications/data/repo/base_notifications_repo.dart';
 import 'package:newf/features/screens/notifications/service/base_notifications_service.dart';
 
@@ -15,18 +10,17 @@ import 'package:newf/features/screens/notifications/data/model/send_notification
 import '../data/model/send_fcm_parameter.dart';
 
 /// Concrete implementation of [BaseNotificationsService].
-/// Depends on [BaseNotificationsRepo] (abstraction), not on the remote repo directly.
+/// Depends on [BaseNotificationsRepo] (abstraction) for both local and remote repos.
 class NotificationsRemoteService implements BaseNotificationsService {
-  NotificationsRemoteService(this._remoteRepo, this._localRepo);
+  NotificationsRemoteService(this._localRepo, this._remoteRepo);
 
+  final BaseNotificationsRepo _localRepo;
   final BaseNotificationsRepo _remoteRepo;
-  final BaseLocalRepo _localRepo;
 
   @override
   Future<void> getNotificationServ(
     RequestCallbackObserver<GetNotificationsRes, NotificationsListParam> requestInfo,
   ) {
-    const cacheKey = AppConstant.getNotificationKeyCash;
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getNotificationApi(
         requestInfo.parameter,
@@ -38,19 +32,10 @@ class NotificationsRemoteService implements BaseNotificationsService {
                   as PaginationInfo<GetNotificationsRes>)
               .oldDataToCombine;
         }
-        final tuple = await _localRepo.readData(cacheKey);
-        if (tuple?.$1['pr'] == _localRepo.primarySessionId&& tuple?.$1['sec'] == _localRepo.secSessionId) {
-          return GetNotificationsRes.fromJson(tuple!.$2);
-        }
-        return null;
+        final result =
+            await _localRepo.getNotificationApi(requestInfo.parameter);
+        return result.fold((_) => null, (data) => data);
       },
-      saveLocal: (old, newData) async {
-        if (newData != null &&
-            requestInfo.baseRequestBackType is! PaginationInfo) {
-          await _localRepo.saveData(cacheKey, savedData: newData.toJson());
-        }
-      },
-      clearLocal: () => _localRepo.clearData(cacheKey),
       combinePagination: (oldData, newData) {
         return newData.copyWith(
           notifications: newData.notifications.copyWith(

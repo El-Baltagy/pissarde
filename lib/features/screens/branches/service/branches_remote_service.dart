@@ -26,7 +26,7 @@ class BranchesRemoteService implements BaseBranchesService {
         cancelToken: token,
       ),
       fetchLocal: () async {
-        final result = await _localRepo.getListBranchesApi(requestInfo.parameter);
+         final result = await _localRepo.getListBranchesApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
     );

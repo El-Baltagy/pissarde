@@ -34,6 +34,24 @@ abstract class _$AppRouter extends RootStackRouter {
         ),
       );
     },
+    LeavesRecordsRoute.name: (routeData) {
+      final args = routeData.argsAs<LeavesRecordsRouteArgs>();
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: WrappedRoute(
+          child: LeavesRecordsPage(args: args),
+        ),
+      );
+    },
+    LeavesRecordsFilterRoute.name: (routeData) {
+      final args = routeData.argsAs<LeavesRecordsFilterRouteArgs>();
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: WrappedRoute(
+          child: LeavesRecordsFilterPage(args: args),
+        ),
+      );
+    },
     SendNotificationRoute.name: (routeData) {
       final args = routeData.argsAs<SendNotificationRouteArgs>(orElse: () =>   SendNotificationRouteArgs.noArgs());
       return AutoRoutePage<dynamic>(
@@ -901,4 +919,51 @@ class ChangePasswordRoute extends PageRouteInfo<ChangePasswordRouteArgs> {
 class ChangePasswordRouteArgs {
   const ChangePasswordRouteArgs( );
    static ChangePasswordRouteArgs noArgs()=>ChangePasswordRouteArgs();
+}
+
+/// generated route for
+/// [LeavesRecordsPage]
+class LeavesRecordsRoute extends PageRouteInfo<LeavesRecordsRouteArgs> {
+  LeavesRecordsRoute({
+    required LeavesRecordsRouteArgs args,
+    List<PageRouteInfo>? children,
+  }) : super(
+          LeavesRecordsRoute.name,
+          args: args,
+          initialChildren: children,
+        );
+
+  static const String name = 'LeavesRecordsRoute';
+
+  static const PageInfo<LeavesRecordsRouteArgs> page =
+      PageInfo<LeavesRecordsRouteArgs>(name);
+}
+
+class LeavesRecordsRouteArgs {
+  const LeavesRecordsRouteArgs(this.homeCubit);
+  final HomeCubit homeCubit;
+}
+
+/// generated route for
+/// [LeavesRecordsFilterPage]
+class LeavesRecordsFilterRoute
+    extends PageRouteInfo<LeavesRecordsFilterRouteArgs> {
+  LeavesRecordsFilterRoute({
+    required LeavesRecordsFilterRouteArgs args,
+    List<PageRouteInfo>? children,
+  }) : super(
+          LeavesRecordsFilterRoute.name,
+          args: args,
+          initialChildren: children,
+        );
+
+  static const String name = 'LeavesRecordsFilterRoute';
+
+  static const PageInfo<LeavesRecordsFilterRouteArgs> page =
+      PageInfo<LeavesRecordsFilterRouteArgs>(name);
+}
+
+class LeavesRecordsFilterRouteArgs {
+  const LeavesRecordsFilterRouteArgs({required this.initialFilter});
+  final LeavesRecordsReqParam initialFilter;
 }

@@ -43,6 +43,9 @@ import 'package:newf/features/screens/home/ui/check_in_for_employee/check_in_for
 import 'package:newf/features/screens/home/ui/rotate_branch_qr/rotate_branch_qr_screen.dart';
 import 'package:newf/features/screens/notifications/ui/send_notification/send_notification_screen.dart';
 import 'package:newf/features/screens/home/ui/attendance_records/attendance_records_screen.dart';
+import 'package:newf/features/screens/home/data/model/leaves_records_req_param.dart';
+import 'package:newf/features/screens/home/ui/leaves_records/leaves_records_screen.dart';
+import 'package:newf/features/screens/home/ui/leaves_records/leaves_records_filter_screen.dart';
 import 'package:newf/features/screens/profile/ui/change_password/change_password_screen.dart';
 part 'route.gr.dart';
 
@@ -59,6 +62,12 @@ class AppRouter extends _$AppRouter {
       AutoRoute(
         page: AttendanceRecordsRoute.page,
         // initial: true,
+      ),
+      AutoRoute(
+        page: LeavesRecordsRoute.page,
+      ),
+      AutoRoute(
+        page: LeavesRecordsFilterRoute.page,
       ),
       AutoRoute(
         page: SendNotificationRoute.page,

@@ -6,6 +6,8 @@ import 'package:newf/features/screens/home/data/repo/base_home_repo.dart';
 import 'package:newf/features/screens/home/service/base_home_service.dart';
 
 import '../data/model/attendance_records_param.dart';
+import '../data/model/leaves_record_res/leaves_record_res.dart';
+import '../data/model/leaves_records_req_param.dart';
 import '../data/model/check_in_today_status_res/check_in_today_status_res.dart';
 import '../data/model/get_currenttendance_users/get_currenttendance_users.dart';
 import '../data/model/history_attendacne_res/history_attendacne_res.dart';
@@ -201,6 +203,31 @@ class HomeRemoteService implements BaseHomeService {
         final result =
             await _localRepo.getAttendanceRecordsApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
+      },
+      combinePagination: (oldData, newData) {
+        return newData.copyWith(
+          data: [...oldData.data, ...newData.data],
+        );
+      },
+    );
+  }
+
+  @override
+  Future<void> getLeavesRecordsServ(
+    RequestCallbackObserver<LeavesRecordRes, LeavesRecordsReqParam> requestInfo,
+  ) {
+    return requestInfo.handleRequest(
+      fetchFromClient: (token) => _remoteRepo.getLeavesRecordsApi(
+        requestInfo.parameter,
+        cancelToken: token,
+      ),
+      fetchLocal: () async {
+        if (requestInfo.baseRequestBackType is PaginationInfo) {
+          return (requestInfo.baseRequestBackType
+                  as PaginationInfo<LeavesRecordRes>)
+              .oldDataToCombine;
+        }
+        return null;
       },
       combinePagination: (oldData, newData) {
         return newData.copyWith(

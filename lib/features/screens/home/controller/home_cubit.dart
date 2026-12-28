@@ -13,6 +13,8 @@ import 'package:newf/main.dart';
 import 'package:newf/features/screens/home/service/base_home_service.dart';
 
 import '../data/model/attendance_records_param.dart';
+import '../data/model/leaves_record_res/leaves_record_res.dart';
+import '../data/model/leaves_records_req_param.dart';
 import '../data/model/check_in_today_status_res/check_in_today_status_res.dart';
 import '../data/model/get_currenttendance_users/get_currenttendance_users.dart';
 import '../data/model/history_attendacne_res/history_attendacne_res.dart';
@@ -58,6 +60,8 @@ class HomeCubit extends BaseCubit<HomeState> {
     int get attendanceSummaryKeyCode => AppConstant.attendanceSummaryKeyCode;
 
     int get getAttendanceRecordsKeyCode => AppConstant.getAttendanceRecordsKeyCode;
+
+    int get getLeavesRecordsKeyCode => AppConstant.getLeavesRecordsKeyCode;
 
   @override
   Future<void> init() async {
@@ -179,6 +183,9 @@ class HomeCubit extends BaseCubit<HomeState> {
   @override
   Future<void> close() {
     // add every key in file
+    CancelManager.cancel(getLeavesRecordsKeyCode);
+
+    // add every key in file
     CancelManager.cancel(getAttendanceRecordsKeyCode);
 
     // add every key in file
@@ -292,6 +299,42 @@ class HomeCubit extends BaseCubit<HomeState> {
             ),
           ),
           onLeftCallback: (failure) => safeEmit(_current.copyWith(getAttendanceRecordsState: ErrorState(failure))),
+        ),
+      );
+    });
+  }
+
+  Future<void> getLeavesRecordsFunc(
+    BaseRequestBackType baseRequestBackType, {
+    LeavesRecordsReqParam? parameter,
+  }) async {
+    await CancelManager.runCancelableFun(getLeavesRecordsKeyCode, (token) async {
+      await _service.getLeavesRecordsServ(
+        RequestCallbackObserver<LeavesRecordRes, LeavesRecordsReqParam>(
+          baseRequestBackType: baseRequestBackType,
+          parameter: parameter,
+          cancelToken: token,
+          onLoadCallback: () => safeEmit(
+            _current.copyWith(
+              getLeavesRecordsState: (baseRequestBackType is Reload)
+                  ? Loading<LeavesRecordRes>()
+                  : Loading<LeavesRecordRes>(
+                      _current.getLeavesRecordsState is Success<LeavesRecordRes>
+                          ? (_current.getLeavesRecordsState
+                                  as Success<LeavesRecordRes>)
+                              .data
+                          : null,
+                    ),
+            ),
+          ),
+          onRightCallback: (data) => safeEmit(
+            _current.copyWith(
+              getLeavesRecordsState: Success(data, baseRequestBackType),
+            ),
+          ),
+          onLeftCallback: (failure) => safeEmit(
+            _current.copyWith(getLeavesRecordsState: ErrorState(failure)),
+          ),
         ),
       );
     });

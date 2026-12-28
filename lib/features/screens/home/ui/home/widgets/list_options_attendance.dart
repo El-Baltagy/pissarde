@@ -63,6 +63,15 @@ class ListOptionsAttendance extends StatelessWidget {
 
       if (StorageHelper.isAdminOrHrOrSupervisor) ...[
         (
+          icon: Icons.event_note_outlined,
+          title: 'leave_records'.tr(),
+          onTap: () => context.router.push(
+            LeavesRecordsRoute(
+              args: LeavesRecordsRouteArgs(homeCubit),
+            ),
+          ),
+        ),
+        (
           icon: Icons.fact_check_outlined,
           title: 'list_attendance_corrections'.tr(),
           onTap: () => context.router.push(

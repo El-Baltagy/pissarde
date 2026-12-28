@@ -92,7 +92,7 @@ class Leavetype with _$Leavetype, EquatableMixin {
     required bool requires_attachment,
     required bool is_paid,
     required bool is_active,
-    required String description,
+    required String? description,
   }) = _Leavetype;
 
   factory Leavetype.fromJson(Map<String, dynamic> json) => _$LeavetypeFromJson(json);

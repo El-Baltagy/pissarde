@@ -16,6 +16,8 @@ import 'package:newf/features/screens/home/data/model/daily_attendance_summary_r
 import 'package:newf/features/screens/home/data/model/get_currenttendance_users/get_currenttendance_users.dart';
 import 'package:newf/features/screens/home/data/model/get_daily_summary_attendance_param.dart';
 import 'package:newf/features/screens/home/data/model/history_attendacne_res/history_attendacne_res.dart';
+import 'package:newf/features/screens/home/data/model/leaves_record_res/leaves_record_res.dart';
+import 'package:newf/features/screens/home/data/model/leaves_records_req_param.dart';
 import 'package:newf/features/screens/home/data/model/list_attendance_corrections_res/list_attendance_corrections_res.dart';
 import 'package:newf/features/screens/home/data/model/review_attendance_correction_req_param.dart';
 import 'package:newf/features/screens/home/data/model/review_attendance_correction_res.dart';
@@ -126,5 +128,13 @@ class HomeLocalRepo implements BaseHomeRepo {
       return Right(GetCurrenttendanceUsers.fromJson(tuple!.$2));
     }
     return Left(Failure('No local data found.'));
+  }
+
+  @override
+  Future<Either<Failure, LeavesRecordRes>> getLeavesRecordsApi(
+    LeavesRecordsReqParam? parameter, {
+    CancelToken? cancelToken,
+  }) async {
+    return Left(Failure('Not supported locally.'));
   }
 }

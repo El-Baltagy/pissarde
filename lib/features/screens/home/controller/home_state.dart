@@ -5,6 +5,7 @@ abstract class HomeState {}
 
 class HomeLoaded extends HomeState {
   HomeLoaded({
+    this.getLeavesRecordsState,
     this.getAttendanceRecordsState,
     this.attendanceSummaryState,
     this.rotateBranchQrState,
@@ -29,10 +30,14 @@ class HomeLoaded extends HomeState {
       createAttendanceCorrectionState,
       reviewAttendanceCorrectionState,
       verifyBranchQrState,
-      rotateBranchQrState, attendanceSummaryState, getAttendanceRecordsState;
+      rotateBranchQrState,
+      attendanceSummaryState,
+      getAttendanceRecordsState,
+      getLeavesRecordsState;
   final HomeState? refreshOrInit;
 
   HomeLoaded copyWith({
+    BaseEmit? getLeavesRecordsState,
     BaseEmit? getAttendanceRecordsState,
     BaseEmit? attendanceSummaryState,
     BaseEmit? rotateBranchQrState,
@@ -51,6 +56,7 @@ class HomeLoaded extends HomeState {
     HomeState? refreshOrInit,
   }) {
     return HomeLoaded(
+      getLeavesRecordsState: getLeavesRecordsState ?? this.getLeavesRecordsState,
       getAttendanceRecordsState: getAttendanceRecordsState ?? this.getAttendanceRecordsState,
       attendanceSummaryState: attendanceSummaryState ?? this.attendanceSummaryState,
       rotateBranchQrState: rotateBranchQrState ?? this.rotateBranchQrState,

@@ -420,3 +420,17 @@ extends_next_day_example,"Example: from 18:00 to 06:00 (12 hours)","مثال: م
 day,Day,يوم,Gün
 days,Days,أيام,Gün
 hours,Hours,ساعات,Saat
+leave_records,Leave Records,سجل الإجازات,İzin Kayıtları
+filter_leave_records,Filter Leave Records,تصفية سجل الإجازات,İzin Kayıtlarını Filtrele
+no_leave_records,No leave records found,لا توجد سجلات إجازات,İzin kaydı bulunamadı
+all_leave_types,All leave types,جميع أنواع الإجازات,Tüm izin türleri
+all_employees,All employees,جميع الموظفين,Tüm çalışanlar
+per_page,Per page,عدد النتائج بالصفحة,Sayfa başına
+apply_filters,Apply Filters,تطبيق التصفية,Filtreleri Uygula
+reset_filters,Reset,إعادة تعيين,Sıfırla
+search_by_phone,Search by phone...,ابحث برقم الهاتف...,Telefon ile ara...
+search_by_email,Search by email...,ابحث بالبريد الإلكتروني...,E-posta ile ara...
+invalid_search_name,Enter a valid name (at least 2 letters),أدخل اسماً صحيحاً (حرفان على الأقل),Geçerli bir ad girin (en az 2 harf)
+invalid_search_phone,Enter a valid phone number (7-15 digits),أدخل رقم هاتف صحيحاً (7-15 رقماً),Geçerli bir telefon numarası girin (7-15 rakam)
+invalid_search_email,Enter a valid email address,أدخل بريداً إلكترونياً صحيحاً,Geçerli bir e-posta adresi girin
+name,Name,الاسم,Ad

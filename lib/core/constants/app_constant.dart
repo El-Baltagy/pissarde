@@ -147,5 +147,9 @@ abstract class AppConstant {
   static const String appVersionKeyCash = 'profile_appVersion_cache';
 
   static const int appVersionKeyCode = 7418;
+
+  static const String getLeavesRecordsKeyCash = 'home_getLeavesRecords_cache';
+
+  static const int getLeavesRecordsKeyCode = 8421;
 }
 

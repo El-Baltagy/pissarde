@@ -14,6 +14,8 @@ import 'package:newf/features/screens/home/data/repo/base_home_repo.dart';
 
 import '../../../login/data/model/shift_reusable_transformer.dart';
 import '../model/attendance_records_param.dart';
+import '../model/leaves_record_res/leaves_record_res.dart';
+import '../model/leaves_records_req_param.dart';
 import '../model/check_in_today_status_res/check_in_today_status_res.dart';
 import '../model/get_currenttendance_users/get_currenttendance_users.dart';
 import '../model/history_attendacne_res/history_attendacne_res.dart';
@@ -207,6 +209,22 @@ class HomeRemoteRepo implements BaseHomeRepo {
         caller: callerTag(),
       ),
       asObject: GetCurrenttendanceUsers.fromJson,
+    );
+  }
+
+  @override
+  Future<Either<Failure, LeavesRecordRes>> getLeavesRecordsApi(
+    LeavesRecordsReqParam? parameter, {
+    CancelToken? cancelToken,
+  }) async {
+    return handleResponse(
+      onCallData: dio.getData(
+        uri: EndPoints.getLeavesRecords,
+        query: parameter?.toJsonParameters(),
+        cancelToken: cancelToken,
+        caller: callerTag(),
+      ),
+      asObject: (map) => LeavesRecordRes.fromJson(transformShiftSchedules(map)),
     );
   }
 }

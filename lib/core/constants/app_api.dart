@@ -55,6 +55,8 @@ abstract class EndPoints {
   static const String getLeaveBalances = "/api/leaves/balances";
   // قائمة أنواع الإجازات  (سنوية، مرضية،
   static const String getLeaveTypes = "/api/leaves/types";
+  // سجل الإجازات للمدير والـ HR
+  static const String getLeavesRecords = "/api/leaves/records";
 
   ///attendance
 

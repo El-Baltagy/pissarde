@@ -8,6 +8,8 @@ import 'package:newf/features/screens/home/data/model/check_in_req_param.dart';
 import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
 
 import '../model/attendance_records_param.dart';
+import '../model/leaves_record_res/leaves_record_res.dart';
+import '../model/leaves_records_req_param.dart';
 import '../model/check_in_today_status_res/check_in_today_status_res.dart';
 import '../model/get_currenttendance_users/get_currenttendance_users.dart';
 import '../model/rotate_branch_qr_code_res/rotate_branch_qr_code_res.dart';
@@ -93,6 +95,12 @@ abstract class BaseHomeRepo extends BaseRepo {
   /// Abstract contract — implemented by [HomeRemoteRepo].
   Future<Either<Failure, GetCurrenttendanceUsers>> getAttendanceRecordsApi(
     AttendanceRecordsParam? parameter, {
+    CancelToken? cancelToken,
+  });
+
+  /// Abstract contract — implemented by [HomeRemoteRepo].
+  Future<Either<Failure, LeavesRecordRes>> getLeavesRecordsApi(
+    LeavesRecordsReqParam? parameter, {
     CancelToken? cancelToken,
   });
 }

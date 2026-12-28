@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:newf/core/extension/context.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -12,9 +11,10 @@ class LeaveBalanceCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final remaining = item.remaining_days;
-    final allocated = item.allocated_days;
-    final ratio = allocated > 0 ? (remaining / allocated).clamp(0.0, 1.0) : 0.0;
+    final allocatedTotalHours = item.allocated_breakdown?.total_hours ?? 0;
+    final usedTotalHours = item.used_breakdown?.total_hours ?? 0;
+    final pendingTotalHours = item.pending_breakdown?.total_hours ?? 0;
+    final remainingTotalHours = item.remaining_breakdown?.total_hours ?? 0;
 
     return Semantics(
       label: 'Leave balance for ${item.leave_type.name}',
@@ -44,45 +44,64 @@ class LeaveBalanceCardWidget extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSizes.s12),
                 Expanded(
-                  child: Text(item.leave_type.name, style: AppTextStyles.font14Bold),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppPadding.p8,
-                    vertical: AppPadding.p4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.tagApprovedBg,
-                    borderRadius: BorderRadius.circular(AppSizes.r8),
-                  ),
                   child: Text(
-                    '$remaining ${'days_remaining'.tr()}',
-                    style: AppTextStyles.font11Bold.copyWith(
-                      color: AppColors.tagApprovedText,
-                    ),
+                    item.leave_type.name,
+                    style: AppTextStyles.font14Bold,
                   ),
-                ),
+                )
               ],
             ),
             const SizedBox(height: AppSizes.s12),
-            // Progress bar
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AppSizes.r4),
-              child: LinearProgressIndicator(
-                value: ratio,
-                backgroundColor: AppColors.cardBorder,
-                color: AppColors.statusLeaveText,
-                minHeight: 8,
-              ),
+            // Segmented Progress bar
+            _buildSegmentedProgressBar(
+              allocated: allocatedTotalHours,
+              used: usedTotalHours,
+              pending: pendingTotalHours,
+              remaining: remainingTotalHours,
             ),
             const SizedBox(height: AppSizes.s12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // 2x2 Breakdown Grid
+            Column(
+              spacing: AppSizes.s8,
               children: [
-                _stat('allocated_days'.tr(), item.allocated_days, context.theme.primaryColor),
-                _stat('used_days'.tr(), item.used_days, AppColors.statusAbsentText),
-                _stat('pending_days'.tr(), item.pending_days, AppColors.tagReviewText),
-                _stat('remaining_days'.tr(), item.remaining_days, AppColors.tagApprovedText),
+                Row(
+                  spacing: AppSizes.s8,
+                  children: [
+                    Expanded(
+                      child: _breakdownTile(
+                        title: 'allocated_days'.tr(),
+                        breakdown: item.allocated_breakdown,
+                        color: AppColors.statusLeaveText,
+                      ),
+                    ),
+                    Expanded(
+                      child: _breakdownTile(
+                        title: 'used_days'.tr(),
+                        breakdown: item.used_breakdown,
+                        color: AppColors.statusAbsentText,
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  spacing: AppSizes.s8,
+                  children: [
+                    Expanded(
+                      child: _breakdownTile(
+                        title: 'pending_days'.tr(),
+                        breakdown: item.pending_breakdown,
+                        color: AppColors.tagReviewText,
+                      ),
+                    ),
+                    Expanded(
+                      child: _breakdownTile(
+                        title: 'remaining_days'.tr(),
+                        breakdown: item.remaining_breakdown,
+                        color: AppColors.tagApprovedText,
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ],
@@ -91,13 +110,138 @@ class LeaveBalanceCardWidget extends StatelessWidget {
     );
   }
 
-  Widget _stat(String label, int value, Color color) {
-    return Column(
-      children: [
-        Text('$value', style: AppTextStyles.font14Bold.copyWith(color: color)),
-        const SizedBox(height: AppSizes.s2),
-        Text(label, style: AppTextStyles.font11Regular),
-      ],
+
+
+  Widget _buildSegmentedProgressBar({
+    required int allocated,
+    required int used,
+    required int pending,
+    required int remaining,
+  }) {
+    final sumParts = used + pending + remaining;
+    final total = allocated > sumParts ? allocated : sumParts;
+    final unallocated = total - sumParts;
+
+    if (total <= 0) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(AppSizes.r4),
+        child: Container(
+          height: 8,
+          width: double.infinity,
+          color: AppColors.cardBorder,
+        ),
+      );
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppSizes.r4),
+      child: SizedBox(
+        height: 8,
+        child: Row(
+          children: [
+            if (used > 0)
+              Expanded(
+                flex: used,
+                child: Container(color: AppColors.statusAbsentText),
+              ),
+            if (pending > 0)
+              Expanded(
+                flex: pending,
+                child: Container(color: AppColors.tagReviewText),
+              ),
+            if (remaining > 0)
+              Expanded(
+                flex: remaining,
+                child: Container(color: AppColors.tagApprovedText),
+              ),
+            if (unallocated > 0)
+              Expanded(
+                flex: unallocated,
+                child: Container(
+                  color: AppColors.statusLeaveText.withValues(alpha: 0.25),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _formatDaysAndHours(BreakDownItem? breakdown) {
+    final days = breakdown?.days ?? 0;
+    final hours = breakdown?.hours ?? 0;
+    final dayUnit = days == 1 ? 'day'.tr() : 'days'.tr();
+    final hourUnit = hours == 1 ? 'hour'.tr() : 'hours'.tr();
+
+    if (hours > 0 && days > 0) {
+      return '$days $dayUnit · $hours $hourUnit';
+    }
+    if (hours > 0) {
+      return '$hours $hourUnit';
+    }
+    return '$days $dayUnit';
+  }
+
+  Widget _breakdownTile({
+    required String title,
+    required BreakDownItem? breakdown,
+    required Color color,
+  }) {
+    final apiLabel = breakdown?.label?.trim();
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppPadding.p10,
+        vertical: AppPadding.p8,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(AppSizes.r10),
+        border: Border.all(
+          color: color.withValues(alpha: 0.18),
+          width: AppSizes.s1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSizes.s4,
+        children: [
+          Row(
+            spacing: AppSizes.s6,
+            children: [
+              Container(
+                width: AppSizes.s6,
+                height: AppSizes.s6,
+                decoration: BoxDecoration(
+                  color: color,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  title,
+                  style: AppTextStyles.font11Regular.copyWith(
+                    color: AppColors.contractorGreyText,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          Text(
+            (apiLabel != null && apiLabel.isNotEmpty)
+                ? apiLabel
+                : _formatDaysAndHours(breakdown),
+            style: AppTextStyles.font13Medium.copyWith(
+              color: color,
+              fontWeight: FontWeight.w700,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
     );
   }
 }

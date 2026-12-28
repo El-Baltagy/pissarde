@@ -417,3 +417,6 @@ update_now,Update Now,تحديث الآن,Şimdi Güncelle
 extends_next_day,Shift extends to next day,وردية تمتد إلى اليوم التالي,Ertesi güne sarkan vardiya
 
 extends_next_day_example,"Example: from 18:00 to 06:00 (12 hours)","مثال: من 18:00 مساءً إلى 06:00 صباحاً (12 ساعة)","Örnek: 18:00 - 06:00 (12 saat)"
+day,Day,يوم,Gün
+days,Days,أيام,Gün
+hours,Hours,ساعات,Saat

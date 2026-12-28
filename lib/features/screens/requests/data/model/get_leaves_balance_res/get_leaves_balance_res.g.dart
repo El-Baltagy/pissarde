@@ -28,14 +28,26 @@ _$BalanceItemImpl _$$BalanceItemImplFromJson(Map<String, dynamic> json) =>
       user_id: (json['user_id'] as num).toInt(),
       leave_type_id: (json['leave_type_id'] as num).toInt(),
       year: (json['year'] as num).toInt(),
-      allocated_days: (json['allocated_days'] as num).toInt(),
-      used_days: (json['used_days'] as num).toInt(),
-      pending_days: (json['pending_days'] as num).toInt(),
-      remaining_days: (json['remaining_days'] as num).toInt(),
       created_at: json['created_at'] as String,
       updated_at: json['updated_at'] as String,
       leave_type:
           LeaveTypeItem.fromJson(json['leave_type'] as Map<String, dynamic>),
+      allocated_breakdown: json['allocated_breakdown'] == null
+          ? null
+          : BreakDownItem.fromJson(
+              json['allocated_breakdown'] as Map<String, dynamic>),
+      used_breakdown: json['used_breakdown'] == null
+          ? null
+          : BreakDownItem.fromJson(
+              json['used_breakdown'] as Map<String, dynamic>),
+      pending_breakdown: json['pending_breakdown'] == null
+          ? null
+          : BreakDownItem.fromJson(
+              json['pending_breakdown'] as Map<String, dynamic>),
+      remaining_breakdown: json['remaining_breakdown'] == null
+          ? null
+          : BreakDownItem.fromJson(
+              json['remaining_breakdown'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$BalanceItemImplToJson(_$BalanceItemImpl instance) =>
@@ -44,11 +56,27 @@ Map<String, dynamic> _$$BalanceItemImplToJson(_$BalanceItemImpl instance) =>
       'user_id': instance.user_id,
       'leave_type_id': instance.leave_type_id,
       'year': instance.year,
-      'allocated_days': instance.allocated_days,
-      'used_days': instance.used_days,
-      'pending_days': instance.pending_days,
-      'remaining_days': instance.remaining_days,
       'created_at': instance.created_at,
       'updated_at': instance.updated_at,
       'leave_type': instance.leave_type.toJson(),
+      'allocated_breakdown': instance.allocated_breakdown?.toJson(),
+      'used_breakdown': instance.used_breakdown?.toJson(),
+      'pending_breakdown': instance.pending_breakdown?.toJson(),
+      'remaining_breakdown': instance.remaining_breakdown?.toJson(),
+    };
+
+_$BreakDownItemImpl _$$BreakDownItemImplFromJson(Map<String, dynamic> json) =>
+    _$BreakDownItemImpl(
+      days: (json['days'] as num).toInt(),
+      hours: (json['hours'] as num).toInt(),
+      total_hours: (json['total_hours'] as num).toInt(),
+      label: json['label'] as String?,
+    );
+
+Map<String, dynamic> _$$BreakDownItemImplToJson(_$BreakDownItemImpl instance) =>
+    <String, dynamic>{
+      'days': instance.days,
+      'hours': instance.hours,
+      'total_hours': instance.total_hours,
+      'label': instance.label,
     };

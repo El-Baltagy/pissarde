@@ -35,13 +35,15 @@ class BalanceItem with _$BalanceItem, EquatableMixin {
     required int user_id,
     required int leave_type_id,
     required int year,
-    required int allocated_days,
-    required int used_days,
-    required int pending_days,
-    required int remaining_days,
+
     required String created_at,
     required String updated_at,
     required LeaveTypeItem leave_type,
+
+    required BreakDownItem? allocated_breakdown,
+    required BreakDownItem? used_breakdown,
+    required BreakDownItem? pending_breakdown,
+    required BreakDownItem? remaining_breakdown,
   }) = _BalanceItem;
 
   factory BalanceItem.fromJson(Map<String, dynamic> json) => _$BalanceItemFromJson(json);
@@ -52,10 +54,10 @@ class BalanceItem with _$BalanceItem, EquatableMixin {
     user_id,
     leave_type_id,
     year,
-    allocated_days,
-    used_days,
-    pending_days,
-    remaining_days,
+    allocated_breakdown,
+    used_breakdown,
+    pending_breakdown,
+    remaining_breakdown,
     created_at,
     updated_at,
     leave_type,
@@ -64,3 +66,25 @@ class BalanceItem with _$BalanceItem, EquatableMixin {
 }
 
 
+@freezed
+class BreakDownItem with _$BreakDownItem, EquatableMixin {
+  const BreakDownItem._();
+  @JsonSerializable(explicitToJson: true)
+  const factory BreakDownItem({
+    required int days,
+    required int hours ,
+    required int total_hours,
+    required String? label,
+  }) = _BreakDownItem;
+
+  factory BreakDownItem.fromJson(Map<String, dynamic> json) => _$BreakDownItemFromJson(json);
+
+  @override
+  List<Object?> get props => [
+    days,
+    hours,
+    total_hours,
+    label,
+  ];
+
+}

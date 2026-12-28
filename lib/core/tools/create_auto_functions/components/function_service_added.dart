@@ -10,7 +10,6 @@ Future<void> addFunctionToService({
   required String svcPath,       // concrete remote service file
 }) async {
   final p = PathConstants();
-  final cacheKeyName = '${functionName}KeyCash';
 
   // ── 1. Inject abstract method signature into BaseHomeService ──────────────
   //
@@ -32,9 +31,8 @@ Future<void> addFunctionToService({
 
   // ── 2. Inject concrete implementation into HomeRemoteService ──────────────
   //
-  // This is where the actual caching + repo call lives.
-  // _remoteRepo is typed as BaseHomeRepo (abstraction), not the concrete class.
-  await injectImport(filePath: svcPath, importLine: "import 'package:${p.projectName}/core/constants/app_constant.dart';");
+  // Both _localRepo and _remoteRepo are typed as BaseHomeRepo (abstraction),
+  // resolved via GetIt instanceName tags.
   await injectImport(filePath: svcPath, importLine: "import 'package:${p.projectName}/core/constants/app_typedef.dart';");
 
   await injectIntoClass(
@@ -46,26 +44,17 @@ Future<void> addFunctionToService({
   Future<void> ${functionName}Serv(
     RequestCallbackObserver<$returnType, $paramType> requestInfo,
   ) {
-    const cacheKey = AppConstant.$cacheKeyName;
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.${functionName}Api(
         requestInfo.parameter,
         cancelToken: token,
       ),
       fetchLocal: () async {
-        final tuple = await _localRepo.readData(cacheKey);
-
-        if (tuple?.\$1['pr'] == _localRepo.primarySessionId) {
-          return $returnType.fromJson(tuple!.\$2);
-        }
-        return null;
+        final result = await _localRepo.${functionName}Api(
+          requestInfo.parameter,
+        );
+        return result.fold((_) => null, (data) => data);
       },
-      saveLocal: (old, newData) async {
-        if (newData != null) {
-          await _localRepo.saveData(cacheKey, savedData: newData.toJson());
-        }
-      },
-      clearLocal: () => _localRepo.clearData(cacheKey),
     );
   }''',
     checkDuplicate: 'Future<void> ${functionName}Serv(',

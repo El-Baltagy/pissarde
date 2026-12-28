@@ -56,17 +56,16 @@ void _createRemoteServiceClass(String servicePath) {
   if (!file.existsSync()) {
     final content = '''
 import 'package:newf/core/shared/methods/print.dart';
-import 'package:${PathConstants().projectName}/core/base/base_local_repo.dart';
 import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/data/repo/${PathConstants().baseRepoFileName()}';
 import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/service/${PathConstants().baseServiceFileName()}';
 
 /// Concrete implementation of [${PathConstants().baseServiceName()}].
-/// Depends on [${PathConstants().baseRepoName()}] (abstraction), not on the remote repo directly.
+/// Depends on [${PathConstants().baseRepoName()}] (abstraction) for both local and remote repos.
 class ${PathConstants().serviceName()} implements ${PathConstants().baseServiceName()} {
-  ${PathConstants().serviceName()}(this._remoteRepo, this._localRepo);
+  ${PathConstants().serviceName()}(this._localRepo, this._remoteRepo);
 
+  final ${PathConstants().baseRepoName()} _localRepo;
   final ${PathConstants().baseRepoName()} _remoteRepo;
-  final BaseLocalRepo _localRepo;
 }
 ''';
     file.writeAsStringSync(content);

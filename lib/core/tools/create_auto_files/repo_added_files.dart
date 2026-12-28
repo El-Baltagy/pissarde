@@ -12,6 +12,7 @@ class RepoAddRequiredFiles extends BaseAddRequiredFiles {
     final modelDir = Directory('${PathConstants().folderPath(folder)}/model');
     final baseRepoDir = Directory(PathConstants().baseRepoPath());
     final remoteRepoDir = Directory(PathConstants().repoPath());
+    final localRepoDir = Directory(PathConstants().repoPath());
 
     /// create model folder
     if (!modelDir.existsSync()) {
@@ -24,6 +25,9 @@ class RepoAddRequiredFiles extends BaseAddRequiredFiles {
 
     /// create remote repo folder and file (concrete implementation)
     _createRemoteRepoDir(remoteRepoDir);
+
+    /// create local repo folder and file (concrete implementation)
+    _createLocalRepoDir(localRepoDir);
   }
 
   void _createBaseRepoDir(Directory dir) {
@@ -40,6 +44,14 @@ class RepoAddRequiredFiles extends BaseAddRequiredFiles {
       print('📁 Created remote repo folder: ${dir.path}');
     }
     _createRemoteRepoClass(dir.path);
+  }
+
+  void _createLocalRepoDir(Directory dir) {
+    if (!dir.existsSync()) {
+      dir.createSync(recursive: true);
+      print('📁 Created local repo folder: ${dir.path}');
+    }
+    _createLocalRepoClass(dir.path);
   }
 }
 
@@ -94,5 +106,29 @@ class ${PathConstants().repoName()} implements ${PathConstants().baseRepoName()}
     print('📄 Created remote repo Dart file: $filePath');
   } else {
     print('⚠️ Remote repo Dart file already exists: $filePath');
+  }
+}
+
+// ─── Concrete local repo ───────────────────────────────────────────────────
+
+void _createLocalRepoClass(String repoPath) {
+  final filePath = '$repoPath/${PathConstants().localRepoFileName()}';
+  final file = File(filePath);
+
+  if (!file.existsSync()) {
+    final content = '''
+import 'package:${PathConstants().projectName}/core/base/base_local_repo.dart';
+import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/data/repo/${PathConstants().baseRepoFileName()}';
+
+/// Concrete local implementation of [${PathConstants().baseRepoName()}].
+class ${PathConstants().localRepoName()} implements ${PathConstants().baseRepoName()} {
+  final BaseLocalRepo _localRepo;
+  ${PathConstants().localRepoName()}(this._localRepo);
+}
+''';
+    file.writeAsStringSync(content);
+    print('📄 Created local repo Dart file: $filePath');
+  } else {
+    print('⚠️ Local repo Dart file already exists: $filePath');
   }
 }

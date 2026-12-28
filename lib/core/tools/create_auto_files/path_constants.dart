@@ -56,6 +56,16 @@ class PathConstants {
 
   String remoteRepoFileName() => '${name}_remote_repo.dart';
 
+  /// Concrete local repo — e.g. HomeLocalRepo
+  String localRepoName() => "${toPascalCase(name)}LocalRepo";
+
+  String localRepoFileName() => '${name}_local_repo.dart';
+
+  /// GetIt instanceName tags to distinguish local vs remote [baseRepoName] registrations
+  String localRepoTag() => '${name}_local';
+
+  String remoteRepoTag() => '${name}_remote';
+
   /// Abstract base repo — e.g. BaseHomeRepo
   String baseRepoName() => "Base${toPascalCase(name)}Repo";
 

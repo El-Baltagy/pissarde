@@ -1,3 +1,4 @@
+import 'dart:io';
 import '../../create_auto_files/path_constants.dart';
 import 'function_script_helpers.dart';
 
@@ -8,8 +9,10 @@ Future<void> addFunctionToRepo({
   required String paramType,
   required String baseRepoPath,   // abstract base repo file
   required String repoPath,       // concrete remote repo file
+  required String localRepoPath,  // concrete local repo file
 }) async {
   final p = PathConstants();
+  final cacheKeyName = '${functionName}KeyCash';
 
   // ── 1. Inject abstract method signature into BaseHomeRepo ─────────────────
   //
@@ -24,7 +27,7 @@ Future<void> addFunctionToRepo({
     className: p.baseRepoName(),
     displayName: 'base repo (abstract)',
     injection: '''
-  /// Abstract contract — implemented by [${p.repoName()}].
+  /// Abstract contract — implemented by [${p.repoName()}] and [${p.localRepoName()}].
   Future<Either<Failure, $returnType>> ${functionName}Api(
     $paramType? parameter, {
     CancelToken? cancelToken,
@@ -61,4 +64,35 @@ Future<void> addFunctionToRepo({
   }''',
     checkDuplicate: 'Future<Either<Failure, $returnType>> ${functionName}Api(',
   );
+
+  // ── 3. Inject concrete implementation into HomeLocalRepo ──────────────────
+  //
+  // Implements the same BaseHomeRepo contract using local Hive storage.
+  if (File(localRepoPath).existsSync()) {
+    await injectImport(filePath: localRepoPath, importLine: "import 'package:${p.projectName}/core/constants/app_constant.dart';");
+    await injectImport(filePath: localRepoPath, importLine: "import 'package:dartz/dartz.dart';");
+    await injectImport(filePath: localRepoPath, importLine: "import 'package:dio/dio.dart';");
+    await injectImport(filePath: localRepoPath, importLine: "import 'package:${p.projectName}/core/api_helper/dio_error_handler.dart';");
+
+    await injectIntoClass(
+      filePath: localRepoPath,
+      className: p.localRepoName(),
+      displayName: 'local repo (concrete)',
+      injection: '''
+  @override
+  Future<Either<Failure, $returnType>> ${functionName}Api(
+    $paramType? parameter, {
+    CancelToken? cancelToken,
+  }) async {
+    final tuple = await _localRepo.readData(AppConstant.$cacheKeyName);
+    if (tuple?.\$1['pr'] == _localRepo.primarySessionId) {
+      return Right($returnType.fromJson(tuple!.\$2));
+    }
+    return Left(Failure('No local data found.'));
+  }''',
+      checkDuplicate: 'Future<Either<Failure, $returnType>> ${functionName}Api(',
+    );
+  } else {
+    print('⚠️  [local repo (concrete)] File not found: $localRepoPath — skipped.');
+  }
 }

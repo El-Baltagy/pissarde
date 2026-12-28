@@ -78,6 +78,7 @@ class AppLocator {
       importLines.first,
       '''// ── ${PathConstants().name} ──────────────────────────────────────────────────────
 import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/data/repo/${PathConstants().baseRepoFileName()}';
+import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/data/repo/${PathConstants().localRepoFileName()}';
 import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/data/repo/${PathConstants().remoteRepoFileName()}';
 import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/service/${PathConstants().baseServiceFileName()}';
 import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/service/${PathConstants().serviceFileName()}';
@@ -98,10 +99,16 @@ ${importLines.first}''',
       // means GetIt will return the concrete class whenever any module asks
       // for the abstract type — full Dependency Inversion via the service locator.
       String additionalCode = '''    $hint
-    // Repo layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<${PathConstants().baseRepoName()}>(() => ${PathConstants().repoName()}(_sl()));
-    // Service layer: register the concrete impl under the abstract type
-    _sl.registerLazySingleton<${PathConstants().baseServiceName()}>(() => ${PathConstants().serviceName()}(_sl<${PathConstants().baseRepoName()}>(), _sl()));
+    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
+    _sl.registerLazySingleton<${PathConstants().baseRepoName()}>(() => ${PathConstants().localRepoName()}(_sl()),instanceName: '${PathConstants().localRepoTag()}');
+    _sl.registerLazySingleton<${PathConstants().baseRepoName()}>(() => ${PathConstants().repoName()}(_sl()),instanceName: '${PathConstants().remoteRepoTag()}');
+    // Service layer: inject local and remote BaseRepo instances by tag
+    _sl.registerLazySingleton<${PathConstants().baseServiceName()}>(
+      () => ${PathConstants().serviceName()}(
+        _sl<${PathConstants().baseRepoName()}>(instanceName: '${PathConstants().localRepoTag()}'),
+        _sl<${PathConstants().baseRepoName()}>(instanceName: '${PathConstants().remoteRepoTag()}'),
+      ),
+    );
     // Controller layer: factory so a fresh cubit is created per BlocProvider
     $controllerTxt''';
 

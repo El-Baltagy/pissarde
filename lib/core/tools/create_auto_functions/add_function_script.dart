@@ -61,8 +61,10 @@ Future<void> main(List<dynamic> args) async {
 
   final baseFeature   = 'lib/features/screens/$featureName';
 
-  // Concrete remote repo  →  data/repo/remote/home_remote_repo.dart
+  // Concrete remote repo  →  data/repo/home_remote_repo.dart
   final repoPath      = '$baseFeature/data/repo/${p.remoteRepoFileName()}';
+  // Concrete local repo   →  data/repo/home_local_repo.dart
+  final localRepoPath = '$baseFeature/data/repo/${p.localRepoFileName()}';
   // Abstract base repo    →  data/repo/base_home_repo.dart
   final baseRepoPath  = '$baseFeature/data/repo/${p.baseRepoFileName()}';
 
@@ -91,7 +93,7 @@ Future<void> main(List<dynamic> args) async {
   await registerIntConstant(keyCodeName, '${featureName}_$functionName'.hashCode % 10000);
   await registerApiEndpoint(functionName);
 
-  // 2. Repo  (abstract signature + concrete implementation)
+  // 2. Repo  (abstract signature + concrete remote & local implementations)
   await addFunctionToRepo(
     featureName: featureName,
     functionName: functionName,
@@ -99,6 +101,7 @@ Future<void> main(List<dynamic> args) async {
     paramType: paramType,
     baseRepoPath: baseRepoPath,
     repoPath: repoPath,
+    localRepoPath: localRepoPath,
   );
 
   // 3. Service  (abstract signature + concrete implementation)

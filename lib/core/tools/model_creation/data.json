@@ -1,0 +1,109 @@
+{
+
+  "data": [
+    {
+      "id": 67,
+      "user_id": 181,
+      "leave_type_id": 1,
+      "start_date": "2026-12-28",
+      "end_date": "2026-12-28",
+      "total_days": 1,
+      "hours": null,
+      "reason": " ",
+      "emergency_phone": null,
+      "attachment_path": null,
+      "status": "approved",
+      "review_notes": null,
+      "attachment_url": null,
+      "user": {
+        "id": 181,
+        "name": "MUHAMMED JIHAD KEFTARO",
+        "email": null,
+        "employee_code": "EMP-0181",
+        "phone": "05319557701",
+        "role": {
+          "value": "sales_employee",
+          "label": "\u0645\u0648\u0638\u0641 \u0645\u0628\u064a\u0639\u0627\u062a"
+        },
+        "employee_type": {
+          "value": "sales",
+          "label": "\u0645\u0628\u064a\u0639\u0627\u062a"
+        },
+        "work_type": {
+          "value": "in_office",
+          "label": "\u062d\u0636\u0648\u0631\u064a (\u062f\u0627\u062e\u0644 \u0627\u0644\u0641\u0631\u0639)",
+          "requires_qr": true
+        },
+        "branch": {
+          "id": 1,
+          "name": "Warehouse & Factory Location",
+          "code": "IND-01",
+          "latitude": 41.0208645000000018399077816866338253021240234375,
+          "longitude": 28.701001999999999014789864304475486278533935546875,
+          "geofence_radius_meters": 50
+        },
+        "supervisor": {
+          "id": 73,
+          "name": "MOHAMMAD AL MOUH",
+          "email": null
+        },
+        "shift": {
+          "id": 1,
+          "name": "\u0648\u0631\u062f\u064a\u0629 \u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639 \u0648\u0627\u0644\u0645\u0639\u0645\u0644",
+          "code": "SHIFT-001",
+          "grace_period_minutes": 15,
+          "extends_next_day": false,
+          "weekly_schedule": {
+            "1": {
+              "start_time": "08:00",
+              "end_time": "16:57"
+            },
+            "2": {
+              "start_time": "08:00",
+              "end_time": "16:57"
+            },
+            "3": {
+              "start_time": "08:00",
+              "end_time": "16:57"
+            },
+            "4": {
+              "start_time": "08:00",
+              "end_time": "16:57"
+            },
+            "5": {
+              "start_time": "08:00",
+              "end_time": "16:57"
+            },
+            "6": {
+              "start_time": "08:00",
+              "end_time": "12:57"
+            }
+          }
+        },
+        "duty_authorized_branch_ids": null,
+        "hire_date": "2015-05-20",
+        "is_active": true,
+        "lang": "ar",
+        "created_at": "2026-12-09T23:04:13"
+      },
+      "leave_type": {
+        "id": 1,
+        "name": "\u0627\u0644\u0625\u062c\u0627\u0632\u0629 \u0627\u0644\u0633\u0646\u0648\u064a\u0629 \u0627\u0644\u0645\u0623\u062c\u0648\u0631\u0629",
+        "name_ar": "\u0627\u0644\u0625\u062c\u0627\u0632\u0629 \u0627\u0644\u0633\u0646\u0648\u064a\u0629 \u0627\u0644\u0645\u0623\u062c\u0648\u0631\u0629",
+        "name_en": "Paid Annual Leave",
+        "name_tr": "Y\u0131ll\u0131k \u00dccretli \u0130zin",
+        "code": "annual",
+        "default_days_per_year": 14,
+        "default_days_over_5_years": 21,
+        "requires_attachment": false,
+        "is_paid": true,
+        "is_active": true,
+        "description": ""
+      }
+    }
+  ],
+
+   "last_page": 3,
+  "current_page": 1,
+  "total": 54
+}

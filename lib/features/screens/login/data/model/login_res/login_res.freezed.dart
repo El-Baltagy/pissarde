@@ -1509,7 +1509,7 @@ class _$ShiftImpl extends _Shift {
       required this.break_duration_minutes,
       required this.employees_count,
       required this.is_active,
-      this.extends_next_day,
+      required this.extends_next_day,
       required final List<WeeklyscheduleItem> weekly_schedule})
       : _weekly_schedule = weekly_schedule,
         super._();
@@ -1570,7 +1570,7 @@ abstract class _Shift extends Shift {
       required final int? break_duration_minutes,
       required final int? employees_count,
       required final bool? is_active,
-      final bool? extends_next_day,
+      required final bool? extends_next_day,
       required final List<WeeklyscheduleItem> weekly_schedule}) = _$ShiftImpl;
   const _Shift._() : super._();
 

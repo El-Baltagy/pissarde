@@ -2,7 +2,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
-import '../../../../login/data/model/login_res/login_res.dart' hide User;
 import '../get_leaves_types_res/get_leaves_types_res.dart';
 
 part 'get_pending_approval_leaves_res.freezed.dart';

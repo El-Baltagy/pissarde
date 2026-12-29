@@ -4,22 +4,18 @@ class _LeavesRecordsSearchField extends StatelessWidget {
   const _LeavesRecordsSearchField({
     required this.controller,
     required this.keyboardType,
-    required this.hintText,
-    required this.errorText,
+     required this.errorText,
     required this.onSubmitted,
     required this.onClear,
     required this.onClearError,
-    required this.onDebouncedSearch,
+    required this.onDebouncedSearch, required this.inputFormatters,
   });
 
   final TextEditingController controller;
   final TextInputType keyboardType;
-  final String hintText;
   final String? errorText;
-  final VoidCallback onSubmitted;
-  final VoidCallback onClear;
-  final VoidCallback onClearError;
-  final VoidCallback onDebouncedSearch;
+  final List<TextInputFormatter>  inputFormatters;
+  final VoidCallback onSubmitted, onClear, onClearError, onDebouncedSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -29,33 +25,25 @@ class _LeavesRecordsSearchField extends StatelessWidget {
         builder: (context, rebuild) => TextFormField(
           controller: controller,
           keyboardType: keyboardType,
-          textInputAction: TextInputAction.search,
+          textInputAction:  .search,
           onFieldSubmitted: (_) => onSubmitted(),
           style: AppTextStyles.font13Regular,
+          inputFormatters: inputFormatters,
           decoration: InputDecoration(
-            hintText: hintText,
+            hintText: 'enter_some_thing'.tr(),
             hintStyle: AppTextStyles.font12Regular.copyWith(
               color: AppColors.contractorGreyText,
             ),
             filled: true,
             fillColor: AppColors.lightSurface,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: AppPadding.p12,
-              vertical: AppPadding.p10,
-            ),
-            suffixIcon: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (controller.text.isNotEmpty)
-                  IconButton(
-                    icon: const Icon(
-                      Icons.close_rounded,
-                      size: AppSizes.s18,
-                    ),
-                    onPressed: onClear,
-                  ),
-              ],
-            ),
+            contentPadding:.fromSTEB(AppPadding.p10, 0, 0, 0),
+            suffixIcon:  controller.text.isNotEmpty?  IconButton(
+              icon: const Icon(
+                Icons.close_rounded,
+                size: AppSizes.s18,
+              ),
+              onPressed: onClear,
+            ):null ,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppSizes.r10),
               borderSide: const BorderSide(

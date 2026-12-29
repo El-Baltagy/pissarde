@@ -99,21 +99,30 @@ class _LeavesRecordsFilterPageState extends LeavesRecordsFilterPageBaseState {
               _LeavesRecordsFilterLeaveTypeSelector(
                 selectedNotifier: selectedLeaveTypeNotifier,
                 selectedId: selectedLeaveTypeId,
-                onSelected: (id) => selectedLeaveTypeId = id,
+                onSelected: (id, name) {
+                  selectedLeaveTypeId = id;
+                  selectedLeaveTypeName = name;
+                },
               ),
 
               // Branch bottom-sheet selector
               _LeavesRecordsFilterBranchSelector(
                 selectedNotifier: selectedBranchNotifier,
                 selectedId: selectedBranchId,
-                onSelected: (id) => selectedBranchId = id,
+                onSelected: (id, name) {
+                  selectedBranchId = id;
+                  selectedBranchName = name;
+                },
               ),
 
               // Employee (user_id) paginated bottom-sheet selector
               _LeavesRecordsFilterEmployeeSelector(
                 selectedNotifier: selectedEmployeeNotifier,
                 selectedId: selectedUserId,
-                onSelected: (id) => selectedUserId = id,
+                onSelected: (id, name) {
+                  selectedUserId = id;
+                  selectedUserName = name;
+                },
               ),
 
               // Date range pickers

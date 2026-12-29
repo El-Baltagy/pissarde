@@ -2,12 +2,14 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
 import 'package:newf/core/extension/context.dart';
 import 'package:newf/core/shared/widgets/app_bar.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -74,23 +76,28 @@ class _LeavesRecordsPageState extends LeavesRecordsPageBaseState {
                           spacing: AppSizes.s8,
                           children: [
                             // Search mode dropdown (name / phone / email)
-                            _LeavesRecordsSearchTypeDropdown(
-                              selectedSearchType: selectedSearchType,
-                              onChanged: onSearchTypeChanged,
+                            Expanded(
+                              flex: 5,
+                              child: _LeavesRecordsSearchTypeDropdown(
+                                selectedSearchType: selectedSearchType,
+                                onChanged: onSearchTypeChanged,
+                              ),
                             ),
 
                             // Search text field with regex validation
                             Expanded(
+                              flex: 6,
                               child: _LeavesRecordsSearchField(
                                 controller: searchController,
-                                keyboardType: searchKeyboardType,
-                                hintText: searchHintText,
+                                keyboardType: selectedSearchType.getLeaveRecordSearchData.textInputType ,
                                 errorText: searchErrorText,
                                 onSubmitted: onSubmitSearch,
+
                                 onClear: onClearSearch,
                                 onClearError: () =>
                                     setState(() => searchErrorText = null),
                                 onDebouncedSearch: onSubmitSearch,
+                                inputFormatters: selectedSearchType.getLeaveRecordSearchData.inputFormatters,
                               ),
                             ),
 
@@ -112,7 +119,7 @@ class _LeavesRecordsPageState extends LeavesRecordsPageBaseState {
                       if (filterCount > 0)
                         _LeavesRecordsActiveFiltersBar(
                           activeFilter: activeFilter,
-                          onClearAllFilters: onClearAllFilters,
+                          onClearAllFilters: onClearAllFilters
                         ),
                     ],
                   ),
@@ -125,6 +132,7 @@ class _LeavesRecordsPageState extends LeavesRecordsPageBaseState {
                   child: _LeavesRecordsListSection(
                     refreshController: refreshController,
                     activeFilter: activeFilter,
+                    enableRefresh: searchErrorText==null,
                     homeCubit: homeCubit,
                     onReload: () => _loadData(Reload()),
                   ),

@@ -11,7 +11,7 @@ abstract class AppRegEx{
 // static RegExp regExpValidUrl=RegExp(r"^(https?://|www\.)[A-Za-z0-9\-_]+(\.[A-Za-z0-9\-_]+)+([/?].*)?$");
 //
 // static RegExp regExpValidName=RegExp(r'^(?! +$)[a-zA-Z\u0600-\u06FF\s]+$');
-// static RegExp regExpValidPhone( )=>RegExp( r'^[٠١٢٣٤٥٦٧٨٩0123456789]{6,16}$');
+static final RegExp regExpValidPhone = RegExp(r'^\+?[0-9]{7,15}$');
 // // static RegExp regExpValidPhone=RegExp(r'^[٠١٢٣٤٥٦٧٨٩0123456789]{8,12}$');
 // // static RegExp regExpValid1To9ArabAndEng=RegExp(r'[0-9|٠-٩]');
 // static RegExp regExpValidPhone2=RegExp(r'^[0-9]{1,12}$');

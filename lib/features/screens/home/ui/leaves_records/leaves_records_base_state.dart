@@ -6,7 +6,7 @@ abstract class LeavesRecordsPageBaseState extends State<LeavesRecordsPage> {
   final TextEditingController searchController = TextEditingController();
   final GlobalKey<FormState> searchFormKey = GlobalKey<FormState>();
 
-  LeaveRecordSearchType selectedSearchType = LeaveRecordSearchType.name;
+  LeaveRecordSearchType selectedSearchType =  .name;
   LeavesRecordsReqParam activeFilter = const LeavesRecordsReqParam(perPage: 20);
   String? searchErrorText;
 
@@ -24,28 +24,6 @@ abstract class LeavesRecordsPageBaseState extends State<LeavesRecordsPage> {
     super.dispose();
   }
 
-  TextInputType get searchKeyboardType {
-    switch (selectedSearchType) {
-      case LeaveRecordSearchType.name:
-        return TextInputType.name;
-      case LeaveRecordSearchType.phone:
-        return TextInputType.phone;
-      case LeaveRecordSearchType.email:
-        return TextInputType.emailAddress;
-    }
-  }
-
-  String get searchHintText {
-    switch (selectedSearchType) {
-      case LeaveRecordSearchType.name:
-        return 'search_by_name'.tr();
-      case LeaveRecordSearchType.phone:
-        return 'search_by_phone'.tr();
-      case LeaveRecordSearchType.email:
-        return 'search_by_email'.tr();
-    }
-  }
-
   Future<void> _loadData([BaseRequestBackType? requestType]) async {
     await homeCubit.getLeavesRecordsFunc(
       requestType ?? Init(),
@@ -59,9 +37,10 @@ abstract class LeavesRecordsPageBaseState extends State<LeavesRecordsPage> {
       selectedSearchType = type;
       searchErrorText = null;
     });
-    if (searchController.text.trim().isNotEmpty) {
-      onSubmitSearch();
-    }
+    searchController.clear();
+    // if (searchController.text.trim().isNotEmpty) {
+    //   onSubmitSearch();
+    // }
   }
 
   Future<void> onSubmitSearch() async {
@@ -76,9 +55,9 @@ abstract class LeavesRecordsPageBaseState extends State<LeavesRecordsPage> {
       return;
     }
 
-    if (!selectedSearchType.regex.hasMatch(query)) {
+    if (!selectedSearchType.getLeaveRecordSearchData.regExp.hasMatch(query)) {
       setState(() {
-        searchErrorText = selectedSearchType.invalidErrorKey.tr();
+        searchErrorText = selectedSearchType.getLeaveRecordSearchData.invalidErrorKey.tr();
       });
       return;
     }

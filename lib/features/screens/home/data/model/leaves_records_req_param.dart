@@ -1,44 +1,67 @@
+import 'package:flutter/Material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../../../core/constants/AppRegEx.dart';
+
 /// Supported search modes for leave records, each with its own regex rule.
-enum LeaveRecordSearchType {
-  name,
-  phone,
-  email,
+enum LeaveRecordSearchType { name, phone, email }
+
+class LeaveRecordSearchData {
+  final String labelKey, invalidErrorKey;
+  final IconData iconData;
+  final RegExp regExp;
+  final TextInputType textInputType;
+  final List<TextInputFormatter> inputFormatters;
+  LeaveRecordSearchData({
+    /// Localization key for the dropdown label.
+    required this.labelKey,
+
+    /// Localization key for invalid input message.
+    required this.invalidErrorKey,
+    required this.iconData,
+    required this.textInputType,
+    required this.inputFormatters,
+
+    /// Regular expression validating input for this search mode.
+    required this.regExp,
+  });
 }
 
 extension LeaveRecordSearchTypeX on LeaveRecordSearchType {
-  /// Regular expression validating input for this search mode.
-  RegExp get regex {
+  LeaveRecordSearchData get getLeaveRecordSearchData {
     switch (this) {
       case LeaveRecordSearchType.name:
-        return RegExp(r'^[\p{L}\s]{2,}$', unicode: true);
-      case LeaveRecordSearchType.phone:
-        return RegExp(r'^\+?[0-9]{7,15}$');
-      case LeaveRecordSearchType.email:
-        return RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]{2,}$');
-    }
-  }
+        return .new(
+          labelKey: 'name',
+          textInputType: .name,
+          inputFormatters: [],
+          invalidErrorKey: 'invalid_search_name',
+          iconData: Icons.text_fields_sharp,
+          regExp: RegExp(r'^[\p{L}\s]{2,}$', unicode: true),
+        );
 
-  /// Localization key for the dropdown label.
-  String get labelKey {
-    switch (this) {
-      case LeaveRecordSearchType.name:
-        return 'name';
       case LeaveRecordSearchType.phone:
-        return 'phone';
-      case LeaveRecordSearchType.email:
-        return 'email';
-    }
-  }
+        return .new(
+          labelKey: 'phone',
+          inputFormatters:  [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(11)
+          ],
+          textInputType: .phone,
+          invalidErrorKey: 'invalid_search_phone',
+          iconData: Icons.phone,
+          regExp: AppRegEx.regExpValidPhone,
+        );
 
-  /// Localization key for invalid input message.
-  String get invalidErrorKey {
-    switch (this) {
-      case LeaveRecordSearchType.name:
-        return 'invalid_search_name';
-      case LeaveRecordSearchType.phone:
-        return 'invalid_search_phone';
       case LeaveRecordSearchType.email:
-        return 'invalid_search_email';
+        return .new(
+          labelKey: 'email',
+          inputFormatters: [],
+          textInputType: .emailAddress,
+          invalidErrorKey: 'invalid_search_email',
+          iconData: Icons.alternate_email,
+          regExp: AppRegEx.regExpValidEmail,
+        );
     }
   }
 }
@@ -49,8 +72,11 @@ class LeavesRecordsReqParam {
     this.page,
     this.status,
     this.leaveTypeId,
+    this.leaveTypeName,
     this.userId,
+    this.userName,
     this.branchId,
+    this.branchName,
     this.startDate,
     this.endDate,
     this.search,
@@ -60,8 +86,11 @@ class LeavesRecordsReqParam {
   final int? page;
   final String? status;
   final int? leaveTypeId;
+  final String? leaveTypeName;
   final int? userId;
+  final String? userName;
   final int? branchId;
+  final String? branchName;
   final String? startDate;
   final String? endDate;
   final String? search;
@@ -87,10 +116,16 @@ class LeavesRecordsReqParam {
     bool clearStatus = false,
     int? leaveTypeId,
     bool clearLeaveTypeId = false,
+    String? leaveTypeName,
+    bool clearLeaveTypeName = false,
     int? userId,
     bool clearUserId = false,
+    String? userName,
+    bool clearUserName = false,
     int? branchId,
     bool clearBranchId = false,
+    String? branchName,
+    bool clearBranchName = false,
     String? startDate,
     bool clearStartDate = false,
     String? endDate,
@@ -103,8 +138,13 @@ class LeavesRecordsReqParam {
       page: clearPage ? null : (page ?? this.page),
       status: clearStatus ? null : (status ?? this.status),
       leaveTypeId: clearLeaveTypeId ? null : (leaveTypeId ?? this.leaveTypeId),
+      leaveTypeName: clearLeaveTypeName
+          ? null
+          : (leaveTypeName ?? this.leaveTypeName),
       userId: clearUserId ? null : (userId ?? this.userId),
+      userName: clearUserName ? null : (userName ?? this.userName),
       branchId: clearBranchId ? null : (branchId ?? this.branchId),
+      branchName: clearBranchName ? null : (branchName ?? this.branchName),
       startDate: clearStartDate ? null : (startDate ?? this.startDate),
       endDate: clearEndDate ? null : (endDate ?? this.endDate),
       search: clearSearch ? null : (search ?? this.search),

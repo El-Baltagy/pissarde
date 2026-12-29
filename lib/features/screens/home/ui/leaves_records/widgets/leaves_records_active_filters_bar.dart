@@ -17,9 +17,10 @@ class _LeavesRecordsActiveFiltersBar extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         if (activeFilter.status != null && activeFilter.status!.isNotEmpty)
-          _ActiveFilterChip(label: activeFilter.status!.tr()),
+          _ActiveFilterChip(label: '${'status'.tr()}: ${activeFilter.status!.tr()}'),
         if (activeFilter.startDate != null &&
             activeFilter.startDate!.isNotEmpty)
+          //status.tr()
           _ActiveFilterChip(
             label: '${'start_date'.tr()}: ${activeFilter.startDate}',
           ),
@@ -29,15 +30,18 @@ class _LeavesRecordsActiveFiltersBar extends StatelessWidget {
           ),
         if (activeFilter.branchId != null)
           _ActiveFilterChip(
-            label: '${'branch'.tr()} #${activeFilter.branchId}',
+            label:
+                '${'branch'.tr()}: ${activeFilter.branchName?.isNotEmpty == true ? activeFilter.branchName : '#${activeFilter.branchId}'}',
           ),
         if (activeFilter.userId != null)
           _ActiveFilterChip(
-            label: '${'employee'.tr()} #${activeFilter.userId}',
+            label:
+                '${'employee'.tr()}: ${activeFilter.userName?.isNotEmpty == true ? activeFilter.userName : '#${activeFilter.userId}'}',
           ),
         if (activeFilter.leaveTypeId != null)
           _ActiveFilterChip(
-            label: '${'leave_type'.tr()} #${activeFilter.leaveTypeId}',
+            label:
+                '${'leave_type'.tr()}: ${activeFilter.leaveTypeName?.isNotEmpty == true ? activeFilter.leaveTypeName : '#${activeFilter.leaveTypeId}'}',
           ),
         if (activeFilter.perPage != null && activeFilter.perPage != 20)
           _ActiveFilterChip(

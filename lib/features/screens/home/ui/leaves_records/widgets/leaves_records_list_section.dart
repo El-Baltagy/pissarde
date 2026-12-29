@@ -6,11 +6,13 @@ class _LeavesRecordsListSection extends StatelessWidget {
     required this.activeFilter,
     required this.homeCubit,
     required this.onReload,
+    required this.enableRefresh,
   });
 
   final RefreshController refreshController;
   final LeavesRecordsReqParam activeFilter;
   final HomeCubit homeCubit;
+  final bool enableRefresh;
   final Future<void> Function() onReload;
 
   @override
@@ -49,6 +51,7 @@ class _LeavesRecordsListSection extends StatelessWidget {
             );
             refreshController.loadComplete();
           },
+          enablePullDown:enableRefresh,
           enablePullUp:
               pagination != null && pagination.current_page < pagination.last_page,
           footer: CustomFooter(

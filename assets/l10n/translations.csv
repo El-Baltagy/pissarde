@@ -382,7 +382,7 @@ leave_hours,leave hours,عدد ساعات المغادره,izin saatleri
 leave_hours_required,leave hours required,ساعات الإجازة المطلوبة,gerekli izin saatleri
  unit_hours,unit hours,ساعات الإجازة,birim saat
 unit_days,unit days,أيام الإجازة,birim günler
-enter_number_between_1_and_7_hours,enter number between 1 and 8 hours,أدخل الرقم بين 1 و 8 ساعات,1 ila 8 saat arasındaki sayıyı girin
+enter_number_between_1_and_7_hours,enter number between 1 and 7 hours,أدخل الرقم بين 1 و 7 ساعات,1 ila 7 saat arasındaki sayıyı girin
 notification_id,notification id,معرف الإخطار,bildirim kimliği
 take_action,take action,اتخاذ إجراء,harekete geçmek
 phone_hint,05xxxxxxxxx,05xxxxxxxxx,05xxxxxxxxx
@@ -431,10 +431,12 @@ reset_filters,Reset,إعادة تعيين,Sıfırla
 search_by_phone,Search by phone...,ابحث برقم الهاتف...,Telefon ile ara...
 search_by_email,Search by email...,ابحث بالبريد الإلكتروني...,E-posta ile ara...
 invalid_search_name,Enter a valid name (at least 2 letters),أدخل اسماً صحيحاً (حرفان على الأقل),Geçerli bir ad girin (en az 2 harf)
-invalid_search_phone,Enter a valid phone number (7-15 digits),أدخل رقم هاتف صحيحاً (7-15 رقماً),Geçerli bir telefon numarası girin (7-15 rakam)
+invalid_search_phone,Enter a valid phone number (7-11 digits),أدخل رقم هاتف صحيحاً (7-11 رقماً),Geçerli bir telefon numarası girin (7-11 rakam)
 invalid_search_email,Enter a valid email address,أدخل بريداً إلكترونياً صحيحاً,Geçerli bir e-posta adresi girin
 name,Name,الاسم,Ad
 
 total_hours,total hours,إجمالي الساعات,toplam saat
 
 preview_attachment,preview attachment,معاينة المرفق,ekin önizlemesi
+
+enter_some_thing,Enter some thing,أدخل شيئا ما,bir şey gir

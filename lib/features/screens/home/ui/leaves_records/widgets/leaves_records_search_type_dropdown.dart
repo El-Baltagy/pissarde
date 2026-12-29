@@ -24,6 +24,7 @@ class _LeavesRecordsSearchTypeDropdown extends StatelessWidget {
       child: DropdownButtonHideUnderline(
         child: DropdownButton<LeaveRecordSearchType>(
           value: selectedSearchType,
+          isDense: true,
           icon: const Icon(
             Icons.keyboard_arrow_down_rounded,
             size: AppSizes.s18,
@@ -35,7 +36,14 @@ class _LeavesRecordsSearchTypeDropdown extends StatelessWidget {
               .map(
                 (type) => DropdownMenuItem(
                   value: type,
-                  child: Text(type.labelKey.tr()),
+
+                  child: TickerText(
+                    child: Text(
+                      type.getLeaveRecordSearchData.labelKey.tr(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  )
                 ),
               )
               .toList(),

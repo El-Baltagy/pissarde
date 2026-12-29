@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:newf/core/extension/context.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
@@ -49,24 +51,24 @@ class LeaveRecordCardWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: AppSizes.s2,
                     children: [
-                      Text(
-                        item.user.name,
-                        style: AppTextStyles.font14Bold,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(
-                        [
-                          if (item.user.employee_code.isNotEmpty)
-                            item.user.employee_code,
-                          if (item.user.branch?.name != null)
-                            item.user.branch!.name,
-                        ].join(' • '),
-                        style: AppTextStyles.font12Regular.copyWith(
-                          color: AppColors.contractorGreyText,
+                      TickerText(
+                        child: Text(
+                          item.user.name,
+                          style: AppTextStyles.font14Bold,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (item.user.branch?.name != null)
+                      TickerText(
+                        child: Text(
+                          item.user.branch!.name,
+                          style: AppTextStyles.font12Regular.copyWith(
+                            color: AppColors.contractorGreyText,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),
@@ -81,6 +83,13 @@ class LeaveRecordCardWidget extends StatelessWidget {
               spacing: AppSizes.s8,
               runSpacing: AppSizes.s6,
               children: [
+                if (item.user.employee_code.isNotEmpty)
+                _infoChip(
+                  Icons.person,
+                  item.user.employee_code,
+                  color: context.theme.secondaryHeaderColor,
+                  bg: context.theme.primaryColor,
+                ),
                 if (leaveTypeName.isNotEmpty)
                   _infoChip(
                     Icons.beach_access_outlined,

@@ -10,7 +10,7 @@ class _LeavesRecordsFilterBranchSelector extends StatefulWidget {
 
   final ValueNotifier<List<int>> selectedNotifier;
   final int? selectedId;
-  final ValueChanged<int?> onSelected;
+  final void Function(int? id, String? name) onSelected;
 
   @override
   State<_LeavesRecordsFilterBranchSelector> createState() =>
@@ -47,9 +47,10 @@ class _LeavesRecordsFilterBranchSelectorState
     if (values.isEmpty) return;
     final idx = values.first;
     if (idx <= 0 || idx > _items.length) {
-      widget.onSelected(null);
+      widget.onSelected(null, null);
     } else {
-      widget.onSelected(_items[idx - 1].id);
+      final item = _items[idx - 1];
+      widget.onSelected(item.id, item.name);
     }
   }
 

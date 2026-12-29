@@ -4,8 +4,11 @@ abstract class LeavesRecordsFilterPageBaseState
     extends State<LeavesRecordsFilterPage> {
   String? selectedStatus;
   int? selectedLeaveTypeId;
+  String? selectedLeaveTypeName;
   int? selectedUserId;
+  String? selectedUserName;
   int? selectedBranchId;
+  String? selectedBranchName;
   String? startDate;
   String? endDate;
 
@@ -32,8 +35,11 @@ abstract class LeavesRecordsFilterPageBaseState
     final initial = widget.args.initialFilter;
     selectedStatus = initial.status;
     selectedLeaveTypeId = initial.leaveTypeId;
+    selectedLeaveTypeName = initial.leaveTypeName;
     selectedUserId = initial.userId;
+    selectedUserName = initial.userName;
     selectedBranchId = initial.branchId;
+    selectedBranchName = initial.branchName;
     startDate = initial.startDate;
     endDate = initial.endDate;
 
@@ -87,8 +93,11 @@ abstract class LeavesRecordsFilterPageBaseState
     setState(() {
       selectedStatus = null;
       selectedLeaveTypeId = null;
+      selectedLeaveTypeName = null;
       selectedUserId = null;
+      selectedUserName = null;
       selectedBranchId = null;
+      selectedBranchName = null;
       startDate = null;
       endDate = null;
     });
@@ -110,8 +119,11 @@ abstract class LeavesRecordsFilterPageBaseState
     final result = LeavesRecordsReqParam(
       status: selectedStatus,
       leaveTypeId: selectedLeaveTypeId,
+      leaveTypeName: selectedLeaveTypeName,
       userId: selectedUserId,
+      userName: selectedUserName,
       branchId: selectedBranchId,
+      branchName: selectedBranchName,
       startDate: startDate,
       endDate: endDate,
       search: widget.args.initialFilter.search,

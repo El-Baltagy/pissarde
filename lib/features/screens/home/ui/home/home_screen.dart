@@ -6,8 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/constants/app_locator.dart';
-import 'package:newf/core/extension/double.dart';
+import 'package:newf/core/extension/bloc_ext.dart';
 import 'package:newf/core/notification_helper/fcm_handler.dart';
 import 'package:newf/core/shared/methods/auto_height_grid_view.dart';
 import 'package:newf/core/shared/widgets/entrance_fader.dart';
@@ -21,6 +20,7 @@ import 'package:newf/features/screens/home/data/model/daily_attendance_summary_r
 import 'package:newf/features/screens/home/data/model/get_daily_summary_attendance_param.dart';
 import 'package:newf/features/screens/home/ui/home/widgets/attendance_action_section_widget.dart';
 import 'package:newf/features/screens/profile/ui/profile/widgets/container_list.dart';
+import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../core/extension/context.dart';
@@ -37,20 +37,20 @@ part 'widgets/options_view_toggle_divider_widget.dart';
 
 @RoutePage()
 class HomePage extends StatefulWidget implements AutoRouteWrapper {
-  const HomePage({super.key, required this.args});
+  const HomePage({super.key, required this.args, this.requestsCubit});
   final HomeRouteArgs args;
+  final RequestsCubit? requestsCubit;
 
   @override
-  Widget wrappedRoute(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<HomeCubit>(create: (context) => AppLocator()()()),
-        BlocProvider<BranchesCubit>(create: (context) => AppLocator()()()),
-        BlocProvider<NotificationsCubit>(create: (context) => AppLocator()()()),
-      ],
-      child: this,
-    );
-  }
+  Widget wrappedRoute(BuildContext context) => (
+        [
+          provideBloc<RequestsCubit>(requestsCubit),
+          provideBloc<HomeCubit>(),
+          provideBloc<BranchesCubit>(),
+          provideBloc<NotificationsCubit>(),
+        ],
+        this,
+      ).toDoListOnWrapper();
 
   @override
   State<HomePage> createState() => _HomePageState();

@@ -42,13 +42,15 @@ class HomePage extends StatefulWidget implements AutoRouteWrapper {
   final RequestsCubit? requestsCubit;
 
   @override
-  Widget wrappedRoute(BuildContext context) {
-    return ([
-      CubitItem<HomeCubit>(),
-      CubitItem<BranchesCubit>(),
-      CubitItem<NotificationsCubit>(),
-    ] as List<CubitItem>). toDoListOnWrapper(this);
-  }
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [
+      provideBloc<RequestsCubit>(requestsCubit),
+      provideBloc<HomeCubit>(),
+      provideBloc<BranchesCubit>(),
+      provideBloc<NotificationsCubit>(),
+    ],
+    child: this,
+  );
 
   @override
   State<HomePage> createState() => _HomePageState();

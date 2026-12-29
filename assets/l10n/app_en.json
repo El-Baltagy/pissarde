@@ -311,6 +311,7 @@
   "policy_content": "A 10-minute grace period applies after the shift starts (08:00 AM). Lateness is recorded after the first 10 minutes and requires branch manager approval.",
   "policy_title": "Attendance and lateness policy:",
   "present": "Present",
+  "preview_attachment": "preview attachment",
   "privacy_policy": "Privacy policy",
   "qr_code": "QR code",
   "reason": "Reason",

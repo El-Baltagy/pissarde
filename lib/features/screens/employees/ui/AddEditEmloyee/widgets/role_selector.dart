@@ -17,7 +17,7 @@ class RoleSelector extends StatelessWidget {
 
     // (false,UIApiKeys('admin'.tr(), 'admin', secUiTxt: 'admin_hint'.tr())),
 
-    (false,UIApiKeys('hr'.tr(), 'hr'
+    (false,UIApiKeys('role_hr'.tr(), 'hr'
         // , secUiTxt: 'hr_hint'.tr()
     )),
     (false,UIApiKeys('supervisor'.tr(), 'supervisor',

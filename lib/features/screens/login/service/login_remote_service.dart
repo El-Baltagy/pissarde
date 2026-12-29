@@ -1,6 +1,7 @@
 import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/core/base/base_service.dart';
 import 'package:newf/core/constants/app_constant.dart';
+import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/features/screens/login/data/model/login_res/login_res.dart';
 import 'package:newf/features/screens/login/data/repo/base_login_repo.dart';
 import 'package:newf/features/screens/login/service/base_login_service.dart';
@@ -30,7 +31,7 @@ class LoginRemoteService implements BaseLoginService {
         if (newData?.user.id != null) {
           BaseLocalRepo.setSecSessionId(
               (DateTime.now().millisecondsSinceEpoch + 1111).toString());
-          await BaseLocalRepo.init().saveData(AppConstant.userKeyCash,
+          await AppLocator()()<BaseLocalRepo>().saveData(AppConstant.userKeyCash,
               savedData: newData!.user.toJson());
           await HWSecureSaver.save(
               AppConstant.tokenKeyCash, newData.token.toString());
@@ -48,7 +49,7 @@ class LoginRemoteService implements BaseLoginService {
         requestInfo.parameter,
         cancelToken: token,
       ),
-      clearLocal: () => BaseLocalRepo.init().clearAllData(),
+      clearLocal: () => AppLocator()()<BaseLocalRepo>().clearAllData(),
     );
   }
 
@@ -56,6 +57,8 @@ class LoginRemoteService implements BaseLoginService {
   Future<void> getProfileServ(
     RequestCallbackObserver<User, NoParameters> requestInfo,
   ) {
+    const cacheKey = AppConstant.getProfileKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getProfileApi(
         requestInfo.parameter,
@@ -65,6 +68,12 @@ class LoginRemoteService implements BaseLoginService {
         final result = await _localRepo.getProfileApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 }

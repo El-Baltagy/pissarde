@@ -5,7 +5,10 @@ import 'package:newf/features/screens/shifts/data/model/shifts/creating_shift_re
 import 'package:newf/features/screens/shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/1-create_shift_req_param.dart';
 
+import '../../../../core/base/base_local_repo.dart';
 import '../../../../core/base/base_service.dart';
+import '../../../../core/constants/app_constant.dart';
+import '../../../../core/constants/app_locator.dart';
 import '../../../../core/shared/methods/no_parameter.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/2-delete_shift_req_param.dart';
 
@@ -19,6 +22,8 @@ class ShiftsRemoteService implements BaseShiftsService {
   Future<void> getListShiftsServ(
     RequestCallbackObserver<GetAllShiftsRes, NoParameters> requestInfo,
   ) {
+    const cacheKey = AppConstant.getListShiftsKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getListShiftsApi(
         requestInfo.parameter,
@@ -28,6 +33,12 @@ class ShiftsRemoteService implements BaseShiftsService {
         final result = await _localRepo.getListShiftsApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 

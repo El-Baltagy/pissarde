@@ -1,4 +1,6 @@
 import 'package:newf/core/base/base_local_repo.dart';
+import 'package:newf/core/constants/app_constant.dart';
+import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/features/screens/profile/data/model/app_upgrade/app_upgrade.dart';
 import 'package:newf/features/screens/profile/data/model/change_password_parm.dart';
 import 'package:newf/features/screens/profile/data/model/delete_account_parameter.dart';
@@ -20,6 +22,8 @@ class ProfileRemoteService implements BaseProfileService {
   Future<void> getListHolidaysServ(
     RequestCallbackObserver<GetAvilableHolidaysRes, NoParameters> requestInfo,
   ) {
+    const cacheKey = AppConstant.getListHolidaysKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getListHolidaysApi(
         requestInfo.parameter,
@@ -29,6 +33,12 @@ class ProfileRemoteService implements BaseProfileService {
         final result = await _localRepo.getListHolidaysApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 
@@ -41,7 +51,7 @@ class ProfileRemoteService implements BaseProfileService {
         requestInfo.parameter,
         cancelToken: token,
       ),
-      clearLocal: () => BaseLocalRepo.init().clearAllData(),
+      clearLocal: () => AppLocator()()<BaseLocalRepo>().clearAllData(),
     );
   }
 
@@ -61,6 +71,8 @@ class ProfileRemoteService implements BaseProfileService {
   Future<void> getAppVersionServ(
     RequestCallbackObserver<AppUpgrade, NoParameters> requestInfo,
   ) {
+    const cacheKey = AppConstant.appVersionKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getAppVersionApi(
         requestInfo.parameter,
@@ -70,6 +82,12 @@ class ProfileRemoteService implements BaseProfileService {
         final result = await _localRepo.getAppVersionApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 }

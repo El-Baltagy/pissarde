@@ -7,7 +7,10 @@ import 'package:newf/features/screens/branches/data/model/branches/2-delete_bran
 import 'package:newf/features/screens/branches/data/model/branches/2-update_branch_req_param.dart';
 import 'package:newf/features/screens/branches/data/model/delete_branch_res.dart';
 
+import '../../../../core/base/base_local_repo.dart';
 import '../../../../core/base/base_service.dart';
+import '../../../../core/constants/app_constant.dart';
+import '../../../../core/constants/app_locator.dart';
 import '../../../../core/shared/methods/no_parameter.dart';
 
 class BranchesRemoteService implements BaseBranchesService {
@@ -20,6 +23,8 @@ class BranchesRemoteService implements BaseBranchesService {
   Future<void> getListBranchesServ(
     RequestCallbackObserver<BranchesList, NoParameters> requestInfo,
   ) {
+    const cacheKey = AppConstant.getListBranchesKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getListBranchesApi(
         requestInfo.parameter,
@@ -29,6 +34,12 @@ class BranchesRemoteService implements BaseBranchesService {
          final result = await _localRepo.getListBranchesApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 

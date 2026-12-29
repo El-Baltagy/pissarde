@@ -6,8 +6,11 @@ import 'package:newf/features/screens/employees/data/model/employees/create_empl
 import 'package:newf/features/screens/employees/data/model/employees/1-create_employee_req_param.dart';
 import 'package:newf/features/screens/employees/data/model/employees/3-delete_employee_req_param.dart';
 
+import '../../../../core/base/base_local_repo.dart';
 import '../../../../core/base/base_service.dart';
 import '../../../../core/base/base_cubit.dart';
+import '../../../../core/constants/app_constant.dart';
+import '../../../../core/constants/app_locator.dart';
 import '../../../../core/shared/methods/print.dart';
 import '../../shifts/data/model/shifts/delete_shift_res/delete_shift_res.dart';
 import '../data/model/get_supervisors_list/get_supervisors_list.dart';
@@ -22,6 +25,8 @@ class EmployeesRemoteService implements BaseEmployeesService {
   Future<void> getListEmployeesServ(
     RequestCallbackObserver<GetAllEmployeesRes, EmployeesListParam> requestInfo,
   ) {
+    const cacheKey = AppConstant.getListEmployeesKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getListEmployeesApi(
         requestInfo.parameter,
@@ -37,6 +42,13 @@ class EmployeesRemoteService implements BaseEmployeesService {
             await _localRepo.getListEmployeesApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null &&
+            requestInfo.baseRequestBackType is! PaginationInfo) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
       combinePagination: (oldData, newData) {
         return newData.copyWith(
           data: [...oldData.data, ...newData.data],
@@ -72,6 +84,8 @@ class EmployeesRemoteService implements BaseEmployeesService {
   Future<void> getSupervisorsServ(
     RequestCallbackObserver<GetSupervisorsList, NoParameter> requestInfo,
   ) {
+    const cacheKey = AppConstant.getSupervisorsKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getSupervisorsApi(
         requestInfo.parameter,
@@ -81,6 +95,12 @@ class EmployeesRemoteService implements BaseEmployeesService {
         final result = await _localRepo.getSupervisorsApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 }

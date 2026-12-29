@@ -1,5 +1,8 @@
 import 'package:newf/core/base/base_cubit.dart';
+import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/core/base/base_service.dart';
+import 'package:newf/core/constants/app_constant.dart';
+import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/shared/methods/no_parameter.dart';
 import 'package:newf/features/screens/requests/data/model/accept_pending_leave_res/accept_pending_leave_res.dart';
 import 'package:newf/features/screens/requests/data/model/cancel_leave_req_param.dart';
@@ -26,6 +29,8 @@ class RequestsRemoteService implements BaseRequestsService {
   Future<void> getMyLeaveRequestsServ(
     RequestCallbackObserver<GetMyLeavesRequestsRes, MyLeaveRequestsReqParam> requestInfo,
   ) {
+    const cacheKey = AppConstant.getMyLeaveRequestsKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getMyLeaveRequestsApi(
         requestInfo.parameter,
@@ -41,6 +46,13 @@ class RequestsRemoteService implements BaseRequestsService {
             await _localRepo.getMyLeaveRequestsApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null &&
+            requestInfo.baseRequestBackType is! PaginationInfo) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
       combinePagination: (oldData, newData) => newData.copyWith(
         data: [...oldData.data, ...newData.data],
       ),
@@ -51,6 +63,8 @@ class RequestsRemoteService implements BaseRequestsService {
   Future<void> getLeaveTypesServ(
     RequestCallbackObserver<GetLeavesTypesRes, NoParameters> requestInfo,
   ) {
+    const cacheKey = AppConstant.getLeaveTypesKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getLeaveTypesApi(
         requestInfo.parameter,
@@ -60,6 +74,12 @@ class RequestsRemoteService implements BaseRequestsService {
         final result = await _localRepo.getLeaveTypesApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 
@@ -67,6 +87,10 @@ class RequestsRemoteService implements BaseRequestsService {
   Future<void> getLeaveBalancesServ(
     RequestCallbackObserver<GetLeavesBalanceRes, LeaveBalancesReqParam> requestInfo,
   ) {
+    final param = requestInfo.parameter;
+    final cacheKey =
+        '${AppConstant.getLeaveBalancesKeyCash}_${param?.year ?? ''}_${param?.fromDate ?? ''}_${param?.toDate ?? ''}';
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getLeaveBalancesApi(
         requestInfo.parameter,
@@ -77,6 +101,12 @@ class RequestsRemoteService implements BaseRequestsService {
             await _localRepo.getLeaveBalancesApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 
@@ -129,6 +159,8 @@ class RequestsRemoteService implements BaseRequestsService {
   Future<void> getPendingApprovalLeavesServ(
     RequestCallbackObserver<GetPendingApprovalLeavesRes, NoParameters> requestInfo,
   ) {
+    const cacheKey = AppConstant.getPendingApprovalLeavesKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getPendingApprovalLeavesApi(
         requestInfo.parameter,
@@ -139,6 +171,12 @@ class RequestsRemoteService implements BaseRequestsService {
             .getPendingApprovalLeavesApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 }

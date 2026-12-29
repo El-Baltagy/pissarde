@@ -301,7 +301,7 @@ class AppLocator {
   // ── Global Services ──────────────────────────────────────────────────────
     _sl.registerLazySingleton<ThemeCubit>(() => ThemeCubit());
     _sl.registerLazySingleton<BaseLocalRepo>(
-      () => BaseLocalRepo.init(),
+          () => BaseLocalRepo.init(),
     );
     _sl.registerLazySingleton<DioHelper>(() => DioHelper.instance);
   }

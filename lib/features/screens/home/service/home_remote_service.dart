@@ -1,4 +1,7 @@
+import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/core/base/base_service.dart';
+import 'package:newf/core/constants/app_constant.dart';
+import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/shared/methods/no_parameter.dart';
 import 'package:newf/features/screens/home/data/model/chech_in_res/chech_in_res.dart';
 import 'package:newf/features/screens/home/data/model/check_in_req_param.dart';
@@ -172,6 +175,8 @@ class HomeRemoteService implements BaseHomeService {
   Future<void> attendanceSummaryServ(
     RequestCallbackObserver<DailyAttendanceSummaryRes, GetDailySummaryAttendanceParam> requestInfo,
   ) {
+    const cacheKey = AppConstant.attendanceSummaryKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.attendanceSummaryApi(
         requestInfo.parameter,
@@ -182,6 +187,12 @@ class HomeRemoteService implements BaseHomeService {
             await _localRepo.attendanceSummaryApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
     );
   }
 
@@ -189,6 +200,8 @@ class HomeRemoteService implements BaseHomeService {
   Future<void> getAttendanceRecordsServ(
     RequestCallbackObserver<GetCurrenttendanceUsers, AttendanceRecordsParam> requestInfo,
   ) {
+    const cacheKey = AppConstant.getAttendanceRecordsKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getAttendanceRecordsApi(
         requestInfo.parameter,
@@ -204,6 +217,13 @@ class HomeRemoteService implements BaseHomeService {
             await _localRepo.getAttendanceRecordsApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null &&
+            requestInfo.baseRequestBackType is! PaginationInfo) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
       combinePagination: (oldData, newData) {
         return newData.copyWith(
           data: [...oldData.data, ...newData.data],

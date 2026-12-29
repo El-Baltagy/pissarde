@@ -1,5 +1,8 @@
+import 'package:newf/core/base/base_local_repo.dart';
 import 'package:newf/core/base/base_service.dart';
 import 'package:newf/core/base/base_cubit.dart';
+import 'package:newf/core/constants/app_constant.dart';
+import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/features/screens/notifications/data/model/get_notifications_res/get_notifications_res.dart';
 import 'package:newf/features/screens/notifications/data/model/notifications_list_param.dart';
 import 'package:newf/features/screens/notifications/data/repo/base_notifications_repo.dart';
@@ -21,6 +24,8 @@ class NotificationsRemoteService implements BaseNotificationsService {
   Future<void> getNotificationServ(
     RequestCallbackObserver<GetNotificationsRes, NotificationsListParam> requestInfo,
   ) {
+    const cacheKey = AppConstant.getNotificationKeyCash;
+    final localStorage = AppLocator()()<BaseLocalRepo>();
     return requestInfo.handleRequest(
       fetchFromClient: (token) => _remoteRepo.getNotificationApi(
         requestInfo.parameter,
@@ -36,6 +41,13 @@ class NotificationsRemoteService implements BaseNotificationsService {
             await _localRepo.getNotificationApi(requestInfo.parameter);
         return result.fold((_) => null, (data) => data);
       },
+      saveLocal: (old, newData) async {
+        if (newData != null &&
+            requestInfo.baseRequestBackType is! PaginationInfo) {
+          await localStorage.saveData(cacheKey, savedData: newData.toJson());
+        }
+      },
+      clearLocal: () => localStorage.clearData(cacheKey),
       combinePagination: (oldData, newData) {
         return newData.copyWith(
           notifications: newData.notifications.copyWith(

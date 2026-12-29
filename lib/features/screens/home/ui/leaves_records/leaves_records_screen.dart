@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -102,7 +103,7 @@ class _LeavesRecordsPageState extends LeavesRecordsPageBaseState {
                             Expanded(
                               child: SizedBox(
                                 height: 48,
-                                child: TextFormField(
+                                child: StatefulBuilder(builder: (context, rebuild) => TextFormField(
                                   controller: searchController,
                                   keyboardType: searchKeyboardType,
                                   textInputAction: TextInputAction.search,
@@ -111,7 +112,7 @@ class _LeavesRecordsPageState extends LeavesRecordsPageBaseState {
                                   decoration: InputDecoration(
                                     hintText: searchHintText,
                                     hintStyle:
-                                        AppTextStyles.font12Regular.copyWith(
+                                    AppTextStyles.font12Regular.copyWith(
                                       color: AppColors.contractorGreyText,
                                     ),
                                     filled: true,
@@ -130,34 +131,26 @@ class _LeavesRecordsPageState extends LeavesRecordsPageBaseState {
                                               size: AppSizes.s18,
                                             ),
                                             onPressed: onClearSearch,
-                                          ),
-                                        IconButton(
-                                          icon: Icon(
-                                            Icons.search_rounded,
-                                            color: context.theme.primaryColor,
-                                            size: AppSizes.s20,
-                                          ),
-                                          onPressed: onSubmitSearch,
-                                        ),
+                                          )
                                       ],
                                     ),
                                     border: OutlineInputBorder(
                                       borderRadius:
-                                          BorderRadius.circular(AppSizes.r10),
+                                      BorderRadius.circular(AppSizes.r10),
                                       borderSide: const BorderSide(
                                         color: AppColors.cardBorder,
                                       ),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius:
-                                          BorderRadius.circular(AppSizes.r10),
+                                      BorderRadius.circular(AppSizes.r10),
                                       borderSide: const BorderSide(
                                         color: AppColors.cardBorder,
                                       ),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius:
-                                          BorderRadius.circular(AppSizes.r10),
+                                      BorderRadius.circular(AppSizes.r10),
                                       borderSide: BorderSide(
                                         color: searchErrorText != null
                                             ? AppColors.primaryActionRed
@@ -169,10 +162,18 @@ class _LeavesRecordsPageState extends LeavesRecordsPageBaseState {
                                     if (searchErrorText != null) {
                                       setState(() => searchErrorText = null);
                                     } else {
-                                      setState(() {});
+                                      rebuild(() {});
+                                      EasyDebounce.debounce(
+                                        'search name',
+                                        Duration(milliseconds: 800),
+                                            () {
+                                          if (!mounted) return;
+                                          onSubmitSearch( );
+                                        },
+                                      );
                                     }
                                   },
-                                ),
+                                )),
                               ),
                             ),
 

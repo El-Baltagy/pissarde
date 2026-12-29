@@ -434,3 +434,5 @@ invalid_search_name,Enter a valid name (at least 2 letters),أدخل اسماً 
 invalid_search_phone,Enter a valid phone number (7-15 digits),أدخل رقم هاتف صحيحاً (7-15 رقماً),Geçerli bir telefon numarası girin (7-15 rakam)
 invalid_search_email,Enter a valid email address,أدخل بريداً إلكترونياً صحيحاً,Geçerli bir e-posta adresi girin
 name,Name,الاسم,Ad
+
+total_hours,total hours,إجمالي الساعات,toplam saat

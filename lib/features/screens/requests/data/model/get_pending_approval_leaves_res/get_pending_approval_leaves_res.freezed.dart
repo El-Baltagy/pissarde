@@ -205,7 +205,7 @@ mixin _$PendingApprovalLeavesItem {
   String get start_date => throw _privateConstructorUsedError;
   String get end_date => throw _privateConstructorUsedError;
   String? get emergency_phone => throw _privateConstructorUsedError;
-  int get total_days => throw _privateConstructorUsedError;
+  double get total_days => throw _privateConstructorUsedError;
   String get reason => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
   String? get attachment_url => throw _privateConstructorUsedError;
@@ -231,7 +231,7 @@ abstract class $PendingApprovalLeavesItemCopyWith<$Res> {
       String start_date,
       String end_date,
       String? emergency_phone,
-      int total_days,
+      double total_days,
       String reason,
       String status,
       String? attachment_url,
@@ -297,7 +297,7 @@ class _$PendingApprovalLeavesItemCopyWithImpl<$Res,
       total_days: null == total_days
           ? _value.total_days
           : total_days // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       reason: null == reason
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
@@ -354,7 +354,7 @@ abstract class _$$PendingApprovalLeavesItemImplCopyWith<$Res>
       String start_date,
       String end_date,
       String? emergency_phone,
-      int total_days,
+      double total_days,
       String reason,
       String status,
       String? attachment_url,
@@ -421,7 +421,7 @@ class __$$PendingApprovalLeavesItemImplCopyWithImpl<$Res>
       total_days: null == total_days
           ? _value.total_days
           : total_days // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       reason: null == reason
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
@@ -460,7 +460,7 @@ class _$PendingApprovalLeavesItemImpl extends _PendingApprovalLeavesItem {
       required this.total_days,
       required this.reason,
       required this.status,
-      this.attachment_url,
+      required this.attachment_url,
       required this.user,
       required this.leave_type})
       : super._();
@@ -481,7 +481,7 @@ class _$PendingApprovalLeavesItemImpl extends _PendingApprovalLeavesItem {
   @override
   final String? emergency_phone;
   @override
-  final int total_days;
+  final double total_days;
   @override
   final String reason;
   @override
@@ -516,10 +516,10 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
           required final String start_date,
           required final String end_date,
           required final String? emergency_phone,
-          required final int total_days,
+          required final double total_days,
           required final String reason,
           required final String status,
-          final String? attachment_url,
+          required final String? attachment_url,
           required final User user,
           required final LeaveTypeItem leave_type}) =
       _$PendingApprovalLeavesItemImpl;
@@ -541,7 +541,7 @@ abstract class _PendingApprovalLeavesItem extends PendingApprovalLeavesItem {
   @override
   String? get emergency_phone;
   @override
-  int get total_days;
+  double get total_days;
   @override
   String get reason;
   @override

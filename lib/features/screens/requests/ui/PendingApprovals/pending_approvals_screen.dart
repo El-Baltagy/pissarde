@@ -453,9 +453,10 @@ class _PendingApprovalCard extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSizes.s4),
                 Text(
-                  item.total_days>1?
-                  ' ${'total_days'.tr()} : ${item.total_days*8}':
-                  ' ${'total_hours'.tr()} : ${item.total_days}'
+                  item.total_days<1?
+                  ' ${'total_hours'.tr()} : ${item.total_days*8}':
+                  ' ${'total_days'.tr()} : ${item.total_days}'
+
                   ,
                   style: AppTextStyles.font12Regular,
                 ),

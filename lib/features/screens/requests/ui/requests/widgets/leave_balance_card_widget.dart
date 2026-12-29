@@ -217,6 +217,7 @@ class LeaveBalanceCardWidget extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
               ),
+
               Expanded(
                 child: Text(
                   title,
@@ -229,10 +230,12 @@ class LeaveBalanceCardWidget extends StatelessWidget {
               ),
             ],
           ),
+
           Text(
-            (apiLabel != null && apiLabel.isNotEmpty)
-                ? apiLabel
-                : _formatDaysAndHours(breakdown),
+            // (apiLabel != null && apiLabel.isNotEmpty)
+            //     ? apiLabel
+            //     :
+            _formatDaysAndHours(breakdown),
             style: AppTextStyles.font13Medium.copyWith(
               color: color,
               fontWeight: FontWeight.w700,

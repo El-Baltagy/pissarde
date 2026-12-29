@@ -103,19 +103,24 @@ abstract class LeavesRecordsPageBaseState extends State<LeavesRecordsPage> {
   }
 
   Future<void> onOpenFilters() async {
-    final result = await context.router.push<LeavesRecordsReqParam>(
-      LeavesRecordsFilterRoute(
-        args: LeavesRecordsFilterRouteArgs(initialFilter: activeFilter),
+    final result = await Navigator.of(context).push<LeavesRecordsReqParam>(
+      MaterialPageRoute<LeavesRecordsReqParam>(
+        builder: (_) => LeavesRecordsFilterPage(
+          args: LeavesRecordsFilterRouteArgs(initialFilter: activeFilter),
+        ).wrappedRoute(context),
       ),
     );
-    if (result == null) return;
+    if (!mounted || result == null) return;
+    final currentSearch = searchController.text.trim();
+    final effectiveSearch =
+        currentSearch.isNotEmpty ? currentSearch : result.search?.trim();
     setState(() {
       // Preserve current search query while applying filters
       activeFilter = result.copyWith(
-        search: searchController.text.trim().isEmpty
-            ? null
-            : searchController.text.trim(),
-        clearSearch: searchController.text.trim().isEmpty,
+        search: (effectiveSearch != null && effectiveSearch.isNotEmpty)
+            ? effectiveSearch
+            : null,
+        clearSearch: effectiveSearch == null || effectiveSearch.isEmpty,
         clearPage: true,
       );
     });

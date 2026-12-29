@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
@@ -18,11 +17,18 @@ import 'package:newf/features/screens/branches/data/model/branches/get_branches_
 import 'package:newf/features/screens/employees/controller/employees_cubit.dart';
 import 'package:newf/features/screens/employees/data/model/employees/get_all_employees_res/get_all_employees_res.dart'
     as emp_model;
+import 'package:newf/features/screens/employees/data/model/list_employees_param.dart';
+import 'package:newf/features/screens/employees/data/model/pagination.dart';
+import 'package:newf/features/screens/employees/ui/AddEditEmloyee/widgets/BottomSheetSelector.dart';
 import 'package:newf/features/screens/home/data/model/leaves_records_req_param.dart';
 import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
 import 'package:newf/features/screens/requests/data/model/get_leaves_types_res/get_leaves_types_res.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 part 'leaves_records_filter_base_state.dart';
+part 'widgets/leaves_records_filter_branch_selector.dart';
+part 'widgets/leaves_records_filter_employee_selector.dart';
+part 'widgets/leaves_records_filter_leave_type_selector.dart';
 
 @RoutePage()
 class LeavesRecordsFilterPage extends StatefulWidget
@@ -89,125 +95,25 @@ class _LeavesRecordsFilterPageState extends LeavesRecordsFilterPageBaseState {
                 ),
               ),
 
-              // Leave type dropdown
-              BlocSelector<RequestsCubit, RequestsState, BaseEmit?>(
-                selector: (state) => state is RequestsLoaded
-                    ? state.getLeaveTypesState
-                    : null,
-                builder: (context, typeState) {
-                  final types = typeState is Success<GetLeavesTypesRes>
-                      ? typeState.data?.leave_types ?? <LeaveTypeItem>[]
-                      : <LeaveTypeItem>[];
-                  final hasSelected =
-                      types.any((t) => t.id == selectedLeaveTypeId);
-
-                  return _section(
-                    title: 'leave_type'.tr(),
-                    child: DropdownButtonFormField<int?>(
-                      initialValue: hasSelected ? selectedLeaveTypeId : null,
-                      isExpanded: true,
-                      decoration: _inputDecoration(),
-                      items: [
-                        DropdownMenuItem<int?>(
-                          value: null,
-                          child: Text('all_leave_types'.tr()),
-                        ),
-                        ...types.map(
-                          (t) => DropdownMenuItem<int?>(
-                            value: t.id,
-                            child: Text(
-                              t.name,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ),
-                      ],
-                      onChanged: (val) =>
-                          setState(() => selectedLeaveTypeId = val),
-                    ),
-                  );
-                },
+              // Leave type bottom-sheet selector
+              _LeavesRecordsFilterLeaveTypeSelector(
+                selectedNotifier: selectedLeaveTypeNotifier,
+                selectedId: selectedLeaveTypeId,
+                onSelected: (id) => selectedLeaveTypeId = id,
               ),
 
-              // Branch dropdown
-              BlocSelector<BranchesCubit, BranchesState, BaseEmit?>(
-                selector: (state) => state is BranchesLoaded
-                    ? state.getListBranchesState
-                    : null,
-                builder: (context, branchState) {
-                  final branches =
-                      branchState is Success<branch_model.BranchesList>
-                          ? branchState.data?.data ?? <branch_model.DataItem>[]
-                          : <branch_model.DataItem>[];
-                  final hasSelected =
-                      branches.any((b) => b.id == selectedBranchId);
-
-                  return _section(
-                    title: 'branch'.tr(),
-                    child: DropdownButtonFormField<int?>(
-                      initialValue: hasSelected ? selectedBranchId : null,
-                      isExpanded: true,
-                      decoration: _inputDecoration(),
-                      items: [
-                        DropdownMenuItem<int?>(
-                          value: null,
-                          child: Text('all_branches'.tr()),
-                        ),
-                        ...branches.map(
-                          (b) => DropdownMenuItem<int?>(
-                            value: b.id,
-                            child: Text(
-                              b.name,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ),
-                      ],
-                      onChanged: (val) =>
-                          setState(() => selectedBranchId = val),
-                    ),
-                  );
-                },
+              // Branch bottom-sheet selector
+              _LeavesRecordsFilterBranchSelector(
+                selectedNotifier: selectedBranchNotifier,
+                selectedId: selectedBranchId,
+                onSelected: (id) => selectedBranchId = id,
               ),
 
-              // Employee (user_id) dropdown
-              BlocSelector<EmployeesCubit, EmployeesState, BaseEmit?>(
-                selector: (state) => state is EmployeesLoaded
-                    ? state.getListEmployeesState
-                    : null,
-                builder: (context, empState) {
-                  final employees =
-                      empState is Success<emp_model.GetAllEmployeesRes>
-                          ? empState.data?.data ?? <emp_model.DataItem>[]
-                          : <emp_model.DataItem>[];
-                  final hasSelected =
-                      employees.any((e) => e.id == selectedUserId);
-
-                  return _section(
-                    title: 'employee'.tr(),
-                    child: DropdownButtonFormField<int?>(
-                      initialValue: hasSelected ? selectedUserId : null,
-                      isExpanded: true,
-                      decoration: _inputDecoration(),
-                      items: [
-                        DropdownMenuItem<int?>(
-                          value: null,
-                          child: Text('all_employees'.tr()),
-                        ),
-                        ...employees.map(
-                          (e) => DropdownMenuItem<int?>(
-                            value: e.id,
-                            child: Text(
-                              '${e.name} (${e.employee_code})',
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ),
-                      ],
-                      onChanged: (val) => setState(() => selectedUserId = val),
-                    ),
-                  );
-                },
+              // Employee (user_id) paginated bottom-sheet selector
+              _LeavesRecordsFilterEmployeeSelector(
+                selectedNotifier: selectedEmployeeNotifier,
+                selectedId: selectedUserId,
+                onSelected: (id) => selectedUserId = id,
               ),
 
               // Date range pickers
@@ -381,26 +287,6 @@ class _LeavesRecordsFilterPageState extends LeavesRecordsFilterPageBaseState {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  InputDecoration _inputDecoration({String? hintText}) {
-    return InputDecoration(
-      hintText: hintText,
-      filled: true,
-      fillColor: AppColors.cardBackground,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: AppPadding.p12,
-        vertical: AppPadding.p12,
-      ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppSizes.r10),
-        borderSide: const BorderSide(color: AppColors.cardBorder),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppSizes.r10),
-        borderSide: const BorderSide(color: AppColors.cardBorder),
       ),
     );
   }

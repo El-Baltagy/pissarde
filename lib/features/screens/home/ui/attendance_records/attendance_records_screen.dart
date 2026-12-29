@@ -33,8 +33,9 @@ class AttendanceRecordsPage extends StatefulWidget implements AutoRouteWrapper {
   Widget wrappedRoute(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider.value(value: args.homeCubit),
+        // BlocProvider.value(value: args.homeCubit),
         BlocProvider<BranchesCubit>(create: (context) => AppLocator()()()),
+        BlocProvider<HomeCubit>(create: (context) => AppLocator()()()),
       ],
       child: this,
     );

@@ -9,6 +9,13 @@ abstract class LeavesRecordsFilterPageBaseState
   String? startDate;
   String? endDate;
 
+  late final BranchesCubit branchesCubit;
+  late final EmployeesCubit employeesCubit;
+  late final RequestsCubit requestsCubit;
+   late final ValueNotifier<List<int>> selectedLeaveTypeNotifier;
+  late final ValueNotifier<List<int>> selectedBranchNotifier;
+  late final ValueNotifier<List<int>> selectedEmployeeNotifier;
+
   static const List<String> statusOptions = [
     'pending',
     'approved',
@@ -19,6 +26,9 @@ abstract class LeavesRecordsFilterPageBaseState
   @override
   void initState() {
     super.initState();
+    branchesCubit = BranchesCubit.get(context: context);
+    employeesCubit = EmployeesCubit.get(context: context);
+    requestsCubit = RequestsCubit.get(context: context);
     final initial = widget.args.initialFilter;
     selectedStatus = initial.status;
     selectedLeaveTypeId = initial.leaveTypeId;
@@ -27,9 +37,24 @@ abstract class LeavesRecordsFilterPageBaseState
     startDate = initial.startDate;
     endDate = initial.endDate;
 
-    context.read<BranchesCubit>().getListBranchesFunc(Init());
-    context.read<EmployeesCubit>().getListEmployeesFunc(Init());
-    context.read<RequestsCubit>().getLeaveTypesFunc(Init());
+    selectedLeaveTypeNotifier =
+        ValueNotifier<List<int>>(selectedLeaveTypeId == null ? [0] : []);
+    selectedBranchNotifier =
+        ValueNotifier<List<int>>(selectedBranchId == null ? [0] : []);
+    selectedEmployeeNotifier =
+        ValueNotifier<List<int>>(selectedUserId == null ? [0] : []);
+
+    branchesCubit.getListBranchesFunc(Init());
+    employeesCubit.getListEmployeesFunc(Init());
+    requestsCubit.getLeaveTypesFunc(Init());
+  }
+
+  @override
+  void dispose() {
+    selectedLeaveTypeNotifier.dispose();
+    selectedBranchNotifier.dispose();
+    selectedEmployeeNotifier.dispose();
+    super.dispose();
   }
 
 
@@ -67,6 +92,9 @@ abstract class LeavesRecordsFilterPageBaseState
       startDate = null;
       endDate = null;
     });
+    selectedLeaveTypeNotifier.value = [0];
+    selectedBranchNotifier.value = [0];
+    selectedEmployeeNotifier.value = [0];
   }
 
   void onApply() {
@@ -79,7 +107,6 @@ abstract class LeavesRecordsFilterPageBaseState
       }
     }
 
-
     final result = LeavesRecordsReqParam(
       status: selectedStatus,
       leaveTypeId: selectedLeaveTypeId,
@@ -87,9 +114,10 @@ abstract class LeavesRecordsFilterPageBaseState
       branchId: selectedBranchId,
       startDate: startDate,
       endDate: endDate,
-      perPage: 20,
+      search: widget.args.initialFilter.search,
+      perPage: widget.args.initialFilter.perPage ?? 20,
     );
 
-    context.router.maybePop(result);
+    Navigator.of(context).pop(result);
   }
 }

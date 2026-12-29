@@ -219,7 +219,6 @@ mixin _$LeavesRecordItem {
   int? get total_days => throw _privateConstructorUsedError;
   int? get hours => throw _privateConstructorUsedError;
   String? get reason => throw _privateConstructorUsedError;
-  int? get emergency_phone => throw _privateConstructorUsedError;
   String? get attachment_path => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
   String? get review_notes => throw _privateConstructorUsedError;
@@ -248,7 +247,6 @@ abstract class $LeavesRecordItemCopyWith<$Res> {
       int? total_days,
       int? hours,
       String? reason,
-      int? emergency_phone,
       String? attachment_path,
       String status,
       String? review_notes,
@@ -281,7 +279,6 @@ class _$LeavesRecordItemCopyWithImpl<$Res, $Val extends LeavesRecordItem>
     Object? total_days = freezed,
     Object? hours = freezed,
     Object? reason = freezed,
-    Object? emergency_phone = freezed,
     Object? attachment_path = freezed,
     Object? status = null,
     Object? review_notes = freezed,
@@ -322,10 +319,6 @@ class _$LeavesRecordItemCopyWithImpl<$Res, $Val extends LeavesRecordItem>
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
               as String?,
-      emergency_phone: freezed == emergency_phone
-          ? _value.emergency_phone
-          : emergency_phone // ignore: cast_nullable_to_non_nullable
-              as int?,
       attachment_path: freezed == attachment_path
           ? _value.attachment_path
           : attachment_path // ignore: cast_nullable_to_non_nullable
@@ -391,7 +384,6 @@ abstract class _$$LeavesRecordItemImplCopyWith<$Res>
       int? total_days,
       int? hours,
       String? reason,
-      int? emergency_phone,
       String? attachment_path,
       String status,
       String? review_notes,
@@ -424,7 +416,6 @@ class __$$LeavesRecordItemImplCopyWithImpl<$Res>
     Object? total_days = freezed,
     Object? hours = freezed,
     Object? reason = freezed,
-    Object? emergency_phone = freezed,
     Object? attachment_path = freezed,
     Object? status = null,
     Object? review_notes = freezed,
@@ -465,10 +456,6 @@ class __$$LeavesRecordItemImplCopyWithImpl<$Res>
           ? _value.reason
           : reason // ignore: cast_nullable_to_non_nullable
               as String?,
-      emergency_phone: freezed == emergency_phone
-          ? _value.emergency_phone
-          : emergency_phone // ignore: cast_nullable_to_non_nullable
-              as int?,
       attachment_path: freezed == attachment_path
           ? _value.attachment_path
           : attachment_path // ignore: cast_nullable_to_non_nullable
@@ -510,7 +497,6 @@ class _$LeavesRecordItemImpl extends _LeavesRecordItem {
       required this.total_days,
       required this.hours,
       required this.reason,
-      required this.emergency_phone,
       required this.attachment_path,
       required this.status,
       required this.review_notes,
@@ -538,8 +524,6 @@ class _$LeavesRecordItemImpl extends _LeavesRecordItem {
   final int? hours;
   @override
   final String? reason;
-  @override
-  final int? emergency_phone;
   @override
   final String? attachment_path;
   @override
@@ -578,7 +562,6 @@ abstract class _LeavesRecordItem extends LeavesRecordItem {
       required final int? total_days,
       required final int? hours,
       required final String? reason,
-      required final int? emergency_phone,
       required final String? attachment_path,
       required final String status,
       required final String? review_notes,
@@ -606,8 +589,6 @@ abstract class _LeavesRecordItem extends LeavesRecordItem {
   int? get hours;
   @override
   String? get reason;
-  @override
-  int? get emergency_phone;
   @override
   String? get attachment_path;
   @override
@@ -643,7 +624,7 @@ mixin _$Leavetype {
   bool get requires_attachment => throw _privateConstructorUsedError;
   bool get is_paid => throw _privateConstructorUsedError;
   bool get is_active => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -668,7 +649,7 @@ abstract class $LeavetypeCopyWith<$Res> {
       bool requires_attachment,
       bool is_paid,
       bool is_active,
-      String description});
+      String? description});
 }
 
 /// @nodoc
@@ -695,7 +676,7 @@ class _$LeavetypeCopyWithImpl<$Res, $Val extends Leavetype>
     Object? requires_attachment = null,
     Object? is_paid = null,
     Object? is_active = null,
-    Object? description = null,
+    Object? description = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -742,10 +723,10 @@ class _$LeavetypeCopyWithImpl<$Res, $Val extends Leavetype>
           ? _value.is_active
           : is_active // ignore: cast_nullable_to_non_nullable
               as bool,
-      description: null == description
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -770,7 +751,7 @@ abstract class _$$LeavetypeImplCopyWith<$Res>
       bool requires_attachment,
       bool is_paid,
       bool is_active,
-      String description});
+      String? description});
 }
 
 /// @nodoc
@@ -795,7 +776,7 @@ class __$$LeavetypeImplCopyWithImpl<$Res>
     Object? requires_attachment = null,
     Object? is_paid = null,
     Object? is_active = null,
-    Object? description = null,
+    Object? description = freezed,
   }) {
     return _then(_$LeavetypeImpl(
       id: null == id
@@ -842,10 +823,10 @@ class __$$LeavetypeImplCopyWithImpl<$Res>
           ? _value.is_active
           : is_active // ignore: cast_nullable_to_non_nullable
               as bool,
-      description: null == description
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -895,7 +876,7 @@ class _$LeavetypeImpl extends _Leavetype {
   @override
   final bool is_active;
   @override
-  final String description;
+  final String? description;
 
   @JsonKey(ignore: true)
   @override
@@ -924,7 +905,7 @@ abstract class _Leavetype extends Leavetype {
       required final bool requires_attachment,
       required final bool is_paid,
       required final bool is_active,
-      required final String description}) = _$LeavetypeImpl;
+      required final String? description}) = _$LeavetypeImpl;
   const _Leavetype._() : super._();
 
   factory _Leavetype.fromJson(Map<String, dynamic> json) =
@@ -953,7 +934,7 @@ abstract class _Leavetype extends Leavetype {
   @override
   bool get is_active;
   @override
-  String get description;
+  String? get description;
   @override
   @JsonKey(ignore: true)
   _$$LeavetypeImplCopyWith<_$LeavetypeImpl> get copyWith =>

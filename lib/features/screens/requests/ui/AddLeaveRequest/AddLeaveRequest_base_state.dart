@@ -136,9 +136,8 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
     final param = CreateLeaveRequestReqParam(
       leave_type_id: selectedLeaveTypeId.toString(),
       start_date: controllerStartDate.text,
-      end_date: isAnnualHourly
-          ? controllerStartDate.text
-          : controllerEndDate.text,
+      end_date: isAnnualHourly ? null : controllerEndDate.text,
+      // is_hourly: isAnnualHourly ? true : null,
       hours: isAnnualHourly
           ? int.tryParse(controllerHours.text.trim())
           : null,

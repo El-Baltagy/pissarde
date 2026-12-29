@@ -37,7 +37,6 @@ _$LeavesRecordItemImpl _$$LeavesRecordItemImplFromJson(
       total_days: (json['total_days'] as num?)?.toInt(),
       hours: (json['hours'] as num?)?.toInt(),
       reason: json['reason'] as String?,
-      emergency_phone: (json['emergency_phone'] as num?)?.toInt(),
       attachment_path: json['attachment_path'] as String?,
       status: json['status'] as String,
       review_notes: json['review_notes'] as String?,
@@ -59,7 +58,6 @@ Map<String, dynamic> _$$LeavesRecordItemImplToJson(
       'total_days': instance.total_days,
       'hours': instance.hours,
       'reason': instance.reason,
-      'emergency_phone': instance.emergency_phone,
       'attachment_path': instance.attachment_path,
       'status': instance.status,
       'review_notes': instance.review_notes,
@@ -82,7 +80,7 @@ _$LeavetypeImpl _$$LeavetypeImplFromJson(Map<String, dynamic> json) =>
       requires_attachment: json['requires_attachment'] as bool,
       is_paid: json['is_paid'] as bool,
       is_active: json['is_active'] as bool,
-      description: json['description'] as String,
+      description: json['description'] as String?,
     );
 
 Map<String, dynamic> _$$LeavetypeImplToJson(_$LeavetypeImpl instance) =>

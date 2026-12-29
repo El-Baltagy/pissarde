@@ -195,12 +195,12 @@ class LeaveDatePickerWidget extends StatelessWidget {
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
             LengthLimitingTextInputFormatter(1),
-            _HoursRangeInputFormatter(min: 1, max: 7),
+            _HoursRangeInputFormatter(min: 1, max: 8),
           ],
           style: AppTextStyles.font14Regular,
           validator: (val) {
             final parsed = int.tryParse((val ?? '').trim());
-            if (parsed == null || parsed < 1 || parsed > 7) {
+            if (parsed == null || parsed < 1 || parsed > 8) {
               return 'leave_hours_required'.tr();
             }
             return null;
@@ -208,7 +208,7 @@ class LeaveDatePickerWidget extends StatelessWidget {
           decoration: InputDecoration(
             filled: true,
             fillColor: AppColors.metricContainerBg,
-            hintText: '1 - 7',
+            hintText: '1 - 8',
             hintStyle: AppTextStyles.font14Regular.copyWith(
               color: AppColors.lightTextSecondary,
             ),

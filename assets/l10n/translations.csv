@@ -382,7 +382,7 @@ leave_hours,leave hours,عدد ساعات المغادره,izin saatleri
 leave_hours_required,leave hours required,ساعات الإجازة المطلوبة,gerekli izin saatleri
  unit_hours,unit hours,ساعات الإجازة,birim saat
 unit_days,unit days,أيام الإجازة,birim günler
-enter_number_between_1_and_7_hours,enter number between 1 and 7 hours,أدخل الرقم بين 1 و 7 ساعات,1 ila 7 saat arasındaki sayıyı girin
+enter_number_between_1_and_7_hours,enter number between 1 and 8 hours,أدخل الرقم بين 1 و 8 ساعات,1 ila 8 saat arasındaki sayıyı girin
 notification_id,notification id,معرف الإخطار,bildirim kimliği
 take_action,take action,اتخاذ إجراء,harekete geçmek
 phone_hint,05xxxxxxxxx,05xxxxxxxxx,05xxxxxxxxx

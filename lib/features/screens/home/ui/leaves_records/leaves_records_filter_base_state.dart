@@ -8,7 +8,6 @@ abstract class LeavesRecordsFilterPageBaseState
   int? selectedBranchId;
   String? startDate;
   String? endDate;
-  late final TextEditingController perPageController;
 
   static const List<String> statusOptions = [
     'pending',
@@ -27,20 +26,13 @@ abstract class LeavesRecordsFilterPageBaseState
     selectedBranchId = initial.branchId;
     startDate = initial.startDate;
     endDate = initial.endDate;
-    perPageController = TextEditingController(
-      text: (initial.perPage ?? 20).toString(),
-    );
 
     context.read<BranchesCubit>().getListBranchesFunc(Init());
     context.read<EmployeesCubit>().getListEmployeesFunc(Init());
     context.read<RequestsCubit>().getLeaveTypesFunc(Init());
   }
 
-  @override
-  void dispose() {
-    perPageController.dispose();
-    super.dispose();
-  }
+
 
   Future<void> pickDate({required bool isStart}) async {
     final currentText = isStart ? startDate : endDate;
@@ -74,7 +66,6 @@ abstract class LeavesRecordsFilterPageBaseState
       selectedBranchId = null;
       startDate = null;
       endDate = null;
-      perPageController.text = '20';
     });
   }
 
@@ -88,8 +79,6 @@ abstract class LeavesRecordsFilterPageBaseState
       }
     }
 
-    final parsedPerPage = int.tryParse(perPageController.text.trim()) ?? 20;
-    final safePerPage = parsedPerPage.clamp(1, 100);
 
     final result = LeavesRecordsReqParam(
       status: selectedStatus,
@@ -98,7 +87,7 @@ abstract class LeavesRecordsFilterPageBaseState
       branchId: selectedBranchId,
       startDate: startDate,
       endDate: endDate,
-      perPage: safePerPage,
+      perPage: 20,
     );
 
     context.router.maybePop(result);

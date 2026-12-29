@@ -237,38 +237,7 @@ class _LeavesRecordsFilterPageState extends LeavesRecordsFilterPageBaseState {
                 ],
               ),
 
-              // per_page input (default 20, max 100)
-              _section(
-                title: '${'per_page'.tr()} (1 - 100)',
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSizes.s8,
-                  children: [
-                    TextFormField(
-                      controller: perPageController,
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
-                      decoration: _inputDecoration(hintText: '20'),
-                    ),
-                    Wrap(
-                      spacing: AppSizes.s8,
-                      children: [10, 20, 50, 100].map((val) {
-                        return ChoiceChip(
-                          label: Text('$val'),
-                          selected: perPageController.text.trim() == '$val',
-                          onSelected: (_) {
-                            setState(() => perPageController.text = '$val');
-                          },
-                        );
-                      }).toList(),
-                    ),
-                  ],
-                ),
-              ),
 
-              const SizedBox(height: AppSizes.s8),
 
               // Action buttons
               Row(

@@ -15,6 +15,16 @@ abstract class _$AppRouter extends RootStackRouter {
 
   @override
   final Map<String, PageFactory> pagesMap = {
+    TestttRoute.name: (routeData) {
+      final args = routeData.argsAs<TestttRouteArgs>(orElse: () =>   TestttRouteArgs.noArgs());
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: WrappedRoute(
+            child: TestttPage(
+           args: args ,
+        )),
+      );
+    },
     RequestsHistoryRoute.name: (routeData) {
       final args = routeData.argsAs<RequestsHistoryRouteArgs>(orElse: () =>   RequestsHistoryRouteArgs.noArgs());
       return AutoRoutePage<dynamic>(
@@ -998,4 +1008,26 @@ class RequestsHistoryRoute extends PageRouteInfo<RequestsHistoryRouteArgs> {
 class RequestsHistoryRouteArgs {
   const RequestsHistoryRouteArgs( );
    static RequestsHistoryRouteArgs noArgs()=>RequestsHistoryRouteArgs();
+}
+
+/// generated route for
+/// [TestttPage]
+class TestttRoute extends PageRouteInfo<TestttRouteArgs> {
+  TestttRoute({
+   required TestttRouteArgs args  ,
+    List<PageRouteInfo>? children,
+  }) : super(
+    TestttRoute.name,
+    args: args,
+    initialChildren: children,
+  );
+
+  static const String name = 'TestttRoute';
+
+  static const PageInfo<TestttRouteArgs> page =
+  PageInfo<TestttRouteArgs>(name);
+}
+class TestttRouteArgs {
+  const TestttRouteArgs( );
+   static TestttRouteArgs noArgs()=>TestttRouteArgs();
 }

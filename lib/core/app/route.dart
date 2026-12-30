@@ -48,6 +48,7 @@ import 'package:newf/features/screens/home/ui/leaves_records/leaves_records_scre
 import 'package:newf/features/screens/home/ui/leaves_records/leaves_records_filter_screen.dart';
 import 'package:newf/features/screens/profile/ui/change_password/change_password_screen.dart';
 import 'package:newf/features/screens/requests/ui/requests_history/requests_history_screen.dart';
+import 'package:newf/features/screens/testtt/ui/testtt/testtt_screen.dart';
 part 'route.gr.dart';
 
 @AutoRouterConfig(replaceInRouteName: 'Page,Route')
@@ -56,6 +57,10 @@ class AppRouter extends _$AppRouter {
 
   @override
   List<AutoRoute> get routes => [
+      AutoRoute(
+        page: TestttRoute.page,
+        // initial: true,
+      ),
       AutoRoute(
         page: RequestsHistoryRoute.page,
         // initial: true,

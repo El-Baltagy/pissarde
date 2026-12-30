@@ -2,11 +2,17 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/foundation.dart';
 
+import '../constants/app_locator.dart';
+
 
 
 abstract class BaseCubit<T> extends Cubit<T> {
   BaseCubit(super.initialState);
-
+  static BlocProvider<T> provideBloc<T extends StateStreamableSource<Object?> >([T? cubit]) {
+    return cubit != null
+        ? BlocProvider<T>.value(value: cubit)
+        : BlocProvider<T>(create: (_) => AppLocator()()<T>());
+  }
   bool _isDisposed = false;
 
   Future<void> init();

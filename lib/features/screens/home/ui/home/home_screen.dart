@@ -6,8 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/core/app/route.dart';
 import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/extension/bloc_ext.dart';
-import 'package:newf/core/notification_helper/fcm_handler.dart';
+ import 'package:newf/core/notification_helper/fcm_handler.dart';
 import 'package:newf/core/shared/methods/auto_height_grid_view.dart';
 import 'package:newf/core/shared/widgets/entrance_fader.dart';
 import 'package:newf/core/storage/storage_helper.dart';
@@ -20,10 +19,8 @@ import 'package:newf/features/screens/home/data/model/daily_attendance_summary_r
 import 'package:newf/features/screens/home/data/model/get_daily_summary_attendance_param.dart';
 import 'package:newf/features/screens/home/ui/home/widgets/attendance_action_section_widget.dart';
 import 'package:newf/features/screens/profile/ui/profile/widgets/container_list.dart';
-import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
-import 'package:skeletonizer/skeletonizer.dart';
-
-import '../../../../../core/extension/context.dart';
+ import 'package:skeletonizer/skeletonizer.dart';
+ import '../../../../../core/extension/context.dart';
 import '../../../../../core/shared/widgets/ticker_text.dart';
 import '../../../../../core/theming/app_text_styles.dart';
 import '../../../notifications/controller/notifications_cubit.dart';
@@ -43,9 +40,9 @@ class HomePage extends StatefulWidget implements AutoRouteWrapper {
   @override
   Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
     providers: [
-      provideBloc<HomeCubit>(),
-      provideBloc<BranchesCubit>(),
-      provideBloc<NotificationsCubit>(),
+      BaseCubit.provideBloc<HomeCubit>(),
+      BaseCubit.provideBloc<BranchesCubit>(),
+      BaseCubit.provideBloc<NotificationsCubit>(),
     ],
     child: this,
   );

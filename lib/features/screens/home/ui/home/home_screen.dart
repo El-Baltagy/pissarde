@@ -35,7 +35,6 @@ import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_ca
 import 'package:newf/features/screens/login/controller/login_cubit.dart';
 import 'package:newf/features/screens/login/controller/login_state.dart';
 import 'package:newf/features/screens/login/data/model/login_res/login_res.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:newf/features/screens/home/data/model/check_in_today_status_res/check_in_today_status_res.dart';
 part 'home_base_state.dart';
 part 'widgets/list_options_attendance.dart';

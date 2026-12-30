@@ -62,7 +62,10 @@ class LeaveRequestCardWidget extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSizes.s2),
                       Text(
-                        '${request.total_days} ${'total_days'.tr()}',
+                        request.total_days  <1?
+                        ' ${'total_hours'.tr()} : ${request.total_days*8}':
+                        ' ${'total_days'.tr()} : ${request.total_days}',
+                        // '${request.total_days} ${'total_days'.tr()}',
                         style: AppTextStyles.font12Regular.copyWith(
                           color: AppColors.contractorGreyText,
                         ),

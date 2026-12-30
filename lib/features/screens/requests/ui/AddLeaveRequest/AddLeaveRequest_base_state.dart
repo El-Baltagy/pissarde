@@ -3,7 +3,7 @@ part of 'AddLeaveRequest_screen.dart';
 abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
   late final RequestsCubit requestsCubit;
   final formKey = GlobalKey<FormState>();
-
+    bool get showHoursDayToogle=>[1,12].contains(selectedLeaveTypeId );
   int? selectedLeaveTypeId;
   bool isHourly = false;
   String? attachmentPath;
@@ -111,17 +111,8 @@ abstract class AddLeaveRequestPageBaseState extends State<AddLeaveRequestPage> {
     }
 
     if (formKey.currentState?.validate() != true) return;
-    // if (selectedLeaveTypeId == null) {
-    //   context.showToast('leave_type_required'.tr(), isSuccess: false);
-    //   return;
-    // }
 
-    // if (requiresAttachment && (attachmentPath == null || attachmentPath!.isEmpty)) {
-    //   context.showToast('attachment_required'.tr(), isSuccess: false);
-    //   return;
-    // }
-
-    final isAnnualHourly = selectedLeaveTypeId == 1 && isHourly;
+    final isAnnualHourly =showHoursDayToogle   && isHourly;
 
     // Check date range when requesting in days mode
     if (!isAnnualHourly) {

@@ -86,7 +86,7 @@ class _AddLeaveRequestPageState extends AddLeaveRequestPageBaseState {
                       controllerStartDate: controllerStartDate,
                       controllerEndDate: controllerEndDate,
                       controllerHours: controllerHours,
-                      isHourly: selectedLeaveTypeId == 1 && isHourly,
+                      isHourly: showHoursDayToogle  && isHourly,
                       onPickStartDate: () => _pickDate(context, controllerStartDate),
                       onPickEndDate: () =>
                           _pickDate(context, controllerEndDate, isEnd: true),

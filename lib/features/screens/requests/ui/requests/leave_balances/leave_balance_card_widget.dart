@@ -17,7 +17,7 @@ class LeaveBalanceCardWidget extends StatelessWidget {
     final remainingTotalHours = item.remaining_breakdown?.total_hours ?? 0;
 
     return Semantics(
-      label: 'Leave balance for ${item.leave_type.name}',
+      label: 'Leave balance  ',
       child: Container(
         padding: const EdgeInsets.all(AppPadding.p16),
         decoration: BoxDecoration(

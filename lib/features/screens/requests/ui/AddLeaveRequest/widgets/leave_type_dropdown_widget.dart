@@ -18,7 +18,7 @@ class LeaveTypeDropdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final showUnitToggle = selectedLeaveTypeId == 1;
+    final showUnitToggle = [1,12].contains( selectedLeaveTypeId) ;
     String? txt= leaveTypes.where((element) => element.id == selectedLeaveTypeId).firstOrNull?.description  ;
 
     return Semantics(

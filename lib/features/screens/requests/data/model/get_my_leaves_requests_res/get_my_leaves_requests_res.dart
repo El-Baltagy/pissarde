@@ -42,7 +42,7 @@ class LeavesRequest with _$LeavesRequest, EquatableMixin {
     required int leave_type_id,
     required String start_date,
     required String end_date,
-    required int total_days,
+    required double total_days,
     required String? reason,
     required String? emergency_phone,
     required String? attachment_path,

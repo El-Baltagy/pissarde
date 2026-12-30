@@ -21,8 +21,15 @@ class ListOptionsAttendance extends StatelessWidget {
           OfficialHolidaysRoute(args: OfficialHolidaysRouteArgs()),
         ),
       ),
-
-      if (!StorageHelper.isAdmin) ...[
+      if (StorageHelper.isAdmin)
+        (
+          icon: Icons.assignment_outlined,
+          title: 'requests_history'.tr(),
+          onTap: () => context.router.push(
+            RequestsHistoryRoute(args: RequestsHistoryRouteArgs()),
+          ),
+        )
+      else ...[
         (
           icon: Icons.today_outlined,
           title: 'attendance_today'.tr(),
@@ -41,14 +48,13 @@ class ListOptionsAttendance extends StatelessWidget {
           ),
         ),
         (
-        icon: Icons.history_outlined,
-        title: 'attendance_history'.tr(),
-        onTap: () => context.router.push(
-          AttendanceHistoryRoute(args: AttendanceHistoryRouteArgs(homeCubit)),
-        ),
+          icon: Icons.history_outlined,
+          title: 'attendance_history'.tr(),
+          onTap: () => context.router.push(
+            AttendanceHistoryRoute(args: AttendanceHistoryRouteArgs(homeCubit)),
+          ),
         ),
       ],
-
 
       if (StorageHelper.isAdminOrHr)
         (
@@ -64,18 +70,14 @@ class ListOptionsAttendance extends StatelessWidget {
           icon: Icons.event_note_outlined,
           title: 'leave_records'.tr(),
           onTap: () => context.router.push(
-            LeavesRecordsRoute(
-              args: LeavesRecordsRouteArgs(homeCubit),
-            ),
+            LeavesRecordsRoute(args: LeavesRecordsRouteArgs(homeCubit)),
           ),
         ),
         (
           icon: Icons.fact_check_outlined,
           title: 'list_attendance_corrections'.tr(),
           onTap: () => context.router.push(
-            AttendanceCorrectionsRoute(
-              args: AttendanceCorrectionsRouteArgs( ),
-            ),
+            AttendanceCorrectionsRoute(args: AttendanceCorrectionsRouteArgs()),
           ),
         ),
         (

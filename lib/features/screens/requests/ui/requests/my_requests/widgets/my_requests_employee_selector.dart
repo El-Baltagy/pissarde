@@ -37,10 +37,17 @@ class _MyRequestsEmployeeSelector extends StatelessWidget {
           final hasMore = pagination != null &&
               pagination.current_page < pagination.last_page;
 
+          final currentUser = StorageHelper.userData;
+          final showMyLeavesChoice =
+              StorageHelper.isHrOrSupervisor && currentUser != null;
+
           final choices = <UIApiKeys<String>>[
             UIApiKeys('all_employees'.tr(), 'all'),
-            ...employees.map(
-              (e) => UIApiKeys(
+            if (showMyLeavesChoice)
+              UIApiKeys('my_leaves'.tr(), currentUser.id.toString()),
+
+            ...employees.where((e) =>
+            e.role.value!='admin'&&e.id.toString()!= currentUser?.id.toString()   ).map( (e) => UIApiKeys(
                 e.name,
                 e.id.toString(),
                 secUiTxt: e.employee_code,

@@ -146,16 +146,27 @@ abstract class RequestsMyRequestsBaseState
   }
 
   Future<void> _pickDate({required bool isStart}) async {
-    final initialDate = isStart
+    final firstDate = isStart ? DateTime(2020) : (_startDate ?? DateTime(2020));
+    final lastDate = DateTime(2035);
+    DateTime initialDate = isStart
         ? (_startDate ?? _endDate ?? DateTime.now())
         : (_endDate ?? _startDate ?? DateTime.now());
+    if (initialDate.isBefore(firstDate)) {
+      initialDate = firstDate;
+    } else if (initialDate.isAfter(lastDate)) {
+      initialDate = lastDate;
+    }
+
     final picked = await showDatePicker(
       context: context,
       initialDate: initialDate,
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2035),
+      firstDate: firstDate,
+      lastDate: lastDate,
     );
     if (picked == null || !mounted) return;
+    if (!isStart && _startDate != null && picked.isBefore(_startDate!)) {
+      return;
+    }
 
     setState(() {
       if (isStart) {
@@ -165,9 +176,6 @@ abstract class RequestsMyRequestsBaseState
         }
       } else {
         _endDate = picked;
-        if (_startDate != null && _startDate!.isAfter(picked)) {
-          _startDate = picked;
-        }
       }
     });
     _applyFilters();

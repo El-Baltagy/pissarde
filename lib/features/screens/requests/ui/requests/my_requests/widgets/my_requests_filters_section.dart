@@ -152,7 +152,7 @@ class _MyRequestsFiltersSection extends StatelessWidget {
                 selectedNotifier: selectedLeaveTypeNotifier,
                 onChoicesUpdated: onLeaveTypeChoicesUpdated,
               ),
-              if (employeesCubit != null)
+               if (employeesCubit != null&&StorageHelper.isAdminOrHrOrSupervisor)
                 _MyRequestsEmployeeSelector(
                   employeesCubit: employeesCubit!,
                   selectedNotifier: selectedEmployeeNotifier,

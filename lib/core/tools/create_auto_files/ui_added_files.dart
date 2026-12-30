@@ -53,6 +53,7 @@ String _getScreenContent(String widgetName, String notifierClassInstant, String 
   return '''import 'package:${PathConstants().projectName}/core/app/route.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:newf/core/extension/bloc_ext.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:${PathConstants().projectName}/core/constants/app_locator.dart';
 import 'package:${PathConstants().projectName}/features/screens/${PathConstants().name}/controller/${PathConstants().cubitFileName()}';
@@ -65,12 +66,13 @@ class $widgetName extends StatefulWidget implements AutoRouteWrapper {
   final ${widgetName.replaceAll('Page', 'RouteArgs')} args;
 
   @override
-  Widget wrappedRoute(BuildContext context) {
-    return BlocProvider<${PathConstants().cubitName()}>(
-      create: (context) =>  AppLocator()()() ,
-      child: this,
-    );
-  }
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [ 
+      provideBloc<${PathConstants().cubitName()}>(),
+    ],
+    child: this,
+  );
+ 
 
   @override
   State<$widgetName> createState() => _${widgetName}State();

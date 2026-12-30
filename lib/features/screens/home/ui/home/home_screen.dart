@@ -37,14 +37,12 @@ part 'widgets/options_view_toggle_divider_widget.dart';
 
 @RoutePage()
 class HomePage extends StatefulWidget implements AutoRouteWrapper {
-  const HomePage({super.key, required this.args, this.requestsCubit});
+  const HomePage({super.key, required this.args });
   final HomeRouteArgs args;
-  final RequestsCubit? requestsCubit;
 
   @override
   Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
     providers: [
-      provideBloc<RequestsCubit>(requestsCubit),
       provideBloc<HomeCubit>(),
       provideBloc<BranchesCubit>(),
       provideBloc<NotificationsCubit>(),

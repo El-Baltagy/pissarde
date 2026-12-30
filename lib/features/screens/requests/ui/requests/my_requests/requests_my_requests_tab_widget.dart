@@ -25,6 +25,8 @@ import 'package:newf/features/screens/requests/ui/requests/leave_balances/leave_
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../../../../core/shared/widgets/app_bar.dart';
+
 part 'requests_my_requests_base_state.dart';
 part 'widgets/my_requests_date_filter_chip.dart';
 part 'widgets/my_requests_employee_selector.dart';
@@ -38,6 +40,7 @@ part 'widgets/my_requests_list_section.dart';
 ///
 /// Implements [AutoRouteWrapper] so it can be used directly as a route or
 /// embedded inside another screen with or without pre-provided cubits.
+
 class RequestsMyRequestsTabWidget extends StatefulWidget
     implements AutoRouteWrapper {
   const RequestsMyRequestsTabWidget({
@@ -83,48 +86,61 @@ class _RequestsMyRequestsTabWidgetState extends RequestsMyRequestsBaseState {
     final requestsCubit = _resolvedRequestsCubit;
     final employeesCubit = _resolvedEmployeesCubit;
 
+    return
+      // false?Scaffold(
+      // backgroundColor: AppColors.lightSurface,
+      // appBar: CustomAppBar(title: 'requests_history'.tr()),
+      // body: SafeArea(
+      //   child: buildBody(requestsCubit, employeesCubit)
+      // ),
+    // ):
+    buildBody(requestsCubit, employeesCubit)
+    ;
+  }
+
+  Semantics buildBody(RequestsCubit requestsCubit, EmployeesCubit? employeesCubit) {
     return Semantics(
-      label: 'My leave requests',
-      child: Column(
-        children: [
-          _MyRequestsFiltersSection(
-            isExpanded: _isFiltersExpanded,
-            hasActiveFilters: _hasActiveFilters,
-            startDateText: _startDate != null
-                ? RequestsMyRequestsBaseState._apiDateFormat.format(_startDate!)
-                : null,
-            endDateText: _endDate != null
-                ? RequestsMyRequestsBaseState._apiDateFormat.format(_endDate!)
-                : null,
-            onToggleExpanded: () =>
-                setState(() => _isFiltersExpanded = !_isFiltersExpanded),
-            onResetFilters: _resetFilters,
-            onPickStartDate: () => _pickDate(isStart: true),
-            onClearStartDate:
-                _startDate != null ? () => _clearDate(isStart: true) : null,
-            onPickEndDate: () => _pickDate(isStart: false),
-            onClearEndDate:
-                _endDate != null ? () => _clearDate(isStart: false) : null,
+    label: 'My leave requests',
+    child: Column(
+      children: [
+        _MyRequestsFiltersSection(
+          isExpanded: _isFiltersExpanded,
+          hasActiveFilters: _hasActiveFilters,
+          startDateText: _startDate != null
+              ? RequestsMyRequestsBaseState._apiDateFormat.format(_startDate!)
+              : null,
+          endDateText: _endDate != null
+              ? RequestsMyRequestsBaseState._apiDateFormat.format(_endDate!)
+              : null,
+          onToggleExpanded: () =>
+              setState(() => _isFiltersExpanded = !_isFiltersExpanded),
+          onResetFilters: _resetFilters,
+          onPickStartDate: () => _pickDate(isStart: true),
+          onClearStartDate:
+              _startDate != null ? () => _clearDate(isStart: true) : null,
+          onPickEndDate: () => _pickDate(isStart: false),
+          onClearEndDate:
+              _endDate != null ? () => _clearDate(isStart: false) : null,
+          requestsCubit: requestsCubit,
+          selectedLeaveTypeNotifier: _selectedLeaveTypeNotifier,
+          onLeaveTypeChoicesUpdated: (choices) =>
+              _leaveTypeChoices = choices,
+          employeesCubit: _canFilterByEmployee ? employeesCubit : null,
+          selectedEmployeeNotifier: _selectedEmployeeNotifier,
+          onEmployeeChoicesUpdated: (choices) =>
+              _employeeChoices = choices,
+        ),
+        Expanded(
+          child: _MyRequestsListSection(
+            refreshController: _effectiveRefreshController,
             requestsCubit: requestsCubit,
-            selectedLeaveTypeNotifier: _selectedLeaveTypeNotifier,
-            onLeaveTypeChoicesUpdated: (choices) =>
-                _leaveTypeChoices = choices,
-            employeesCubit: _canFilterByEmployee ? employeesCubit : null,
-            selectedEmployeeNotifier: _selectedEmployeeNotifier,
-            onEmployeeChoicesUpdated: (choices) =>
-                _employeeChoices = choices,
+            onRefresh: _handleRefresh,
+            onLoadMore: (data, pagination) =>
+                _handleLoadMore(data, pagination),
           ),
-          Expanded(
-            child: _MyRequestsListSection(
-              refreshController: _effectiveRefreshController,
-              requestsCubit: requestsCubit,
-              onRefresh: _handleRefresh,
-              onLoadMore: (data, pagination) =>
-                  _handleLoadMore(data, pagination),
-            ),
-          ),
-        ],
-      ),
-    );
+        ),
+      ],
+    ),
+  );
   }
 }

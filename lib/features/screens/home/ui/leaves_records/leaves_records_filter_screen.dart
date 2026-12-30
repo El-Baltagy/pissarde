@@ -62,17 +62,20 @@ class _LeavesRecordsFilterPageState extends LeavesRecordsFilterPageBaseState {
       appBar: CustomAppBar(
         title: 'filter_leave_records'.tr(),
         actions: [
-          TextButton(
-            onPressed: onReset,
-            child: Text(
-              'reset_filters'.tr(),
-              style: AppTextStyles.font13Medium.copyWith(
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: GestureDetector(
+              onTap: onReset,
+              child: Icon(Icons.refresh,
                 color: AppColors.roleSwitchSelectedBg,
               ),
             ),
           ),
+
         ],
       ),
+      // bottomNavigationBar: ,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppPadding.p16),
@@ -155,47 +158,26 @@ class _LeavesRecordsFilterPageState extends LeavesRecordsFilterPageBaseState {
 
 
               // Action buttons
-              Row(
-                spacing: AppSizes.s12,
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: onReset,
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(AppSizes.s48),
-                        side: const BorderSide(color: AppColors.cardBorder),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppSizes.r10),
-                        ),
-                      ),
-                      child: Text('reset_filters'.tr()),
-                    ),
+              ElevatedButton.icon(
+                onPressed: onApply,
+                icon: const Icon(
+                  Icons.check_rounded,
+                  color: AppColors.roleSwitchSelectedBg,
+                ),
+                label: Text(
+                  'apply_filters'.tr(),
+                  style: AppTextStyles.font16SemiBold.copyWith(
+                    color: AppColors.roleSwitchSelectedBg,
                   ),
-                  Expanded(
-                    flex: 2,
-                    child: ElevatedButton.icon(
-                      onPressed: onApply,
-                      icon: const Icon(
-                        Icons.check_rounded,
-                        color: AppColors.roleSwitchSelectedBg,
-                      ),
-                      label: Text(
-                        'apply_filters'.tr(),
-                        style: AppTextStyles.font16SemiBold.copyWith(
-                          color: AppColors.roleSwitchSelectedBg,
-                        ),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(AppSizes.s48),
-                        backgroundColor: context.theme.primaryColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppSizes.r10),
-                        ),
-                      ),
-                    ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(AppSizes.s48),
+                  backgroundColor: context.theme.primaryColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSizes.r10),
                   ),
-                ],
-              ),
+                ),
+              )
             ],
           ),
         ),

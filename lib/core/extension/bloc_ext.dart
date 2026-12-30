@@ -2,7 +2,7 @@
   import '../constants/app_locator.dart';
 
 
- BlocProvider<T> provideBloc<T extends StateStreamableSource<Object?>>([T? cubit]) {
+ BlocProvider<T> provideBloc<T extends StateStreamableSource<Object?> >([T? cubit]) {
    return cubit != null
        ? BlocProvider<T>.value(value: cubit)
        : BlocProvider<T>(create: (_) => AppLocator()()<T>());

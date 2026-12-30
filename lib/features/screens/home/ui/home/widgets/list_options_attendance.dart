@@ -50,8 +50,7 @@ class ListOptionsAttendance extends StatelessWidget {
       ],
 
 
-      if (StorageHelper.isAdminOrHr) ...[
-
+      if (StorageHelper.isAdminOrHr)
         (
           icon: Icons.qr_code_2_outlined,
           title: 'rotate_branch_qr'.tr(),
@@ -59,7 +58,6 @@ class ListOptionsAttendance extends StatelessWidget {
             RotateBranchQrRoute(args: RotateBranchQrRouteArgs(homeCubit)),
           ),
         ),
-      ],
 
       if (StorageHelper.isAdminOrHrOrSupervisor) ...[
         (

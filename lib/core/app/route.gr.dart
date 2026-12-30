@@ -15,6 +15,16 @@ abstract class _$AppRouter extends RootStackRouter {
 
   @override
   final Map<String, PageFactory> pagesMap = {
+    RequestsHistoryRoute.name: (routeData) {
+      final args = routeData.argsAs<RequestsHistoryRouteArgs>(orElse: () =>   RequestsHistoryRouteArgs.noArgs());
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: WrappedRoute(
+            child: RequestsHistoryPage(
+           args: args ,
+        )),
+      );
+    },
     ChangePasswordRoute.name: (routeData) {
       final args = routeData.argsAs<ChangePasswordRouteArgs>(orElse: () =>   ChangePasswordRouteArgs.noArgs());
       return AutoRoutePage<dynamic>(
@@ -966,4 +976,26 @@ class LeavesRecordsFilterRoute
 class LeavesRecordsFilterRouteArgs {
   const LeavesRecordsFilterRouteArgs({required this.initialFilter});
   final LeavesRecordsReqParam initialFilter;
+}
+
+/// generated route for
+/// [RequestsHistoryPage]
+class RequestsHistoryRoute extends PageRouteInfo<RequestsHistoryRouteArgs> {
+  RequestsHistoryRoute({
+   required RequestsHistoryRouteArgs args  ,
+    List<PageRouteInfo>? children,
+  }) : super(
+    RequestsHistoryRoute.name,
+    args: args,
+    initialChildren: children,
+  );
+
+  static const String name = 'RequestsHistoryRoute';
+
+  static const PageInfo<RequestsHistoryRouteArgs> page =
+  PageInfo<RequestsHistoryRouteArgs>(name);
+}
+class RequestsHistoryRouteArgs {
+  const RequestsHistoryRouteArgs( );
+   static RequestsHistoryRouteArgs noArgs()=>RequestsHistoryRouteArgs();
 }

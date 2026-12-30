@@ -435,5 +435,6 @@
   "filters": "Filters",
   "hide_filters": "Hide filters",
   "unpaid": "Unpaid",
-  "my_leaves": "My leaves"
+  "my_leaves": "My leaves",
+  "requests_history": "Requests history"
 }

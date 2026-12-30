@@ -16,12 +16,6 @@ library;
 // ── branches ──────────────────────────────────────────────────────
 // ── shifts ──────────────────────────────────────────────────────
 // ── testtt ──────────────────────────────────────────────────────
-import 'package:newf/features/screens/testtt/data/repo/base_testtt_repo.dart';
-import 'package:newf/features/screens/testtt/data/repo/testtt_local_repo.dart';
-import 'package:newf/features/screens/testtt/data/repo/testtt_remote_repo.dart';
-import 'package:newf/features/screens/testtt/service/base_testtt_service.dart';
-import 'package:newf/features/screens/testtt/service/testtt_remote_service.dart';
-import 'package:newf/features/screens/testtt/controller/testtt_cubit.dart';
 import 'package:newf/features/screens/shifts/data/repo/base_shifts_repo.dart';
 import 'package:newf/features/screens/shifts/data/repo/shifts_local_repo.dart';
 import 'package:newf/features/screens/shifts/data/repo/shifts_remote_repo.dart';
@@ -100,19 +94,7 @@ class AppLocator {
   GetIt call()=>_sl;
   
   void init(){
-    ///..................testtt.................///
-    // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags
-    _sl.registerLazySingleton<BaseTestttRepo>(() => TestttLocalRepo(_sl()),instanceName: 'testtt_local');
-    _sl.registerLazySingleton<BaseTestttRepo>(() => TestttRemoteRepo(_sl()),instanceName: 'testtt_remote');
-    // Service layer: inject local and remote BaseRepo instances by tag
-    _sl.registerLazySingleton<BaseTestttService>(
-      () => TestttRemoteService(
-        _sl<BaseTestttRepo>(instanceName: 'testtt_local'),
-        _sl<BaseTestttRepo>(instanceName: 'testtt_remote'),
-      ),
-    );
-    // Controller layer: factory so a fresh cubit is created per BlocProvider
-    _sl.registerFactory(() => TestttCubit(_sl<BaseTestttService>()));
+
 
     ///..................shifts.................///
     // Repo layer: register both local and remote concrete impls under the abstract type with instanceName tags

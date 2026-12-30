@@ -1,14 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
-import 'package:latlong2/latlong.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/extension/double.dart';
-import 'package:newf/core/shared/methods/location_Service.dart';
-import 'package:newf/core/shared/widgets/app_bar.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
+part of '../AddEditBranch_screen.dart';
 
 class LocationPickResult {
   final double latitude;

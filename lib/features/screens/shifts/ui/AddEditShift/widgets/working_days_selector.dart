@@ -1,13 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/shared/methods/date_helper.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/shifts/data/model/shifts/1-create_shift_req_param.dart';
-
-import '../../../../../../core/localization/localized12hr.dart';
+part of '../AddEditShift_screen.dart';
 
 class WorkingDaysSelector extends StatelessWidget {
   const WorkingDaysSelector({

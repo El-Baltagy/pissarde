@@ -1,26 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:geolocator/geolocator.dart';
-import 'package:newf/core/base/base_cubit.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/shared/methods/position_helper.dart';
-import 'package:newf/core/shared/methods/qr_token_validator.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/home/controller/home_cubit.dart';
-import 'package:newf/features/screens/home/data/model/chech_in_res/chech_in_res.dart';
-import 'package:newf/features/screens/home/data/model/check_in_req_param.dart';
-import 'package:newf/features/screens/home/data/model/check_out_req_param.dart';
-import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_camera_scanner_widget.dart';
-import 'package:newf/features/screens/login/controller/login_cubit.dart';
-import 'package:newf/features/screens/login/controller/login_state.dart';
-import 'package:newf/features/screens/login/data/model/login_res/login_res.dart';
-import 'package:skeletonizer/skeletonizer.dart';
-
-import '../../../data/model/check_in_today_status_res/check_in_today_status_res.dart';
+part of '../home_screen.dart';
 
 class AttendanceActionSectionWidget extends StatefulWidget {
   const AttendanceActionSectionWidget({super.key});

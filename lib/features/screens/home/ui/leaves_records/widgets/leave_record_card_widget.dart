@@ -1,11 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/shared/widgets/ticker_text.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/home/data/model/leaves_record_res/leaves_record_res.dart';
+part of '../leaves_records_screen.dart';
 
 /// Displays a single employee leave record for Manager / HR views.
 class LeaveRecordCardWidget extends StatelessWidget {

@@ -1,18 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/storage/storage_helper.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/main.dart';
-
-import '../../../../../../core/app/route.dart';
-import '../../../../home/ui/home/home_screen.dart';
-import '../../../../login/controller/login_cubit.dart';
-import '../../../../notifications/controller/notifications_cubit.dart';
-import '../../../../notifications/ui/notifications/notifications_screen.dart';
-import '../../../../profile/ui/profile/profile_screen.dart';
-import '../../../../requests/ui/requests/requests_screen.dart';
+part of '../main_navigation_screen.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   const CustomBottomNavBar({

@@ -7,10 +7,12 @@ import 'package:newf/core/extension/double.dart';
 import 'package:newf/core/shared/widgets/app_bar.dart';
 import 'package:newf/core/theming/app_values.dart';
 
-import 'package:newf/features/screens/profile/ui/privacy_policy/widgets/policy_header_card.dart';
-import 'package:newf/features/screens/profile/ui/privacy_policy/widgets/policy_section_card.dart';
-
+import 'package:newf/core/theming/app_colors.dart';
+import 'package:newf/core/theming/app_text_styles.dart';
 part 'privacy_policy_base_state.dart';
+part 'widgets/policy_header_card.dart';
+part 'widgets/policy_section_card.dart';
+
 
 @RoutePage()
 class PrivacyPolicyPage extends StatefulWidget implements AutoRouteWrapper {

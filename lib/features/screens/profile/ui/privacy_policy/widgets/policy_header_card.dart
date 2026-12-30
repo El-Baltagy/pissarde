@@ -1,9 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
+part of '../privacy_policy_screen.dart';
 
 /// Header card showing the policy title and its last update date.
 class PolicyHeaderCard extends StatelessWidget {

@@ -16,12 +16,15 @@ import 'package:newf/features/screens/branches/data/model/branches/get_branches_
 import 'package:newf/features/screens/home/controller/home_cubit.dart';
 import 'package:newf/features/screens/home/data/model/rotate_branch_qr_code_res/rotate_branch_qr_code_res.dart';
 import 'package:newf/features/screens/home/data/model/rotate_branch_qr_param.dart';
-import 'package:newf/features/screens/home/ui/rotate_branch_qr/widgets/rotate_qr_branch_selector_widget.dart';
-import 'package:newf/features/screens/home/ui/rotate_branch_qr/widgets/rotate_qr_button_widget.dart';
-import 'package:newf/features/screens/home/ui/rotate_branch_qr/widgets/rotate_qr_display_widget.dart';
-import 'package:newf/features/screens/home/ui/rotate_branch_qr/widgets/rotate_qr_header_card_widget.dart';
-
+import 'package:newf/features/screens/employees/ui/AddEditEmloyee/widgets/BottomSheetSelector.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 part 'rotate_branch_qr_base_state.dart';
+part 'widgets/rotate_qr_branch_selector_widget.dart';
+part 'widgets/rotate_qr_button_widget.dart';
+part 'widgets/rotate_qr_display_widget.dart';
+part 'widgets/rotate_qr_header_card_widget.dart';
+
 
 @RoutePage()
 class RotateBranchQrPage extends StatefulWidget implements AutoRouteWrapper {

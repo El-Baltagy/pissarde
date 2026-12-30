@@ -334,6 +334,7 @@
   "requested_check_in_required": "Requested check-in time is required.",
   "requested_check_out": "Requested check-out time",
   "requested_check_out_required": "Requested check-out time is required.",
+  "check_in_or_out_required": "Please enter at least a check-in time, a check-out time, or both.",
   "requests_and_justifications": "Requests and justifications",
   "required": "required",
   "reset_filters": "Reset",

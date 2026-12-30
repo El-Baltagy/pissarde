@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
+part of '../privacy_policy_screen.dart';
 
 /// Card presenting one titled section of the privacy policy.
 class PolicySectionCard extends StatelessWidget {

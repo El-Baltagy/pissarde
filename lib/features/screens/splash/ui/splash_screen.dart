@@ -8,9 +8,10 @@ import 'package:newf/core/storage/storage_helper.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/splash/ui/widgets/loading_dots.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+
+part 'widgets/loading_dots.dart';
 @RoutePage()
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});

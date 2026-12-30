@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:newf/core/shared/methods/date_helper.dart';
-import 'package:newf/core/shared/widgets/text_inputs/name_text_input_data.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/shifts/ui/AddEditShift/widgets/title_with_input.dart';
+part of '../AddEditShift_screen.dart';
 
 class StartEndTimesWidget extends StatelessWidget {
   const StartEndTimesWidget({

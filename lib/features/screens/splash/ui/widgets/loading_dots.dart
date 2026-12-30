@@ -1,7 +1,4 @@
-import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_values.dart';
+part of '../splash_screen.dart';
 
 class LoadingDots extends StatefulWidget {
   const LoadingDots({super.key});

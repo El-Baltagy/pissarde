@@ -16,13 +16,15 @@ import 'package:newf/features/screens/branches/data/model/branches/get_branches_
 import 'package:newf/features/screens/home/controller/home_cubit.dart';
 import 'package:newf/features/screens/home/data/model/verify_branch_qr_code_res/verify_branch_qr_code_res.dart';
 import 'package:newf/features/screens/home/data/model/verify_branch_qr_param.dart';
-import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_branch_selector_widget.dart';
 import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_camera_scanner_widget.dart';
-import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_validation_header_card_widget.dart';
-import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_validation_result_card_widget.dart';
-import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_verify_button_widget.dart';
-
+import 'package:newf/features/screens/employees/ui/AddEditEmloyee/widgets/BottomSheetSelector.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 part 'qr_branch_validation_base_state.dart';
+part 'widgets/qr_branch_selector_widget.dart';
+part 'widgets/qr_validation_header_card_widget.dart';
+part 'widgets/qr_validation_result_card_widget.dart';
+part 'widgets/qr_verify_button_widget.dart';
+
 
 @RoutePage()
 class QrBranchValidationPage extends StatefulWidget

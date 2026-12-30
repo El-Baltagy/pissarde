@@ -1,11 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/home/controller/home_cubit.dart';
+part of '../check_in_for_employee_screen.dart';
 
 /// Check-in button that is:
 /// - Disabled while loading (location fetch or API call).

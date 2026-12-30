@@ -1,9 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
+part of '../rotate_branch_qr_screen.dart';
 
 /// Header banner card for the rotate branch QR screen.
 class RotateQrHeaderCardWidget extends StatelessWidget {

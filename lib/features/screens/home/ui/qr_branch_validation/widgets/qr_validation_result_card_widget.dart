@@ -1,12 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/home/controller/home_cubit.dart';
-import 'package:newf/features/screens/home/data/model/verify_branch_qr_code_res/verify_branch_qr_code_res.dart';
+part of '../qr_branch_validation_screen.dart';
 
 /// Displays the QR validation result card (valid / invalid + reason).
 class QrValidationResultCardWidget extends StatelessWidget {

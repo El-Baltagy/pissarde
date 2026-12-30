@@ -55,13 +55,9 @@ abstract class CreateAttendanceCorrectionPageBaseState
     TextEditingController controller, {
     bool isCheckOut = false,
   }) async {
-    if (isCheckOut && _checkInTime == null) {
-      context.showToast('please_select_check_in_first'.tr(), isSuccess: false);
-      return;
-    }
-
     final initialTime = (isCheckOut ? _checkOutTime : _checkInTime) ??
-        (isCheckOut ? _checkInTime! : TimeOfDay.now());
+        (isCheckOut ? _checkInTime : null) ??
+        TimeOfDay.now();
 
     final picked = await showTimePicker(
       context: context,
@@ -117,12 +113,19 @@ abstract class CreateAttendanceCorrectionPageBaseState
     }
 
     if (formKey.currentState?.validate() != true) return;
-    if (_checkInTime == null || _checkOutTime == null) return;
+    if (_checkInTime == null && _checkOutTime == null) {
+      context.showToast('check_in_or_out_required'.tr(), isSuccess: false);
+      return;
+    }
     final String date = controllerDate.text.trim();
     final param = CreateAttendanceCorrectionReqParam(
       date: date,
-      requested_check_in_at: '$date ${_formatTime24Hour(_checkInTime!)}',
-      requested_check_out_at: '$date ${_formatTime24Hour(_checkOutTime!)}',
+      requested_check_in_at: _checkInTime != null
+          ? '$date ${_formatTime24Hour(_checkInTime!)}'
+          : null,
+      requested_check_out_at: _checkOutTime != null
+          ? '$date ${_formatTime24Hour(_checkOutTime!)}'
+          : null,
       reason: controllerReason.text.trim(),
     );
     await cubit.createAttendanceCorrectionFunc(  parameter: param);

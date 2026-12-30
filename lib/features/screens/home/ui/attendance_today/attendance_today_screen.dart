@@ -9,9 +9,14 @@ import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/shared/widgets/app_bar.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/features/screens/home/controller/home_cubit.dart';
-import 'package:newf/features/screens/home/ui/attendance_today/widgets/attendance_today_body_widget.dart';
-
+import 'package:newf/core/extension/context.dart';
+import 'package:newf/core/shared/methods/date_helper.dart';
+import 'package:newf/core/theming/app_text_styles.dart';
+import 'package:newf/core/theming/app_values.dart';
+import 'package:newf/features/screens/home/data/model/check_in_today_status_res/check_in_today_status_res.dart';
 part 'attendance_today_base_state.dart';
+part 'widgets/attendance_today_body_widget.dart';
+
 
 @RoutePage()
 class AttendanceTodayPage extends StatefulWidget implements AutoRouteWrapper {

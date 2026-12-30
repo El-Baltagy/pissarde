@@ -18,7 +18,6 @@ import 'package:newf/features/screens/home/data/model/leaves_record_pagination.d
 import 'package:newf/features/screens/home/data/model/leaves_record_res/leaves_record_res.dart';
 import 'package:newf/features/screens/home/data/model/leaves_records_req_param.dart';
 import 'package:newf/features/screens/home/ui/leaves_records/leaves_records_filter_screen.dart';
-import 'package:newf/features/screens/home/ui/leaves_records/widgets/leave_record_card_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 part 'leaves_records_base_state.dart';
@@ -30,6 +29,8 @@ part 'widgets/leaves_records_list_section.dart';
 part 'widgets/leaves_records_loading_view.dart';
 part 'widgets/leaves_records_error_view.dart';
 part 'widgets/leaves_records_empty_view.dart';
+part 'widgets/leave_record_card_widget.dart';
+
 
 @RoutePage()
 class LeavesRecordsPage extends StatefulWidget implements AutoRouteWrapper {

@@ -1,13 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/shared/widgets/ticker_text.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/branches/controller/branches_cubit.dart';
-import 'package:newf/features/screens/branches/data/model/branches/get_branches_list/branches_list.dart';
+part of '../attendance_records_screen.dart';
 
 /// Filter row containing branch and attendance type selectors.
 class AttendanceRecordsFiltersWidget extends StatelessWidget {

@@ -19,13 +19,17 @@ import 'package:newf/features/screens/employees/data/model/list_employees_param.
 import 'package:newf/features/screens/home/controller/home_cubit.dart';
 import 'package:newf/features/screens/home/data/model/chech_in_res/chech_in_res.dart';
 import 'package:newf/features/screens/home/data/model/check_in_req_param.dart';
-import 'package:newf/features/screens/home/ui/check_in_for_employee/widgets/check_in_duty_reason_widget.dart';
-import 'package:newf/features/screens/home/ui/check_in_for_employee/widgets/check_in_employee_button_widget.dart';
-import 'package:newf/features/screens/home/ui/check_in_for_employee/widgets/check_in_employee_header_card_widget.dart';
-import 'package:newf/features/screens/home/ui/check_in_for_employee/widgets/check_in_employee_selector_widget.dart';
 import 'package:newf/features/screens/home/ui/qr_branch_validation/widgets/qr_camera_scanner_widget.dart';
 
+import 'package:flutter/services.dart';
+import 'package:newf/features/screens/employees/ui/AddEditEmloyee/widgets/BottomSheetSelector.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 part 'check_in_for_employee_base_state.dart';
+part 'widgets/check_in_duty_reason_widget.dart';
+part 'widgets/check_in_employee_button_widget.dart';
+part 'widgets/check_in_employee_header_card_widget.dart';
+part 'widgets/check_in_employee_selector_widget.dart';
+
 
 @RoutePage()
 class CheckInForEmployeePage extends StatefulWidget

@@ -12,14 +12,17 @@ import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
 import 'package:newf/features/screens/requests/data/model/create_leave_request_req_param.dart';
-import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/add_leave_header_card_widget.dart';
-import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/add_leave_submit_button_widget.dart';
-import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/leave_attachment_widget.dart';
-import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/leave_date_picker_widget.dart';
-import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/leave_details_input_widget.dart';
-import 'package:newf/features/screens/requests/ui/AddLeaveRequest/widgets/leave_type_dropdown_widget.dart';
-
+import 'package:flutter/services.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
+import 'package:newf/features/screens/requests/data/model/get_leaves_types_res/get_leaves_types_res.dart';
 part 'AddLeaveRequest_base_state.dart';
+part 'widgets/add_leave_header_card_widget.dart';
+part 'widgets/add_leave_submit_button_widget.dart';
+part 'widgets/leave_attachment_widget.dart';
+part 'widgets/leave_date_picker_widget.dart';
+part 'widgets/leave_details_input_widget.dart';
+part 'widgets/leave_type_dropdown_widget.dart';
+
 
 @RoutePage()
 class AddLeaveRequestPage extends StatefulWidget implements AutoRouteWrapper {

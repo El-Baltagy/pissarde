@@ -9,11 +9,15 @@ import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/storage/hive_storage.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/features/screens/on_boarding/controller/on_boarding_cubit.dart';
-import 'package:newf/features/screens/on_boarding/ui/on_boarding/widgets/on_boarding_next_button_widget.dart';
-import 'package:newf/features/screens/on_boarding/ui/on_boarding/widgets/on_boarding_slide_widget.dart';
-import 'package:newf/features/screens/on_boarding/ui/on_boarding/widgets/on_boarding_top_bar_widget.dart';
-
+import 'package:easy_localization/easy_localization.dart';
+import 'package:newf/core/theming/app_text_styles.dart';
+import 'package:newf/core/theming/app_values.dart';
+import 'package:newf/core/extension/double.dart';
 part 'on_boarding_base_state.dart';
+part 'widgets/on_boarding_next_button_widget.dart';
+part 'widgets/on_boarding_slide_widget.dart';
+part 'widgets/on_boarding_top_bar_widget.dart';
+
 
 @RoutePage()
 class OnBoardingPage extends StatefulWidget implements AutoRouteWrapper {

@@ -3,8 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newf/core/app/route.dart';
-import 'package:newf/core/base/base_cubit.dart';
-import 'package:newf/core/base/base_state.dart';
+ import 'package:newf/core/base/base_state.dart';
 import 'package:newf/core/constants/app_locator.dart';
 import 'package:newf/core/extension/context.dart';
 import 'package:newf/core/shared/widgets/ticker_text.dart';
@@ -13,14 +12,13 @@ import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/home/controller/home_cubit.dart';
 import 'package:newf/features/screens/home/data/model/create_attendance_correction_req_param.dart';
-import 'package:newf/features/screens/home/ui/create_attendance_correction/widgets/correction_date_time_card_widget.dart';
-import 'package:newf/features/screens/home/ui/create_attendance_correction/widgets/correction_header_card_widget.dart';
-import 'package:newf/features/screens/home/ui/create_attendance_correction/widgets/correction_reason_input_widget.dart';
-import 'package:newf/features/screens/home/ui/create_attendance_correction/widgets/correction_submit_button_widget.dart';
-
 import '../../../../../core/localization/localized12hr.dart';
-
 part 'create_attendance_correction_base_state.dart';
+part 'widgets/correction_date_time_card_widget.dart';
+part 'widgets/correction_header_card_widget.dart';
+part 'widgets/correction_reason_input_widget.dart';
+part 'widgets/correction_submit_button_widget.dart';
+
 
 @RoutePage()
 class CreateAttendanceCorrectionPage extends StatefulWidget

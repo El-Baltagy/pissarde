@@ -1,12 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/shared/methods/date_helper.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/home/data/model/check_in_today_status_res/check_in_today_status_res.dart';
+part of '../attendance_today_screen.dart';
 
 /// Renders today's attendance status, shift, and branch details.
 class AttendanceTodayBodyWidget extends StatelessWidget {

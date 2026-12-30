@@ -334,6 +334,7 @@
   "requested_check_in_required": "وقت الحضور المطلوب إلزامي",
   "requested_check_out": "وقت الانصراف المطلوب",
   "requested_check_out_required": "وقت الانصراف المطلوب إلزامي",
+  "check_in_or_out_required": "يرجى إدخال وقت الحضور أو الانصراف أو كليهما على الأقل.",
   "requests_and_justifications": "الطلبات والمبررات",
   "required": "مطلوب",
   "reset_filters": "إعادة تعيين",

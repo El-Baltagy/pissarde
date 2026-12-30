@@ -20,10 +20,14 @@ import 'package:newf/features/screens/branches/controller/branches_cubit.dart';
 import 'package:newf/features/screens/branches/data/model/branches/1-create_branch_req_param.dart';
 import 'package:newf/features/screens/branches/data/model/branches/2-update_branch_req_param.dart';
 import 'package:newf/features/screens/branches/data/model/branches/create_branch_res/create_branch_res.dart';
-import 'package:newf/features/screens/branches/ui/AddEditBranch/widgets/open_map_location_picker_screen.dart';
 import 'package:newf/features/screens/shifts/ui/AddEditShift/widgets/title_with_input.dart';
 
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:newf/core/shared/methods/location_Service.dart';
 part 'AddEditBranch_base_state.dart';
+part 'widgets/open_map_location_picker_screen.dart';
+
 
 @RoutePage()
 class AddEditBranchPage extends StatefulWidget implements AutoRouteWrapper {

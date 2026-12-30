@@ -19,11 +19,12 @@ import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/shifts/controller/shifts_cubit.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/1-create_shift_req_param.dart';
 import 'package:newf/features/screens/shifts/data/model/shifts/creating_shift_res/shift_creating_res.dart';
-import 'package:newf/features/screens/shifts/ui/AddEditShift/widgets/start_end_time_widget.dart';
 import 'package:newf/features/screens/shifts/ui/AddEditShift/widgets/title_with_input.dart';
-import 'package:newf/features/screens/shifts/ui/AddEditShift/widgets/working_days_selector.dart';
-
+import 'package:newf/core/localization/localized12hr.dart';
 part 'AddEditShift_base_state.dart';
+part 'widgets/start_end_time_widget.dart';
+part 'widgets/working_days_selector.dart';
+
 
 @RoutePage()
 class AddEditShiftPage extends StatefulWidget implements AutoRouteWrapper {

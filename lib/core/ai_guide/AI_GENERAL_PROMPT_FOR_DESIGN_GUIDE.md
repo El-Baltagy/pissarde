@@ -21,7 +21,7 @@ When building a screen, you must follow the `AutoRouteWrapper` pattern generated
 ## 2. 🧩 Strict Widget Extraction & File Structure (`part` / `part of`)
 - **Rule**: NEVER build the entire UI within the main screen file.
 - **Mandatory Extraction**: Extract each distinct UI section inside the screen (search bar/header, filter bar, list section, loading/error/empty views, cards, action bars, etc.) into its own separate file inside a `widgets/` folder next to the main screen file (`<screen_dir>/widgets/`).
-- **Use `part` and `part of` (per `lib/core/ai_guide/extract_widgets_part_prompt.md`)**:
+- **Use `part` and `part of` — NO Full Imports for Smaller Widgets (per `lib/core/ai_guide/extract_widgets_part_prompt.md`)**:
   - In the main screen file (`<screen_name>_screen.dart`), add:
     ```dart
     part 'widgets/<widget_file_name>.dart';
@@ -30,9 +30,10 @@ When building a screen, you must follow the `AutoRouteWrapper` pattern generated
     ```dart
     part of '../<screen_name>_screen.dart';
     ```
+  - **NEVER create standalone files with full `import` statements for smaller or screen-scoped widgets.** Always extract them using `part` / `part of` and keep all `import` directives in the main screen file (`part of` files inherit them).
   - Make extracted screen-scoped widgets **private** (leading `_`) and scoped to the screen library.
   - Keep small, tightly coupled helper sub-widgets (like a chip used only inside an active filters bar) in the same file as their parent widget.
-  - **Leave already-separated, imported standalone widgets in `widgets/` untouched.** (Only make a newly extracted widget a public standalone file with its own imports if it is intentionally reused across multiple screens.)
+  - **Only use a public standalone file with its own imports if the widget is genuinely reused across multiple screens.**
 - **Pass All Required Data Explicitly**:
   - Pass every piece of data, controller, cubit, and callback the widget needs through `required` constructor parameters (use nullable types only when genuinely optional).
   - Do **not** couple extracted widgets directly to parent `State` fields or methods.
@@ -64,7 +65,7 @@ When building a screen, you must follow the `AutoRouteWrapper` pattern generated
   2. Use Figma API to export them (PNG for images, SVG for icons).
   3. Save them in `assets/images/` or `assets/icons/`.
   4. Register the new asset in `lib/core/constants/app_assets.dart`.
-- **Imports**: Keep package imports in the main screen file (`part` files inherit them; do not add `import` statements inside `part of` files). Only import standalone reusable widgets in the main screen file.
+- **Imports**: Keep ALL package imports in the main screen file (`part` files inherit them; **never** add `import` statements inside `part of` files or create full-import standalone files for smaller widgets). Only import a standalone widget file in the main screen file if it is genuinely reused across multiple screens.
 
 ---
 

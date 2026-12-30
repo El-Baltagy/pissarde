@@ -12,7 +12,7 @@ Refactor this screen: `<PATH_TO_SCREEN_FILE>`
 Extract each distinct widget section inside the screen into its own separate file inside a `widgets/` folder next to the main screen file (e.g., `<screen_dir>/widgets/`).
 
 ### Rules
-1. **Use `part` and `part of`**:
+1. **Use `part` and `part of` (NO Full Imports for Extracted/Smaller Widgets)**:
    - In the main screen file (`<screen_name>_screen.dart`), add:
      ```dart
      part 'widgets/<widget_file_name>.dart';
@@ -21,8 +21,9 @@ Extract each distinct widget section inside the screen into its own separate fil
      ```dart
      part of '../<screen_name>_screen.dart';
      ```
+   - **Never use full `import` statements** for extracted or smaller screen-scoped widgets — do **not** add `import` directives inside `part of` files. Keep all required package imports in the main screen file so `part` files inherit them.
    - Make extracted widgets private (leading `_`) and scoped to the screen library.
-   - Leave already-separated, imported standalone widgets in `widgets/` untouched.
+   - Only leave/create a widget as a standalone imported file if it is genuinely reused across multiple screens.
 
 2. **Pass All Required Data Explicitly**:
    - Pass every piece of data, controller, cubit, and callback the widget needs through `required` constructor parameters (use nullable types only when genuinely optional).

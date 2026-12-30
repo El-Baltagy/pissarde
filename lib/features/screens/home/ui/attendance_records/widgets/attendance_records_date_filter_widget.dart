@@ -1,8 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
+part of '../attendance_records_screen.dart';
 
 class AttendanceRecordsDateFilterWidget extends StatelessWidget {
   const AttendanceRecordsDateFilterWidget({

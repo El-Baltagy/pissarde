@@ -334,6 +334,7 @@
   "requested_check_in_required": "Talep edilen mesai giriş saati zorunludur.",
   "requested_check_out": "Talep edilen mesai çıkış saati",
   "requested_check_out_required": "Talep edilen mesai çıkış saati zorunludur.",
+  "check_in_or_out_required": "Lütfen en az bir giriş saati, çıkış saati veya her ikisini de girin.",
   "requests_and_justifications": "Talepler ve gerekçeler",
   "required": "gerekli",
   "reset_filters": "Sıfırla",

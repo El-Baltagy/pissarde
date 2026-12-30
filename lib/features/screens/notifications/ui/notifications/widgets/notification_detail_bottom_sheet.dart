@@ -1,17 +1,5 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/storage/storage_helper.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/notifications/data/model/get_notifications_res/get_notifications_res.dart';
-import 'package:newf/main.dart';
+part of '../notifications_screen.dart';
 
-import '../../../../../../core/app/route.dart';
-import '../../../../../../core/extension/double.dart';
-import '../../../../../../core/shared/widgets/ticker_text.dart';
-import '../../../controller/notifications_cubit.dart';
 extension aasc on NotificationDetailBottomSheet {
   void     show( ) =>showModalBottomSheet(
      context: navigatorKey.currentContext!,

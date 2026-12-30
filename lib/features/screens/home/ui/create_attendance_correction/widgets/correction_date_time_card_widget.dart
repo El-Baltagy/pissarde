@@ -1,10 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/shared/widgets/ticker_text.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
+part of '../create_attendance_correction_screen.dart';
 
 /// Card containing date, requested check-in, and requested check-out pickers.
 class CorrectionDateTimeCardWidget extends StatelessWidget {
@@ -78,9 +72,6 @@ class CorrectionDateTimeCardWidget extends StatelessWidget {
                     icon: Icons.login_rounded,
                     controller: controllerCheckIn,
                     onTap: onPickCheckIn,
-                    validator: (val) => (val == null || val.isEmpty)
-                        ? 'requested_check_in_required'.tr()
-                        : null,
                   ),
                 ),
                 Expanded(
@@ -90,9 +81,6 @@ class CorrectionDateTimeCardWidget extends StatelessWidget {
                     icon: Icons.logout_rounded,
                     controller: controllerCheckOut,
                     onTap: onPickCheckOut,
-                    validator: (val) => (val == null || val.isEmpty)
-                        ? 'requested_check_out_required'.tr()
-                        : null,
                   ),
                 ),
               ],
@@ -109,7 +97,7 @@ class CorrectionDateTimeCardWidget extends StatelessWidget {
     required IconData icon,
     required TextEditingController controller,
     required VoidCallback onTap,
-    required String? Function(String?) validator,
+    String? Function(String?)? validator,
   }) {
     return TextFormField(
       controller: controller,

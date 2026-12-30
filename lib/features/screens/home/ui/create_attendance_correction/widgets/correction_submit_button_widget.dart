@@ -1,12 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/extension/context.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/home/controller/home_cubit.dart';
+part of '../create_attendance_correction_screen.dart';
 
 /// Submit button with loading state for creating an attendance correction.
 class CorrectionSubmitButtonWidget extends StatelessWidget {

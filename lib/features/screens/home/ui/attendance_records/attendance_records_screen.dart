@@ -16,12 +16,16 @@ import 'package:newf/features/screens/home/controller/home_cubit.dart';
 import 'package:newf/features/screens/home/data/model/attendance_records_param.dart';
 import 'package:newf/features/screens/home/data/model/current_attendance_pagination.dart';
 import 'package:newf/features/screens/home/data/model/get_currenttendance_users/get_currenttendance_users.dart';
-import 'package:newf/features/screens/home/ui/attendance_records/widgets/attendance_record_card_widget.dart';
-import 'package:newf/features/screens/home/ui/attendance_records/widgets/attendance_records_date_filter_widget.dart';
-import 'package:newf/features/screens/home/ui/attendance_records/widgets/attendance_records_filters_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
+import 'package:newf/core/shared/methods/date_helper.dart';
+import 'package:newf/core/shared/widgets/ticker_text.dart';
+import 'package:newf/features/screens/branches/data/model/branches/get_branches_list/branches_list.dart';
 part 'attendance_records_base_state.dart';
+part 'widgets/attendance_record_card_widget.dart';
+part 'widgets/attendance_records_date_filter_widget.dart';
+part 'widgets/attendance_records_filters_widget.dart';
+
 
 @RoutePage()
 class AttendanceRecordsPage extends StatefulWidget implements AutoRouteWrapper {

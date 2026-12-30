@@ -12,13 +12,21 @@ import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/login/controller/login_state.dart';
 import 'package:newf/features/screens/main_navigation/controller/main_navigation_cubit.dart';
-import 'package:newf/features/screens/main_navigation/ui/main_navigation/widgets/custom_bottom_nav_bar.dart';
 import 'package:newf/features/screens/notifications/controller/notifications_cubit.dart';
 import 'package:newf/features/screens/profile/controller/profile_cubit.dart';
 import 'package:newf/features/screens/profile/data/model/app_upgrade/app_upgrade.dart';
 import '../../../login/controller/login_cubit.dart';
 
+import 'package:easy_localization/easy_localization.dart';
+import 'package:newf/core/storage/storage_helper.dart';
+import 'package:newf/main.dart';
+import 'package:newf/features/screens/home/ui/home/home_screen.dart';
+import 'package:newf/features/screens/notifications/ui/notifications/notifications_screen.dart';
+import 'package:newf/features/screens/profile/ui/profile/profile_screen.dart';
+import 'package:newf/features/screens/requests/ui/requests/requests_screen.dart';
 part 'main_navigation_base_state.dart';
+part 'widgets/custom_bottom_nav_bar.dart';
+
 
 @RoutePage()
 class MainNavigationPage extends StatefulWidget implements AutoRouteWrapper {

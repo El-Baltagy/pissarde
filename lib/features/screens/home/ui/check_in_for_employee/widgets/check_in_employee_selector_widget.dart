@@ -1,13 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/employees/controller/employees_cubit.dart';
-import 'package:newf/features/screens/employees/data/model/employees/get_all_employees_res/get_all_employees_res.dart';
-import 'package:newf/features/screens/employees/ui/AddEditEmloyee/widgets/BottomSheetSelector.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+part of '../check_in_for_employee_screen.dart';
 
 /// Employee selector card styled with [BottomSheetSelector] and [Skeletonizer].
 class CheckInEmployeeSelectorWidget extends StatelessWidget {

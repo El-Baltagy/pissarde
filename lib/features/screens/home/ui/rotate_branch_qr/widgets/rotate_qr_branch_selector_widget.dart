@@ -1,13 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/branches/controller/branches_cubit.dart';
-import 'package:newf/features/screens/branches/data/model/branches/get_branches_list/branches_list.dart';
-import 'package:newf/features/screens/employees/ui/AddEditEmloyee/widgets/BottomSheetSelector.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+part of '../rotate_branch_qr_screen.dart';
 
 /// Branch selector card styled with [BottomSheetSelector] and [Skeletonizer].
 class RotateQrBranchSelectorWidget extends StatelessWidget {

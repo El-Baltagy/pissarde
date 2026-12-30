@@ -1,22 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:newf/core/base/base_state.dart';
-import 'package:newf/core/extension/double.dart';
-import 'package:newf/core/theming/app_colors.dart';
-import 'package:newf/core/theming/app_text_styles.dart';
-import 'package:newf/core/theming/app_values.dart';
-import 'package:newf/features/screens/notifications/controller/notifications_cubit.dart';
-import 'package:newf/features/screens/notifications/data/model/get_notifications_res/get_notifications_res.dart';
-import 'package:newf/features/screens/notifications/data/model/pagination.dart';
-import 'package:newf/features/screens/notifications/data/model/notifications_list_param.dart';
-import 'package:newf/features/screens/notifications/ui/notifications/widgets/notification_card_widget.dart';
-import 'package:newf/features/screens/notifications/ui/notifications/widgets/notification_detail_bottom_sheet.dart';
-import 'package:newf/features/screens/notifications/ui/notifications/widgets/notifications_empty_widget.dart';
-import 'package:newf/features/screens/notifications/ui/notifications/widgets/notifications_error_widget.dart';
-import 'package:newf/features/screens/notifications/ui/notifications/widgets/notifications_filter_chips_widget.dart';
-import 'package:newf/features/screens/notifications/ui/notifications/widgets/notifications_loading_widget.dart';
-import 'package:newf/features/screens/notifications/ui/notifications/widgets/notifications_summary_header_widget.dart';
+part of '../notifications_screen.dart';
 
 class NotificationsListWidget extends StatefulWidget {
   const NotificationsListWidget({

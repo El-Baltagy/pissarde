@@ -237,7 +237,7 @@ class _CorrectionFilterBar extends StatelessWidget {
   final ValueChanged<String> onTypeChanged;
 
   static const List<({String key, String labelKey})> _filters = [
-    (key: 'pending', labelKey: 'pending'),
+    (key: 'my_requests', labelKey: 'my_requests'),
     (key: 'completed', labelKey: 'completed'),
     (key: 'rejected', labelKey: 'rejected'),
   ];
@@ -307,7 +307,7 @@ class _CorrectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPending = item.status.value == 'pending';
+    final isPending = item.status.value == 'my_requests';
     final canReview = isPending && StorageHelper.isAdminOrHrOrSupervisor;
     final statusColor = item.status.value == 'approved'
         ? AppColors.contractorGreen

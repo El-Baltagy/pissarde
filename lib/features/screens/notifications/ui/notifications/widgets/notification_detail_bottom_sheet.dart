@@ -143,7 +143,7 @@ class NotificationDetailBottomSheet extends StatelessWidget {
                 if(StorageHelper.isAdminOrHrOrSupervisor&&[
                   'leave_request',
                   'attendance_correction',
-                ].contains(item.data.data.type)&& status=='pending')
+                ].contains(item.data.data.type)&& status=='my_requests')
                 Expanded(
                   child: buildClosedButton((){
                     Navigator.of(context).pop();

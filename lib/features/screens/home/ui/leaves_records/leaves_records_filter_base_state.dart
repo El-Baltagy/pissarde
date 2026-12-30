@@ -20,7 +20,7 @@ abstract class LeavesRecordsFilterPageBaseState
   late final ValueNotifier<List<int>> selectedEmployeeNotifier;
 
   static const List<String> statusOptions = [
-    'pending',
+    'my_requests',
     'approved',
     'rejected',
     'cancelled',

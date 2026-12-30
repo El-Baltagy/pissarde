@@ -6,8 +6,9 @@ import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/requests/data/model/get_leaves_balance_res/get_leaves_balance_res.dart';
-import 'package:newf/features/screens/requests/ui/requests/widgets/leave_balance_card_widget.dart';
-import 'package:newf/features/screens/requests/ui/requests/widgets/leave_balance_filter_widget.dart';
+import 'package:newf/features/screens/requests/ui/requests/leave_balances/leave_balance_card_widget.dart';
+
+import 'leave_balance_filter_widget.dart';
 
 /// Displays the month/year filter and pull-to-refresh list of leave balances.
 class LeaveBalanceListWidget extends StatelessWidget {

@@ -4,7 +4,7 @@ abstract class AttendanceCorrectionsPageBaseState
     extends State<AttendanceCorrectionsPage> {
   late final HomeCubit homeCubit;
   RefreshController refreshController = RefreshController();
-  String selectedType = 'pending';
+  String selectedType = 'my_requests';
   String? lastReviewedStatus;
 
   @override

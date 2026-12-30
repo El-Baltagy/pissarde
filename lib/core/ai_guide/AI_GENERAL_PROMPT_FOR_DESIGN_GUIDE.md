@@ -18,25 +18,53 @@ When building a screen, you must follow the `AutoRouteWrapper` pattern generated
 
 ---
 
-## 2. 🧩 Strict Widget Extraction & File Structure
+## 2. 🧩 Strict Widget Extraction & File Structure (`part` / `part of`)
 - **Rule**: NEVER build the entire UI within the main screen file.
-- **Mandatory Extraction**: Every distinct UI component (Button, Card, Header, List, Form/BottomSheet, etc.) **MUST be created in its own separated file** inside a `widgets/` folder within the feature's `ui` directory, then imported/called in the main widget/screen.
+- **Mandatory Extraction**: Extract each distinct UI section inside the screen (search bar/header, filter bar, list section, loading/error/empty views, cards, action bars, etc.) into its own separate file inside a `widgets/` folder next to the main screen file (`<screen_dir>/widgets/`).
+- **Use `part` and `part of` (per `lib/core/ai_guide/extract_widgets_part_prompt.md`)**:
+  - In the main screen file (`<screen_name>_screen.dart`), add:
+    ```dart
+    part 'widgets/<widget_file_name>.dart';
+    ```
+  - At the top of each extracted file inside `widgets/`, add:
+    ```dart
+    part of '../<screen_name>_screen.dart';
+    ```
+  - Make extracted screen-scoped widgets **private** (leading `_`) and scoped to the screen library.
+  - Keep small, tightly coupled helper sub-widgets (like a chip used only inside an active filters bar) in the same file as their parent widget.
+  - **Leave already-separated, imported standalone widgets in `widgets/` untouched.** (Only make a newly extracted widget a public standalone file with its own imports if it is intentionally reused across multiple screens.)
+- **Pass All Required Data Explicitly**:
+  - Pass every piece of data, controller, cubit, and callback the widget needs through `required` constructor parameters (use nullable types only when genuinely optional).
+  - Do **not** couple extracted widgets directly to parent `State` fields or methods.
+  - Keep async/debounce safety checks valid inside stateless widgets (e.g., use `context.mounted` instead of `State.mounted`).
+- **File & Class Naming Convention**:
+  - File name: `snake_case` prefixed with the screen context (e.g., `<screen>_search_field.dart`, `<screen>_list_section.dart`, `<screen>_error_view.dart`, `<screen>_empty_view.dart`, `<screen>_loading_view.dart`).
+  - Class name: matching private `PascalCase` (e.g., `_LeavesRecordsSearchField`, `_LeavesRecordsListSection`).
+- **Preserve Behavior & Styling**:
+  - Do not change layout, spacing, theming (`AppColors`, `AppTextStyles`, `AppSizes`, `AppPadding`), localization (`.tr()`), or business logic.
+  - Keep `BlocSelector` / `BlocListener` and pagination behavior identical.
 - **Standard Feature UI Directory Tree**:
   ```text
   lib/features/screens/<feature_name>/ui/<screen_name>/
-  ├── <screen_name>_screen.dart          # Main screen with @RoutePage, AutoRouteWrapper, Scaffold & AppBar
-  ├── <screen_name>_base_state.dart       # part of screen: initState, cubit calls, listeners, dialog openers
+  ├── <screen_name>_screen.dart              # Main screen with @RoutePage, AutoRouteWrapper, Scaffold & AppBar
+  ├── <screen_name>_base_state.dart          # part of '<screen_name>_screen.dart': initState, cubit calls, listeners
   └── widgets/
-      ├── <screen_name>_list_widget.dart  # Handles Loading, Error, Empty, and Success item lists
-      ├── <screen_name>_card_widget.dart  # Single item presentation card
-      └── add_<item>_bottom_sheet.dart    # Dedicated Form / BottomSheet / Modal component
+      ├── <existing_standalone_widget>.dart  # Existing imported standalone widget (untouched)
+      ├── <screen_name>_search_field.dart    # part of '../<screen_name>_screen.dart' (_<Screen>SearchField)
+      ├── <screen_name>_list_section.dart    # part of '../<screen_name>_screen.dart' (_<Screen>ListSection)
+      ├── <screen_name>_loading_view.dart    # part of '../<screen_name>_screen.dart' (_<Screen>LoadingView)
+      ├── <screen_name>_error_view.dart      # part of '../<screen_name>_screen.dart' (_<Screen>ErrorView)
+      └── <screen_name>_empty_view.dart      # part of '../<screen_name>_screen.dart' (_<Screen>EmptyView)
   ```
+- **Verify After Extraction**:
+  - Run `dart analyze <screen_dir>` and confirm there are zero errors or new warnings in the screen file and all extracted widget files.
+  - Report a concise list of the created widget files and their required parameters.
 - **Assets (Images & SVGs)**: 
   1. Identify image or vector nodes in Figma.
   2. Use Figma API to export them (PNG for images, SVG for icons).
   3. Save them in `assets/images/` or `assets/icons/`.
   4. Register the new asset in `lib/core/constants/app_assets.dart`.
-- **Imports**: Mention and package-import widgets and assets in the main screen file.
+- **Imports**: Keep package imports in the main screen file (`part` files inherit them; do not add `import` statements inside `part of` files). Only import standalone reusable widgets in the main screen file.
 
 ---
 
@@ -109,7 +137,16 @@ When building a screen, you must follow the `AutoRouteWrapper` pattern generated
 ---
 
 ## 5. ♿ Accessibility & Semantics
-- **Rule**: Every UI component MUST be wrapped with a `Semantics` widget **AS THE FIRST (OUTERMOST) WRAPPER** in the main screen file.
+- **Rule**:
+  - Every UI component MUST be wrapped with a `Semantics` widget **AS THE FIRST (OUTERMOST) WRAPPER** in the main screen file.
+  - Wrap **every major extracted widget/section** (e.g., search bar/header, filter bar, list section, loading/error/empty views, cards, action bars) with a `Semantics` widget using a clear, descriptive `label`:
+    ```dart
+    Semantics(
+      label: '<Clear Human-Readable Section Name>',
+      child: ...,
+    )
+    ```
+  - Keep existing `Semantics` wrappers intact and avoid duplicating identical labels on nested widgets.
   - *Correct*:
     ```dart
     body: Semantics(

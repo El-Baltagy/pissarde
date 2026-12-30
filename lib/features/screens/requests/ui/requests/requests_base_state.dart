@@ -10,6 +10,10 @@ abstract class RequestsPageBaseState extends State<RequestsPage>
   int? selectedBalanceYear;
   int? fromBalanceMonth;
   int? toBalanceMonth;
+  MyLeaveRequestsReqParam myRequestsFilter = MyLeaveRequestsReqParam(
+    leaveId: 'all',
+    userId: StorageHelper.isAdminOrHrOrSupervisor ? 'all' : null,
+  );
 
   /// Builds the active leave balance filter query parameters, falling back to current month/year.
   LeaveBalancesReqParam get currentBalanceParam {
@@ -44,7 +48,10 @@ abstract class RequestsPageBaseState extends State<RequestsPage>
   }
 
   Future<void> _loadMyRequests([BaseRequestBackType? requestType]) async {
-    await requestsCubit.getMyLeaveRequestsFunc(requestType ?? Init());
+    await requestsCubit.getMyLeaveRequestsFunc(
+      requestType ?? Init(),
+      parameter: myRequestsFilter,
+    );
   }
 
   Future<void> _loadLeaveBalances([BaseRequestBackType? requestType]) async {

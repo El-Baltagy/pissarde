@@ -61,7 +61,7 @@ abstract class EndPoints {
   ///attendance
 
   // قائمة طلبات التصحيح الخاصة بالموظف
-  static const String listAttendanceCorrections = "/api/attendance/corrections/pending";
+  static const String listAttendanceCorrections = "/api/attendance/corrections/my_requests";
 
   // تقديم طلب تصحيح بصمة منسية أو خاطئة مع السبب
   static const String createAttendanceCorrection = "/api/attendance/corrections";

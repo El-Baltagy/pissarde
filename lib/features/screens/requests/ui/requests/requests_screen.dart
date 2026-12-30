@@ -13,15 +13,17 @@ import 'package:newf/core/storage/storage_helper.dart';
 import 'package:newf/core/theming/app_colors.dart';
 import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
+import 'package:newf/features/screens/employees/controller/employees_cubit.dart';
 import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
 import 'package:newf/features/screens/requests/data/model/get_leaves_types_res/get_leaves_types_res.dart';
 import 'package:newf/features/screens/requests/data/model/leave_balances_req_param.dart';
-import 'package:newf/features/screens/requests/ui/requests/widgets/leave_balance_list_widget.dart';
-import 'package:newf/features/screens/requests/ui/requests/widgets/requests_my_requests_tab_widget.dart';
+import 'package:newf/features/screens/requests/data/model/my_leave_requests_req_param.dart';
+import 'package:newf/features/screens/requests/ui/requests/leave_balances/leave_balance_list_widget.dart';
+import 'package:newf/features/screens/requests/ui/requests/my_requests/requests_my_requests_tab_widget.dart';
 
 part 'requests_base_state.dart';
-part 'widgets/requests_fab.dart';
-part 'widgets/requests_leave_balance_tab.dart';
+part 'my_requests/widgets/requests_fab.dart';
+part 'leave_balances/requests_leave_balance_tab.dart';
 
 @RoutePage()
 class RequestsPage extends StatefulWidget implements AutoRouteWrapper {
@@ -30,8 +32,16 @@ class RequestsPage extends StatefulWidget implements AutoRouteWrapper {
 
   @override
   Widget wrappedRoute(BuildContext context) {
-    return BlocProvider<RequestsCubit>(
-      create: (context) => AppLocator()()(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<RequestsCubit>(
+          create: (context) => AppLocator()()(),
+        ),
+        if (StorageHelper.isAdminOrHrOrSupervisor)
+          BlocProvider<EmployeesCubit>(
+            create: (context) => AppLocator()()(),
+          ),
+      ],
       child: this,
     );
   }
@@ -100,6 +110,7 @@ class _RequestsPageState extends RequestsPageBaseState {
                   refreshController: myRequestsRefreshController,
                   requestsCubit: requestsCubit,
                   onRefresh: () => _loadMyRequests(Reload()),
+                  onFilterChanged: (param) => myRequestsFilter = param,
                 ),
                 _RequestsLeaveBalanceTab(
                   refreshController: leaveBalancesRefreshController,

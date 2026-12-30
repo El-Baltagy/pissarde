@@ -9,7 +9,8 @@ import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
 import 'package:newf/features/screens/requests/data/model/cancel_leave_req_param.dart';
 import 'package:newf/features/screens/requests/data/model/get_my_leaves_requests_res/get_my_leaves_requests_res.dart';
-import 'package:newf/features/screens/requests/ui/requests/widgets/ship_icon.dart';
+
+import '../../PendingApprovals/widgets/ship_icon.dart';
 
 class LeaveRequestCardWidget extends StatelessWidget {
   const LeaveRequestCardWidget({
@@ -115,7 +116,7 @@ class LeaveRequestCardWidget extends StatelessWidget {
             ],
 
             // Cancel button (only if pending)
-            if (request.status == 'pending') ...[
+            if (request.status == 'my_requests') ...[
               const SizedBox(height: AppSizes.s12),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
@@ -170,7 +171,7 @@ class LeaveRequestCardWidget extends StatelessWidget {
         bg = const Color(0xFFF3F4F6);
         text = AppColors.contractorGreyText;
         break;
-      default: // pending
+      default: // my_requests
         bg = AppColors.tagReviewBg;
         text = AppColors.tagReviewText;
     }

@@ -6,7 +6,8 @@ import 'package:newf/core/theming/app_text_styles.dart';
 import 'package:newf/core/theming/app_values.dart';
 import 'package:newf/features/screens/requests/controller/requests_cubit.dart';
 import 'package:newf/features/screens/requests/data/model/get_my_leaves_requests_res/get_my_leaves_requests_res.dart';
-import 'package:newf/features/screens/requests/ui/requests/widgets/leave_request_card_widget.dart';
+
+import '../../leave_balances/leave_request_card_widget.dart';
 
 class MyRequestsListWidget extends StatelessWidget {
   const MyRequestsListWidget({

@@ -161,7 +161,7 @@ class NotificationCardWidget extends StatelessWidget {
         text = AppColors.statusPresentText;
         label = 'status_approved'.tr();
         break;
-      case 'pending':
+      case 'my_requests':
         bg = AppColors.statusLateBg;
         text = AppColors.statusLateText;
         label = 'status_under_review'.tr();

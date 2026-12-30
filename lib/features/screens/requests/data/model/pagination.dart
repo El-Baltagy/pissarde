@@ -2,8 +2,8 @@ import 'package:newf/core/base/base_cubit.dart';
 import 'package:newf/features/screens/requests/data/model/get_my_leaves_requests_res/get_my_leaves_requests_res.dart';
 
 /// Lightweight pagination info derived from [GetMyLeavesRequestsRes].
-class Pagination {
-  const Pagination({
+class PaginationData {
+  const PaginationData({
     required this.current_page,
     required this.last_page,
     required this.per_page,
@@ -24,7 +24,7 @@ class Pagination {
 }
 
 extension MyLeaveRequestsPagination on GetMyLeavesRequestsRes {
-  Pagination get pagination => Pagination(
+  PaginationData get pagination => PaginationData(
         current_page: current_page,
         last_page: last_page,
         per_page: per_page,

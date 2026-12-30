@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:newf/features/screens/requests/ui/PendingApprovals/widgets/ship_icon.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:newf/core/app/route.dart';
@@ -19,7 +20,6 @@ import 'package:newf/features/screens/requests/data/model/review_leave_request_r
 
 import '../../../../../core/shared/methods/date_helper.dart';
 import '../../../notifications/controller/notifications_cubit.dart';
-import '../requests/widgets/ship_icon.dart';
 
 part 'pending_approvals_base_state.dart';
 
